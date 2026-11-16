@@ -259,6 +259,291 @@ Two read-only researchers followed the remaining 18 teams; the parent independen
 
 These attempts advance composition only. The cutoff requires sufficient historical bounds, not an invented exact clock: an official pre-cutoff statement that a transaction **has completed** can bound it by publication; a proposed action or later list cannot. Remaining unsupported continuity/classes stay unknown. Contracts follow composition reconciliation; no new approximation decision is requested or inferred from this pass.
 
+### Cleveland and Indiana name comparison, November 16, 2026
+
+The parent downloaded and text-extracted the same Tucson candidate PDF successfully, then independently retrieved the Cleveland camp release and Indiana article bodies linked above. The research worker's PDF tool rejected its content type; that was an inspection limitation, not missing source evidence. Neither team is admitted at the cutoff.
+
+| Team | Candidate standard contracts (14 each) | Candidate two-way contracts (3 each) |
+| --- | --- | --- |
+| Cleveland | Jarrett Allen; Thomas Bryant; Khalifa Diop; James Harden; Mario Hezonja; Sam Merrill; Donovan Mitchell; Evan Mobley; Craig Porter Jr.; Tyrese Proctor; Meleek Thomas; Nae'Qwan Tomlin; Jaylon Tyson; Peyton Watson | Tristan Enaruna; Riley Minix; Ernest Udeh Jr. |
+| Indiana | Tyrese Haliburton; Jay Huff; Quenton Jackson; T.J. McConnell; Larry Nance Jr.; Andrew Nembhard; Aaron Nesmith; Kelly Oubre Jr.; Ben Sheppard; Pascal Siakam; Obi Toppin; Jarace Walker; Ivica Zubac; Johnny Furphy | Kobe Brown; Jalen Slawson; Braden Smith |
+
+**Cleveland:** the official September 24 release is published at 12:22 p.m. EDT (`2026-09-24T16:22:00Z`). All 17 non-invite names and all three explicit two-way markers match the candidate, normalizing Tomlin's apostrophe. Its four camp invites are **Agee, Austin, Curtis Jones and Kadary Richmond**. These are not the same four as the October cut report (**Agee, Austin, Spillers and Yaacov**). The worker retrieved the latter report (updated October 18, 3:58 p.m., timezone unspecified), which also describes intervening camp moves, including Jones/Richmond waivers and Robinson/Yaacov signings. Do not subtract the October four from the September list as though no intervening moves occurred. The name/class comparison is complete against the camp list; the full intervening transaction chain and final continuity remain unproved.
+
+**Indiana:** the October 17 Fieldhouse Files article supplies 12 depth-chart surnames plus McConnell/Furphy as out, covering every candidate standard surname; its three explicitly named two-way players match the candidate. **Johnny Furphy remains standard despite appearing in the PDF's inactive/two-way block.** The chart says only “Jackson” at point guard: Quenton Jackson is the candidate identity, not an independently spelled-out identity in this article. The worker's initial “Isaiah Jackson” expansion was unsupported and is not admitted; the PDF places Isaiah on the Clippers. Full first-name identity is therefore not independently verified by this surname-only chart, despite the 17-slot correspondence. The article reports Johnson/Keita/Mast waived, but does not establish the complete later transaction chain or financial effects. Publication hour is unavailable.
+
+**Disposition:** Cleveland's 17 candidate names/classes now have an explicit camp-list comparison; Indiana's 17 candidate slots match the secondary depth chart/out/two-way accounting, with surname-expansion limits retained. No name discrepancy was identified at these comparison levels. No new cutoff-continuity proof was found in the bounded research; current rosters and a post-cutoff Cleveland opener article do not supply it. Evidence classes stay E/C respectively, rather than upgrading a camp comparison to an official final list. Next proof is a dated final list or sufficient intervening transaction evidence through `2026-10-20T04:00:00Z`. Contracts and waived-player liabilities remain unresearched in this pass.
+
+### Lakers, Miami and San Antonio comparison, November 16, 2026
+
+A read-only researcher retrieved the three full secondary opening-list bodies below. The parent downloaded/text-extracted the Tucson PDF and compared all 52 candidate entries, then independently retrieved the Spurs article. All names and standard/two-way classes match, with diacritic/punctuation normalization (including Chris Mañon and David Jones-Garcia). This closes the missing full-list comparison, not source authentication or all cutoff-continuity questions.
+
+| Team | Standard contracts | Two-way contracts |
+| --- | --- | --- |
+| LA Lakers (15+3) | Cameron Carr; Luka Doncic; Quentin Grimes; Jaden Hardy; Bronny James; Walker Kessler; Jake LaRavia; Kevon Looney; Sandro Mamukelashvili; Austin Reaves; Collin Sexton; Adou Thiero; Matisse Thybulle; Jarred Vanderbilt; Ziaire Williams | Arthur Kaluma; Chris Mañon; AK Okereke |
+| Miami (14+3) | Bam Adebayo; Giannis Antetokounmpo; Ryan Conwell; Simone Fontecchio; Myron Gardner; Tim Hardaway Jr.; Nikola Jovic; Pelle Larsson; Davion Mitchell; Bobby Portis Jr.; Nick Richards; Dru Smith; Klay Thompson; Andrew Wiggins | Tre Donaldson; Vladislav Goldin; Keshad Johnson |
+| San Antonio (14+3) | Harrison Barnes; Carter Bryant; Stephon Castle; Julian Champagnie; De'Aaron Fox; Dylan Harper; Keldon Johnson; Luke Kornet; Jordan McLaughlin; Tarris Reed Jr.; Devin Vassell; Victor Wembanyama; Tobias Harris; Jayden Quaintance | Maliq Brown; Ja'Kobi Gillespie; David Jones-Garcia |
+
+- **Lakers:** [Lakers Nation, October 19](https://lakersnation.com/lakers-waive-dalton-knecht-to-get-roster-down-to-15-players/) reports Knecht waived and enumerates all 18 names/classes. Publication hour is unknown. October 19 precedes the October 20 midnight New York cutoff by calendar date as displayed, but no precise publication bound/timezone or transaction-effective clock is established.
+- **Miami:** [Hot Hot Hoops, October 17](https://hothothoops.com/2026/10/17/miami-heat-release-4-players-finalize-roster-ahead-opening-night/) enumerates all 17 names/classes and reports Ezra Ausar, Kylor Kelley, Gabe Madsen and Bez Mbeng cut. Publication hour is unavailable; it is dated before cutoff. No financial effect or waiver-clearance time is inferred.
+- **San Antonio:** [Pounding The Rock, October 18, 01:47 UTC](https://www.poundingtherock.com/spurs-news/108376/spurs-announce-opening-night-roster-for-the-2026-27-season) (October 17, 20:47 CDT) explicitly enumerates 14 standard and three two-way players, saying the team announced the opening list. Parent confirmed the body and displayed UTC timestamp. Harris and Quaintance appear unstarred in the PDF's inactive block and are included among the article's standard players; they must not be dropped or reclassified.
+
+No new official dated final-list source was retrieved. All three remain level C secondary opening lists; absence of additional retrieved moves is not proof of no later change. Prioritize dated final-list corroboration or specific contradictory transactions, rather than treating every possible move as a new research requirement. No financial terms, new approximations or dataset admission were established. The worker's PDF webfetch rejected `application/pdf`; parent public curl/`pdftotext` inspection succeeded without credentials or bypass.
+
+### Lakers, Miami and San Antonio contract leads, November 16, 2026
+
+**Current salary evidence is available for all 43 candidate standard players; historical contract admission remains pending.** A researcher retrieved the three Basketball-Reference payroll tables; the parent retrieved their HTML and checked salary cells, guarantee totals and option classes. These mutable pages say “Salaries are updated monthly.” They do not identify a frozen October 20 edition. The figures below are observed values, **not an approved opening payroll**.
+
+Sources: [Lakers payroll](https://www.basketball-reference.com/contracts/LAL.html), [Miami payroll](https://www.basketball-reference.com/contracts/MIA.html), [Spurs payroll](https://www.basketball-reference.com/contracts/SAS.html).
+
+Reading the tables:
+
+- Amounts are USD. Future amounts run consecutively from **2027-28**, not prorated remaining-season obligations. An absent amount means unavailable, never zero or proof of contract expiration.
+- `PO` / `TO` reproduce HTML classes `salary-pl` / `salary-tm`, whose legend identifies player/team options. They do **not** establish whether an option was already exercised at the opening cutoff. `partial` reproduces the source's italic “not fully guaranteed” marker.
+- `G` is the source's separate **Guaranteed** column (`remain_gtd`), across the listed contract, **not the guaranteed portion of the 2026-27 salary**. It must not be subtracted from a season salary or read as an annual guarantee.
+- These tables do not separately establish opening cap hits, tax/apron allocations, bonus treatment, guarantee deadlines, trade kickers, or waiver/offset liabilities. Salary and cap charge remain distinct. Dates of signing, extension and option exercise require dated corroboration.
+
+#### Lakers — current table observations
+
+| Player | 2026-27 salary | Subsequent listed salaries from 2027-28 | G |
+| --- | --- | --- | --- |
+| Luka Dončić | 49,800,000 | 53,784,000; 57,768,000 PO | 103,584,000 |
+| Austin Reaves | 41,240,250 | 44,539,470; 47,838,690; 51,137,910 PO | 133,618,410 |
+| Walker Kessler | 30,232,558 | 31,744,186; 33,255,814; 34,767,442 PO | 95,232,558 |
+| Quentin Grimes | 13,953,489 | 14,651,163; 15,348,837; 16,046,511 PO | 43,953,489 |
+| Sandro Mamukelashvili | 13,000,000 | 12,350,000; 13,000,000; 13,650,000 PO | 38,350,000 |
+| Jarred Vanderbilt | 12,428,571 | 13,285,714 PO | 12,428,571 |
+| Collin Sexton | 9,366,000 | 9,834,300 | 19,200,300 |
+| Jaden Hardy | 6,000,000 | 6,000,000 TO | 6,000,000 |
+| Jake LaRavia | 6,000,000 | Not displayed | 6,000,000 |
+| Cameron Carr | 3,315,360 | 3,481,080; 3,646,800 TO; 6,378,253 TO | 6,796,440 |
+| Kevon Looney | 2,449,421 | Not displayed | 2,449,421 |
+| Ziaire Williams | 2,449,421 | Not displayed | 2,449,421 |
+| Matisse Thybulle | 2,449,421 | Not displayed | 2,449,421 |
+| Bronny James | 2,296,271 partial | 2,486,995 TO | Not displayed |
+| Adou Thiero | 2,150,917 | 2,525,901 TO | 2,150,917 |
+
+The table also lists names outside the opening candidate, including Knecht, Smith, Cooper and Lovering. Such payroll rows are not automatically active roster members; their presence does not itself prove a post-cutoff signing. Do not adopt its team total as opening payroll. Amounts/terms for candidate two-way players **Arthur Kaluma, Chris Mañon and AK Okereke** remain unestablished; blank cells or absence from a particular extracted table do not mean zero.
+
+#### Miami — current table observations
+
+| Player | 2026-27 salary | Subsequent listed salaries from 2027-28 | G |
+| --- | --- | --- | --- |
+| Giannis Antetokounmpo | 58,456,566 | 62,786,682 PO | 58,456,566 |
+| Bam Adebayo | 49,800,000 | 53,784,000; 57,768,000 PO | 103,584,000 |
+| Andrew Wiggins | 30,169,644 PO | 16,346,154; 17,653,846 PO | 46,515,798 |
+| Nikola Jović | 16,200,000 | 14,904,000; 15,096,000; 16,200,000 | 62,400,000 |
+| Bobby Portis | 14,521,414 | 15,597,074 PO | 14,521,414 |
+| Davion Mitchell | 12,400,000 | Not displayed | 12,400,000 |
+| Tim Hardaway Jr. | 6,500,000 | Not displayed | 6,500,000 |
+| Klay Thompson | 5,600,000 | 5,880,000 PO | 5,600,000 |
+| Dru Smith | 2,584,539 partial | 2,934,742 TO | Not displayed |
+| Simone Fontecchio | 2,449,421 | Not displayed | 2,449,421 |
+| Nick Richards | 2,449,421 | Not displayed | 2,449,421 |
+| Pelle Larsson | 2,296,271 TO | 13,392,857; 14,464,286; 15,535,714; 16,607,143 partial | 45,689,128 |
+| Myron Gardner | 2,150,917 partial | 2,525,901 partial | Not displayed |
+| Ryan Conwell | 1,357,763 | 2,294,370; 2,694,363 TO | 3,652,133 |
+
+Candidate two-way players **Tre Donaldson, Vladislav Goldin and Keshad Johnson** have no salary amount established by this retrieval. Jahmir Young also appears in the mutable payroll page but is not added to the opening candidate. Wiggins/Larsson option and future-term dates need corroboration before initialization.
+
+#### San Antonio — current table observations
+
+| Player | 2026-27 salary | Subsequent listed salaries from 2027-28 | G |
+| --- | --- | --- | --- |
+| De'Aaron Fox | 49,800,000 | 53,784,000; 57,768,000; 61,752,000 | 223,104,000 |
+| Devin Vassell | 27,000,000 | 24,652,174; 27,000,000 | 78,652,174 |
+| Keldon Johnson | 17,500,000 | Not displayed | 17,500,000 |
+| Victor Wembanyama | 16,868,246 TO | 43,500,000; 46,980,000; 50,460,000; 53,940,000; 57,420,000 PO | 211,748,246 |
+| Tobias Harris | 15,044,000 | 15,796,200 | 30,840,200 |
+| Julian Champagnie | 13,888,889 | 15,000,000; 16,111,111 | 45,000,000 |
+| Dylan Harper | 12,989,040 | 13,607,760 TO; 17,172,994 TO | 26,596,800 |
+| Luke Kornet | 10,450,000 | 9,900,000; 9,350,000 TO | 13,000,000 |
+| Stephon Castle | 10,015,920 TO | 12,670,139 TO | 22,686,059 |
+| Harrison Barnes | 8,000,000 | Not displayed | 8,000,000 |
+| Carter Bryant | 5,145,360 | 5,390,640 TO; 7,983,539 TO | 10,536,000 |
+| Jayden Quaintance | 3,902,760 | 4,097,880; 4,292,880 TO; 6,619,621 TO | 8,000,640 |
+| Tarris Reed Jr. | 3,076,920 | 3,230,520; 3,384,480 TO; 6,102,218 TO | 6,307,440 |
+| Jordan McLaughlin | 2,449,421 | Not displayed | 2,449,421 |
+
+Candidate two-way players **Maliq Brown, Ja'Kobi Gillespie and David Jones-Garcia** have no salary amount established by this table. Wembanyama's future terms and option-exercise dates need dated corroboration. A displayed future amount or guarantee sum is not proof that the same terms had been agreed by October 20.
+
+**Retrieval limits:** the researcher's text fetch lost option colors; parent HTML inspection recovered their explicit classes. A first shell probe used unavailable `python` (exit 127); `python3` public HTTP reads succeeded without source changes, credentials or bypass. No cap-hit ledger, contract dataset or opening team totals were admitted.
+
+#### Dated contract follow-up — three temporal checks
+
+The supplemental researcher retrieved the bodies below; the parent independently retrieved Larsson's ESPN body and publication timestamp. All were observed November 16. These establish pre-cutoff announcements/agreements, not every exact annual amount in the current tables.
+
+| Player | Dated evidence | Supported conclusion and remaining limit |
+| --- | --- | --- |
+| Victor Wembanyama | [Official Spurs release, July 10, 2026](https://spurs.com/news/spurs-sign-victor-wembanyama-to-multi-year-contract-extension); [NBA.com/AP, updated July 12](https://www.nba.com/news/spurs-sign-victor-wembanyama-to-multi-year-contract-extension) | Spurs says signed multi-year extension, terms undisclosed. AP reports five years and a conditional value potentially exceeding $250m with final player option. Extension predates cutoff; exact annual schedule, guarantee total, escalator conditions and option-exercise dates remain unverified. Do not label the current future amounts a post-cutoff extension, or assume the reported maximum is a fixed guarantee. |
+| Pelle Larsson | [ESPN, September 18, 2026, 17:46 ET](https://www.espn.com/nba/story/_/id/49975177/heat-pelle-larsson-agree-4-year-60m-extension) | Reports agreed four-year $60m extension, “mutual option for the 2030-31 season” and “fully guarantees $60 million.” The current B-Ref future schedule totals $60m but marks its final $16,607,143 as not fully guaranteed; its $45,689,128 G spans listed seasons and is not the same scope as a future-extension-only total. The guarantee/option wording is unresolved, not an approved $60m or $45.7m guarantee. No exact annual schedule in ESPN. |
+| Andrew Wiggins | [ESPN, June 29, 2026](https://www.espn.com/nba/story/_/id/49216841/heat-andrew-wiggins-reach-3-year-64m-deal-sources-say) | Reports three years/$64m, third-year player option and exercise of the $30.2m 2026-27 option as part of the agreement. This supports exercise before cutoff despite a PO marker remaining in B-Ref. The rounded report does not independently verify the exact $30,169,644 or subsequent annual amounts. |
+
+The next useful contract work is to resolve Larsson's actual guarantee/option structure, date the other players' terms, and obtain missing two-way/cap-charge/retained-obligation evidence. A pre-cutoff agreement is meaningful progress; it is not full financial certification for any team.
+
+### Larsson and nine two-way contracts follow-up, November 16, 2026
+
+**All nine two-way candidates now have reported one-year terms and $91,000 initial protection; their exact vested protection at the cutoff remains unverified. Larsson's guarantee and annual schedule remain disputed.** The following evidence supersedes the earlier blank-table-only two-way assessment, not the historical limitations on standard-player salaries.
+
+#### Two-way terms and source bounds
+
+All sources were observed November 16. Team announcements commonly withhold financial terms. The researcher retrieved the linked bodies; the parent independently checked the Miami offseason summary. Dates identify publication/reporting, not exact signing clocks.
+
+| Team / player | Signing evidence | Reported duration and initial protection | Later protection condition |
+| --- | --- | --- | --- |
+| LAL / Arthur Kaluma | [Lakers, July 21](https://www.nba.com/lakers/news/lakers-sign-forward-arthur-kaluma-to-two-way-contract); [Hoops Rumors, August 15](https://www.hoopsrumors.com/2026/08/nba-2026-offseason-check-in-los-angeles-lakers.html) | One year; $91,000 partial guarantee | Reported increase to $339,441 at start of regular season; exact trigger/vesting at cutoff not established |
+| LAL / Chris Mañon | [Lakers, July 4](https://www.nba.com/lakers/news/lakers-re-sign-guard-chris-manon); [Hoops Rumors, July 3](https://www.hoopsrumors.com/2026/07/chris-manon-re-signs-with-lakers-on-two-way-contract.html); August 15 summary above | One year; $91,000 partial guarantee | Reported increase to $339,441 at start of regular season; exact cutoff vesting unverified |
+| LAL / AK Okereke | [Cornell, June 25](https://cornellbigred.com/news/2026/6/25/mens-basketball-ak-okereke-25-signs-two-way-nba-contract-with-los-angeles-lakers.aspx); [Lakers, July 6](https://www.lakers.com/news/lakers-sign-ak-okereke-to-two-way-contract); August 15 summary above | One year; $91,000 partial guarantee | No additional increase identified in retrieved summary; not proof that no other condition exists |
+| MIA / Tre Donaldson | [Heat, July 3](https://www.nba.com/heat/news/heat-sign-tre-donaldson-to-two-way-contract); [Hoops Rumors, September 11](https://www.hoopsrumors.com/2026/09/nba-2026-offseason-check-in-miami-heat.html) | One year; $91,000 partial guarantee | No additional increase identified in retrieved summary |
+| MIA / Vladislav Goldin | [Hoops Rumors, July 16](https://www.hoopsrumors.com/2026/07/heat-re-sign-vladislav-goldin-to-two-way-contract.html); September 11 summary above | One-year qualifying-offer acceptance; $91,000 partial guarantee | No additional increase identified in retrieved summary |
+| MIA / Keshad Johnson | [Heat, August 27](https://www.nba.com/heat/news/heat-sign-keshad-johnson-to-two-way-contract-2); September 11 summary above | One year; $91,000 partial guarantee | Summary explicitly reports increase to $339,441 at start of regular season; exact cutoff vesting unverified |
+| SAS / Maliq Brown | [Spurs draft-class release, July 6](https://www.nba.com/spurs/news/spurs-sign-2026-draft-class); [Hoops Rumors, August 23](https://www.hoopsrumors.com/2026/08/nba-2026-offseason-check-in-san-antonio-spurs.html) | One year; $91,000 partial guarantee | Reported increase to $339,441 at start of regular season; exact cutoff vesting unverified |
+| SAS / Ja'Kobi Gillespie | Same July 6 release and August 23 summary as Brown | One year; $91,000 partial guarantee | Reported increase to $339,441 at start of regular season; exact cutoff vesting unverified |
+| SAS / David Jones-Garcia | [Hoops Rumors, July 22](https://www.hoopsrumors.com/2026/07/spurs-to-re-sign-david-jones-garcia-to-two-way-deal.html); [current Spotrac detail](https://www.spotrac.com/nba/player/_/id/100548/david-jones-garcia) | One-year qualifying-offer equivalent; $91,000 partial guarantee | Spotrac reports 50% protection if waivers not requested by first regular-season day; mutable observation, exact cutoff satisfaction unproved |
+
+The researcher's **$678,882 full-season salary basis** is rule-derived, not nine separately disclosed contract salaries: half the [reported 2026-27 zero-service minimum](https://www.hoopsrumors.com/2026/07/nba-minimum-salaries-for-2026-27.html), $1,357,763, is $678,881.50 before whole-dollar rounding. The researcher retrieved the [official NBA-hosted 2023 CBA](https://ak-static.cms.nba.com/wp-content/uploads/sites/4/2024/06/2023-NBA-Collective-Bargaining-Agreement-Final.pdf), Article II, §11(a)(ii), printed page 50: two-way salary “shall equal fifty percent (50%)” of the zero-service minimum, multiplied by remaining regular-season days at entry divided by total regular-season days. This provides a primary rule basis; the season-specific minimum and whole-dollar presentation remain reported/derived values. All nine signing reports precede the regular season, but this does not establish each player's salary actually earned, protection, or treatment after later waiver/conversion. The initial $91,000 and possible $339,441 protection are not full-season salaries. No individually disclosed exact cents, rounding convention or cap charge is admitted from this calculation.
+
+“Start of regular season” is not an authenticated hour. Do not automatically vest protection at `2026-10-20T04:00:00Z`, use a later observation to prove no earlier waiver request, or treat absence of a reported increase as its contractual exclusion. A current game-notes PDF is not a frozen historical edition.
+
+#### Larsson: better bounded, not reconciled
+
+- The parent retrieved [AP via Bay News 9, September 18, 17:29 ET](https://baynews9.com/fl/tampa/ap-online/2026/09/18/heat-larsson-agree-on-4-year-extension-worth-up-to-60-million-ap-source-says). It reports **up to $60m if the final year is included**, a **$13.5m starting salary in 2027-28**, and a **2030-31 mutual option**. At publication the contract was described as **unsigned**: evidence of agreement, not completed execution at that instant.
+- The researcher retrieved the [September 22 NBA.com/Heat signing report](https://www.nba.com/news/pelle-larsson-extension-heat), with terms undisclosed and an “up to $60 million” headline, and AP's [Washington Post republication](https://www.washingtonpost.com/sports/nba/2026/09/18/miami-heat-pelle-larsson/223cc2ee-b3a8-11f1-92c2-5c918f4a6127_story.html). The two AP republications are **one report**, not independent confirmations.
+- ESPN's previously retrieved “fully guarantees $60 million” wording remains incompatible with simply treating the option year as excluded from protection. Current Spotrac reportedly lists $13.5m / $14.58m / $15.66m / $16.26m with a mutual option and $60m guaranteed; B-Ref lists a different annual schedule and partial final-year protection. Neither mutable tracker settles the signed guarantee/option mechanics.
+
+**Supported:** pre-cutoff agreement and reported signing, four-year extension, final mutual option and conditional headline maximum. **Not resolved:** exact enforceable guarantee, option mechanics and exact annual amounts. Do not choose between the schedules or add $60m as guaranteed opening obligations.
+
+#### Additional discrepancies surfaced, not resolved in this pass
+
+The parent-checked September 11 Miami summary reports Hardaway **$6,065,000** (versus the current B-Ref $6,500,000), Wiggins' two-year extension **$33,830,356** (versus $34m across B-Ref future cells), Richards non-guaranteed until opening night, and Gardner **$500,000** initial protection. These are concrete follow-up leads, not permission to replace previously observed values or certify current guarantees at the historical cutoff. Klay's reported 15% trade kicker also prevents treating salary-only rows as exhaustive contract terms.
+
+**Retrieval limits:** direct AP returned 403 to the researcher; public republication succeeded without bypass. No signed contract instruments were inspected, no historical complete payroll was admitted, and no approximation was authorized.
+
+### Contract reconciliation: new tracker evidence, November 16, 2026
+
+The parent retrieved the actual SalarySwish player tables below, not search snippets. They are **current observations**, including purported signing dates and conditional terms, not archived October 20 captures or inspected contracts. Common upstream sourcing between trackers is unknown; agreement is not automatically independent confirmation.
+
+| Case | Newly retrieved evidence | Disposition at cutoff |
+| --- | --- | --- |
+| [Hardaway](https://www.salaryswish.com/players/tim-hardawayjr) | One year, signed July 6, 2026; $6,065,000 base salary, cap hit and guarantee; explicit zero likely/unlikely incentives. | Agrees with September 11 summary, conflicts with B-Ref $6.5m. The [June 30 report, updated July 6](https://www.hoopsrumors.com/2026/06/heat-to-sign-tim-hardaway-jr-to-one-year-contract.html), retrieved by parent, still quotes Shams' $6.5m agreement and reports later official signing without revised financial terms. No retrieved evidence explains the $435,000 difference; do not invent incentives or a renegotiation. |
+| [Wiggins](https://www.salaryswish.com/players/andrew-wiggins) | Extension signed July 6: $16,510,000 in 2027-28; $17,320,356 player option in 2028-29; total $33,830,356. Current 2026-27 base/cap $30,169,644. | Exact extension total agrees with September summary; differs from B-Ref $16,346,154/$17,653,846. Tracker gives option exercise June 29, **2025**, conflicting with the dated June 29, **2026** ESPN agreement context. Preserve that apparent date error; current tracker cannot settle chronology. |
+| [Larsson](https://www.salaryswish.com/players/pelle-larsson) | Extension dated September 22; $13.5m/$14.58m/$15.66m/$16.26m, $60m displayed guarantee, final “Team Player” option. Its guarantee notes also say final-year “$0 Player Option [Decision Pending] (Both player or team option).” Original 2026-27 option shown exercised June 24, with $0 protection until first regular-season game. | Corroborates AP's first extension-year amount, but tracker guarantee headline/option note do not resolve enforceable protection; original-year vesting is a separate uncertainty. B-Ref's alternative annual schedule remains disputed. No $60m guarantee admitted. |
+| [Richards](https://www.salaryswish.com/players/nick-richards) | One year, August 27; base $3,066,143 versus $2,449,421 cap hit; current guarantee $0 with January 10, 2027 full-protection condition. | Separates salary from cap hit, but January condition conflicts with September summary's opening-night guarantee. Neither deadline nor cutoff protection selected. |
+| [Gardner](https://www.salaryswish.com/players/myron-gardner) | Three-year February 18, 2026 contract including prior season; 2026-27 $2,150,917 base/cap and $500,000 protection; January 10, 2027 increase condition. 2027-28 $2,525,901 with $0 initially and July 15, 2027 increase condition. | Supports September report's $500,000 initial protection, not a full guarantee. Future deadlines are tracker observations, not proof of cutoff vesting or waiver-notice mechanics. |
+| [Thompson](https://www.salaryswish.com/players/klay-thompson) | August 23 two-year $11.48m contract; $5.6m/$5.88m, final player option, 15% remaining-base-salary trade kicker. | Corroborates reported structure, not a kicker payment already owed. Dallas buyout/retained charges still require separate evidence. |
+
+#### Salary versus cap-hit correction
+
+The earlier B-Ref tables reproduce that source's displayed salary/Guaranteed columns; they must **not** be interpreted as individually verified cash salary or protection. In particular, these newly retrieved one-year minimum-contract tables distinguish the following amounts:
+
+| Player / current tracker | 2026-27 base salary | Cap hit | Displayed guarantee |
+| --- | ---: | ---: | ---: |
+| [LAL / Kevon Looney](https://www.salaryswish.com/players/kevon-looney) | 3,876,529 | 2,449,421 | 3,876,529 |
+| [LAL / Ziaire Williams](https://www.salaryswish.com/players/ziaire-williams) | 2,845,883 | 2,449,421 | 0 |
+| [LAL / Matisse Thybulle](https://www.salaryswish.com/players/matisse-thybulle) | 3,286,399 | 2,449,421 | 3,286,399 |
+| [MIA / Simone Fontecchio](https://www.salaryswish.com/players/simone-fontecchio) | 2,625,627 | 2,449,421 | 2,625,627 |
+| MIA / Nick Richards (above) | 3,066,143 | 2,449,421 | 0 |
+| [SAS / Jordan McLaughlin](https://www.salaryswish.com/players/jordan-mclaughlin) | 3,286,399 | 2,449,421 | 3,286,399 |
+
+Zeros here are **explicit tracker entries**, not inferred blanks, and are not certified historical guarantees. No annual cash or guarantee sum is recalculated from the old B-Ref columns. McLaughlin's table also reports player trade consent; it is not authority to enable trades in the application.
+
+Retrieval limits: direct ordinary HTTP for the NBA.com Hardaway overview returned 403; the public Hoops Rumors body succeeded. No identity change, credentials, contract instruments or historical archive was used. These bounded probes narrow the conflicts but do not resolve all signed terms.
+
+### Opening schedule evidence, November 16, 2026
+
+The parent retrieved the [official August 13, 2026 schedule release](https://www.nba.com/news/2026-27-nba-regular-season-schedule), displayed at 4:15 p.m. (timezone not established). It explicitly states:
+
+- Regular season begins October 20: Boston at Detroit **15:00 ET / 19:00Z**, Philadelphia at New York **19:00 ET / 23:00Z**, Oklahoma City at San Antonio **21:30 ET / October 21 01:30Z**. All occur after the approved cutoff.
+- Only **80 of 82 games per team** have defined dates/opponents initially. Two per team in December 4–10 depend on NBA Cup Group Play. The initial fixed portion therefore implies **1,200 unique games**, derived as 30 × 80 ÷ 2, not an observed payload row count.
+- Cup Group Play includes 60 games; knockout dates and the December 11 championship are identified. The release alone does not enumerate every fixture's regular-season eligibility.
+
+This is stronger primary support for **no regular-season results before opening cutoff**. Exact final-buzzer timestamps are not a blocker for this opening-only empty result set; they remain a separate deferred Today issue. The fixed fixture inventory still needs actual source rows, unique game/team IDs, UTC times, phase classification, and reconciliation of postponements/revisions. A current full-season schedule must not insert later Cup-dependent opponents into a historical opening edition.
+
+An ordinary public request to `https://cdn.nba.com/static/json/staticData/scheduleLeagueV2.json` returned **403** in this pass (earlier November 12 attempt timed out). No JSON payload rows were retrieved or counted; no bypass attempted. The release's links to the current schedule are not a downloaded historical inventory.
+
+**A useful public PDF was subsequently recovered:** [NBA regular-season schedule by date](https://cdn.nba.com/manage/2026/08/2026-27-NBA-Regular-Season-Schedule-By-Date.pdf), NBA-controlled host, 23 pages, explicitly **“AS OF AUGUST 13, 2026 | SUBJECT TO CHANGE”**. Parent ordinary curl download and `pdftotext -layout` succeeded. Observed artifact SHA-256: `5e82e37ef1b19e226dee57be69958b95b5694516280d3034aa7c1d64292b3570`. This is actual fixture inventory, not merely a schedule announcement.
+
+Parent structural extraction verified **1,200 unique numbered rows**, **30 teams with 80 appearances each**, **60 `C` Group Play markers**, no defined December 4–10 games, and earliest ET-derived UTC tip `2026-10-20T19:00:00Z`. The initial parser found only 1,197 rows because three neutral-site games use `vs`, not `at`; after including both connectors, all counts reconcile. The three `vs` rows are Denver–Indiana in Mexico City November 7, New Orleans–San Antonio in Paris January 14, and San Antonio–New Orleans in Manchester January 17. Do not infer their designated home/away identity solely from printed team order.
+
+The PDF's numbered **GAME** column is not yet mapped to authoritative NBA game IDs or local team UUIDs. Its August edition does not prove absence of revisions before October 20. Remaining schedule evidence is therefore the revision/continuity check, game-ID/home-away mapping (especially neutral sites), and explicit handling of unassigned Cup slots—not source nonexistence or missing exact completion times for the opening empty result set. Choosing that slot representation requires a later explicit product decision; no placeholders, inferred opponents or model changes are authorized here.
+
+### League-wide contractual research pass, November 16, 2026
+
+Two read-only researchers retrieved the actual dated Hoops Rumors offseason-summary bodies below; parent independently spot-checked Cleveland and Houston, including the source error and traded-player attribution. These are **reported contract samples for every successfully retrieved team**, not full opening payrolls. Dates are publication dates; timestamps without an identified timezone are not converted to UTC. Current observation is November 16. Summary sourcing is not automatically independent of its underlying reporters or other trackers.
+
+`PO` = player option, `TO` = team option. Contract totals are not annual salaries; “minimum” is not an exact dollar amount. Only an explicitly identified starting season establishes that an extension belongs in 2026-27. Guarantees refer to the reported scope, not inferred opening-day vesting.
+
+| Team | Retrieved source / publication | Additional reported terms and concrete limits |
+| --- | --- | --- |
+| Atlanta | [September 9](https://www.hoopsrumors.com/2026/09/nba-2026-offseason-check-in-atlanta-hawks.html) | Jock Landale one year/$14.1m fully guaranteed. Remaining individual schedules, bonus treatment and retained charges not established. |
+| Boston | [August 20](https://www.hoopsrumors.com/2026/08/nba-2026-offseason-check-in-boston-celtics.html) | Mitchell Robinson three years/$47,388,600, third-year PO. New reported sample does not amend the separately approved Boston approximation or certify its ledger. |
+| Brooklyn | [August 16](https://www.hoopsrumors.com/2026/08/nba-2026-offseason-check-in-brooklyn-nets.html) | Day'Ron Sharpe two years/$20m, second-year TO; Moritz Wagner two years/$18.45m, second-year mutual option. Annual schedules/option mechanics unresolved. |
+| Charlotte | [September 20](https://www.hoopsrumors.com/2026/09/nba-2026-offseason-check-in-charlotte-hornets.html) | Coby White three years/$74m fully guaranteed. Houston's August summary separately reports Finney-Smith traded to Charlotte and approximately $14.2m salary after a trade bonus; the October candidate places him in Atlanta. Summer destination is not cutoff ownership: intervening assignment/bonus allocation unresolved, not a Houston opening salary. |
+| Chicago | [September 3](https://www.hoopsrumors.com/2026/09/nba-2026-offseason-check-in-chicago-bulls.html) | Norman Powell two years/$44.075m, second-year TO; no full annual ledger. |
+| Cleveland | [September 17](https://www.hoopsrumors.com/2026/09/nba-2026-offseason-check-in-cleveland-cavaliers.html) | James Harden three years/$96.54m, third-year PO/15% kicker. Peyton Watson four years/$88m, fourth-year PO/**7.5% kicker** (parent read). Thomas Bryant one-year minimum fully guaranteed, Hezonja one-year minimum non-guaranteed at publication. Meleek Thomas four years/$9,264,648, first three guaranteed/fourth-year TO. Later vesting and individual cap charges unverified. |
+| Dallas | [September 11, 22:19](https://www.hoopsrumors.com/2026/09/nba-2026-offseason-check-in-dallas-mavericks.html) | Moussa Cisse two years/minimum, first-year $1,092,558 partial guarantee and second non-guaranteed; Tarik Biberovic two years/$6m, second-year TO. Klay reportedly surrendered $9.8m of $17,460,317 in buyout; retained accounting/offsets not established by simple subtraction. |
+| Denver | [September 13, 16:55](https://www.hoopsrumors.com/2026/09/nba-2026-offseason-check-in-denver-nuggets.html) | Spencer Jones two years/$11.75m fully guaranteed, reported $6m first year. Valančiūnas $2m partial guarantee reportedly stretched over three seasons; no complete annual retained-charge ledger. |
+| Detroit | [September 27](https://www.hoopsrumors.com/2026/09/nba-2026-offseason-check-in-detroit-pistons.html) | John Collins three years/$51m, years two/three non-guaranteed. Unknown future guarantee triggers are not zero future cap charges. |
+| Golden State | [September 12, 15:34](https://www.hoopsrumors.com/2026/09/nba-2026-offseason-check-in-golden-state-warriors.html) | Draymond Green one year/$27,678,571 fully guaranteed/15% kicker; Horford two years/$13,985,100 and Melton two years/$12,431,200, each final PO. Porziņģis two-year/$40m extension begins 2026-27; final PO partially guaranteed $3m. Earlier Niang/Williams samples still apply as reported, not complete payroll. |
+| Houston | [August 14, 21:56](https://www.hoopsrumors.com/2026/08/nba-2026-offseason-check-in-houston-rockets.html) | Eason five years/$81,509,460, final PO/10% kicker; Tate minimum with $1,039,669 partial protection. Smart table literally says **“$12,4321,200”**; narrative says rounded $12.4m over two years/final PO. Exact total unresolved; do not silently repair the printed number. Earlier summer Phillips/Tshiebwe Exhibit 10 terms are not their later opening two-way contracts. |
+| Indiana | [August 13](https://www.hoopsrumors.com/2026/08/nba-2026-offseason-check-in-indiana-pacers.html) | Oubre two years/$16.5m fully guaranteed; Nance one-year minimum fully guaranteed. Brown/Slawson one-year two-way with $91,000 partial protection; Brown reportedly rises to $339,441 at regular-season start, exact cutoff vesting unknown. Potter non-guaranteed before waiver is not an active opening IND salary. |
+| LA Clippers | [September 20, 16:11](https://www.hoopsrumors.com/2026/09/nba-2026-offseason-check-in-los-angeles-clippers.html) | Beal two years/$13,170,840, final PO with $3,373,020 partial guarantee/15% kicker; Jordan Miller three years/$15.3m, second non-guaranteed/third TO/3% kicker. Nick Martinelli two-year two-way, $91,000 initial protection with reported $339,441 season-start increase; cutoff vesting unknown. |
+| Memphis | [September 10, 10:35](https://www.hoopsrumors.com/2026/09/nba-2026-offseason-check-in-memphis-grizzlies.html) | Quinten Post three years/$26.1m, first guaranteed/second non-guaranteed/third TO; $3.915m unlikely incentives reportedly counted toward apron. Caldwell-Pope reportedly surrendered $3,876,529 of $21,621,500 buyout salary; residual charge and offsets remain separate unknowns. |
+| Milwaukee | [September 7](https://www.hoopsrumors.com/2026/09/nba-2026-offseason-check-in-milwaukee-bucks.html) | Gary Trent Jr. four years/$64m fully guaranteed. Report mentions investigation of deal; no investigation outcome inferred. Porter's later waiver liability remains separate. |
+| Minnesota | [September 18, 14:58](https://www.hoopsrumors.com/2026/09/nba-2026-offseason-check-in-minnesota-timberwolves.html) | Dosunmu five years/$112m/final PO; Kuminga two years/$12,431,200/final PO; Clark three years/$10m fully guaranteed. Konchar $6,165,000 reportedly stretched over three seasons. No complete season ledger or offset reconciliation. |
+| New Orleans | [September 24, 09:06](https://www.hoopsrumors.com/2026/09/nba-2026-offseason-check-in-new-orleans-pelicans.html) | Mathurin two years/$15,375,000/final PO; Watford one-year minimum/$250,000 partial protection. Jordan two-year minimum, rounded $3.9m/$4.1m; first-year cap hit reportedly $1.45m higher than one-year veteran-minimum treatment. Bey three-year/$55.5m fully guaranteed extension starts **2027-28**, not opening-season salary. |
+| New York | [August 30](https://www.hoopsrumors.com/2026/08/nba-2026-offseason-check-in-new-york-knicks.html) | Shamet four years/$23,978,467, partial guarantees/final PO; exact annual protection and trigger dates still needed. |
+| Oklahoma City | [August 28, 10:50](https://www.hoopsrumors.com/2026/08/nba-2026-offseason-check-in-oklahoma-city-thunder.html) | Hartenstein three years/$75m, final mutual option/15% kicker; Kenrich Williams one year/$5m guaranteed plus $500,000 unlikely incentives. Salary alone is not an apron ledger. |
+| Orlando | [August 25](https://www.hoopsrumors.com/2026/08/nba-2026-offseason-check-in-orlando-magic.html) | Carter, Isaac, Vučević one-year minimum deals. Isaac's previous contract waived/replaced: do not count both as active salaries or assume old retained obligations disappeared. |
+| Philadelphia | [August 29](https://www.hoopsrumors.com/2026/08/nba-2026-offseason-check-in-philadelphia-76ers.html) | Dean Wade four years/$38.7m, final partially guaranteed; LeBron James two-year minimum/final PO. Annual salary/cap-hit distinction and other obligations incomplete. |
+| Phoenix | [August 19, 10:28](https://www.hoopsrumors.com/2026/08/nba-2026-offseason-check-in-phoenix-suns.html) | Gillespie four years/$48m and Mark Williams three years/$38m fully guaranteed; Goodwin three years/$19m/final PO. Brooks $72,999,999 fully guaranteed extension begins **2027-28**, not 2026-27. |
+| Portland | [September 4, 16:01](https://www.hoopsrumors.com/2026/09/nba-2026-offseason-check-in-portland-trail-blazers.html) | Robert Williams three-year/$43.5m extension starts 2026-27, second-year $5m partial guarantee/third non-guaranteed; Potter $2,801,346 non-guaranteed expiring salary. Morant reported $87m guaranteed over next two seasons, not a single-year amount. Youngblood classification still separate. |
+| Sacramento | [September 15, 16:07](https://www.hoopsrumors.com/2026/09/nba-2026-offseason-check-in-sacramento-kings.html) | Achiuwa two years/$11,227,850 fully guaranteed; Emanuel Sharp three years/$6,346,496, first two guaranteed/final TO. DeRozan $10m partial guarantee reportedly stretched across three seasons; annual retained-charge/offset proof still missing. |
+| Toronto | [September 22](https://www.hoopsrumors.com/2026/09/nba-2026-offseason-check-in-toronto-raptors.html) | Leonard two-year/$115m extension begins **2027-28**; no 2026-27 amount derived from it. Earlier Anderson/Shead reported samples remain partial. |
+| Utah | [August 27, 16:39](https://www.hoopsrumors.com/2026/08/nba-2026-offseason-check-in-utah-jazz.html) | Nurkić two years/$22m fully guaranteed; Hayes and Okogie each two years/$12m/final TO; Bamba two-year minimum, first-year $200,000 partial protection/second-year TO. Cutoff composition/vesting still unresolved. |
+| Washington | [August 24](https://www.hoopsrumors.com/2026/08/nba-2026-offseason-check-in-washington-wizards.html) | Trae Young four years/$212,799,690, PO/7.5% kicker; Middleton three years/$17,612,204, second-year $908,878 partial guarantee/third non-guaranteed. Okpara/Watkins two-way partial-protection reports do not settle every opening guarantee; annual schedules and PO year require further itemization. |
+
+Indiana and Washington's first predicted check-in URLs returned 404 to the researcher; exact failed spellings were not retained in its first handoff, so those are **unreproducible attempt details**, not precise URL-level failure records or proof a source does not exist. A scoped follow-up recovered their August bodies above, superseding the source-availability gap. Historical Spotrac cap pages exposed premium-gated content; no access bypass attempted and no historical ledger admitted.
+
+Miami, Lakers and San Antonio remain covered by the detailed observations and dated reports above. This pass extends **contract-source research** league-wide, not full player-by-player verification. Every team's untouched annual schedules, annual versus total guarantees, option status/deadlines, incentives, kicker treatment and retained obligations remain explicit work, not zeroes. Reported summer transactions do not by themselves prove opening roster membership or unchanged financial terms.
+
+#### Retained charges and guarantee follow-up
+
+| Case / source | Supported report | Remaining cutoff uncertainty |
+| --- | --- | --- |
+| [Porter waiver, October 19, 15:59](https://www.hoopsrumors.com/2026/10/bucks-cut-kevin-porter-jr.html), parent-fetched | Bucks placed Porter on waivers; reported **$5.39m cap hit if unclaimed**. Official 03:36Z release already bounds waiver request before cutoff. | Claim/clearance status at cutoff and exact annual charge/offsets not established. Researcher retrieved [October 22 clearance report](https://whynba.com/nba-waiver-results-porter-powell-knecht-pedulla-peavy-clear-two-way-spots/); later clearance must not be moved earlier. Do not delete the liability. |
+| [Klay buyout, August 22, 15:57](https://www.hoopsrumors.com/2026/08/mavericks-notes-thompson-buyout-schmitz-biberovic.html), parent-fetched | Reports **approximately $9.8m surrendered from $17.5m**. Researcher also retrieved [August 21 official buyout release](https://www.nba.com/mavs/news/dallas-mavericks-and-klay-thompson-reach-buyout-agreement), terms undisclosed. | Parent body does **not** explicitly state $7.7m retained: that is approximate subtraction, correcting the worker's overstatement. Exact executed buyout, offsets and cap allocation remain unverified. That report also estimates new Miami deal around $13m, conflicting with later $11.48m reporting. |
+| [Richards protection report, October 21](https://www.hoopsrumors.com/2026/10/nick-richards-2026-27-salary-becomes-guaranteed.html), researcher-fetched | Reports remained through opening night, salary $3,066,143/cap hit $2,449,421 and guarantee becoming full. | Publication is after cutoff; effective opening-night hour is not supplied. Supports the earlier trigger report but does not resolve SalarySwish's January deadline or protection exactly at midnight. |
+| [Guarantee-date tracker](https://www.hoopsrumors.com/2026/05/early-nba-salary-guarantee-dates-for-2026-27.html), parent-fetched; published May 21, mutable | Explains January 7 retention versus January 10 league guarantee/waiver-clearance distinction, and explicitly calls its early deadlines tentative because dates may be moved privately. | Calendar passage alone is not definitive individual-contract proof. A tracker's January 10 field must not be used as the last safe waiver-request date. |
+| [Non-guaranteed contracts tracker](https://www.hoopsrumors.com/2026/07/2026-27-non-guaranteed-contracts-by-team.html), researcher-fetched; updated November 14 | Gardner still listed $500,000 partial protection; Richards no longer among remaining non-fully-guaranteed contracts. | Current list cannot retrospectively prove cutoff state; absence is not an independently disclosed guarantee amount. |
+
+Later reporting is not excluded merely because it is later: it may retrospectively establish an earlier event when its effective bound is explicit. Here the unresolved question is **which event/time/condition it establishes**, not whether every source was available to the public at the cutoff.
+
+#### Primary season thresholds and archive limits
+
+Parent retrieved the [NBA's June 30, 2026 official cap release](https://www.nba.com/news/nba-salary-cap-2026-27-season), displayed 22:05 (publication timezone unspecified). It explicitly makes cap/tax effective **July 1, 00:01 ET**, before cutoff: cap **$164,961,000**, tax **$200,428,000**, minimum team salary **$148,465,000**, first apron **$209,015,000**, second apron **$221,686,000**; non-taxpayer/taxpayer/room MLE **$15,044,000 / $6,064,000 / $9,366,000**. These disclosed season thresholds are stronger than rounded offseason summaries, but do not prove any particular team's hard-cap trigger or financial legality. No application constants changed.
+
+Public Internet Archive CDX requests returned empty JSON arrays for [Miami payroll October 1–20 captures](https://web.archive.org/cdx/search/cdx?url=basketball-reference.com/contracts/MIA.html&output=json&filter=statuscode:200&from=20261001&to=20261020&collapse=timestamp:8) and the [bounded contracts-page wildcard](https://web.archive.org/cdx/search/cdx?url=basketball-reference.com/contracts/*.html&output=json&filter=statuscode:200&from=20261001&to=20261020&collapse=urlkey&fl=timestamp,original&limit=100). This is a negative index result for these queries, not proof no historical payroll exists elsewhere. No archived body was retrieved or admitted.
+
+### Further composition evidence and bounded dispositions, November 16, 2026
+
+The researcher retrieved the new bodies below. Parent re-downloaded/text-extracted the Tucson candidate PDF and directly compared its Detroit, New York and Utah columns. Detroit's 18 names/classes and Utah's 18 projected names/classes match. New York accounts for 17 compatible slots/classes, but a subsequent parent body check found garbled transcription, not independently spelled canonical identities. Publication versus observation/effectiveness remains distinct.
+
+| Team / new source | Retrieved evidence | Disposition |
+| --- | --- | --- |
+| [Detroit / MLive, October 17, 21:43 ET](https://www.mlive.com/pistons/2026/10/pistons-make-two-cuts-to-roster-following-final-preseason-game.html) (`October 18 01:43Z`) | Standard: Cunningham, Jenkins, Joe, Lanier, Okorie, Robinson, Green, Holland, Huerter, Prince, Thompson, Collins, Duren, Reed, Smith; two-way Elijah Harkless, Isaac Jones, Ugonna Onyenso. Full first names in retrieved body match candidate, including Tolu Smith/Paul Reed and Javonte Green. Ukomadu/Williams cut. | Upgrade E→C for full secondary opening list; no official-list or final continuity certification. Parent's separate ordinary HTTP body check returned 403; researcher body remains the identified evidence, not a claimed parent retrieval. |
+| [New York / October 19 podcast transcript](https://exa.ai/library/podcast/h4936km5x9z/episode/rf9z7mqkq63); researcher reports 19:10Z, parent body exposes date only | Accounts for 14 standard and three two-way slots corresponding to candidate Brunson/Hart/Towns/Bridges/Anunoby/Shamet/McBride/Drummond/Alvarado/Clarkson/Diawara/Kolek/Wiseman/Dadiet and McCullar/Nickel/Akins. Canonical spellings are from candidate, **not verbatim transcript**: retrieved text includes “Carl Anthony Towns,” “Mikhail Bridges,” “Bakom Dadie,” “Kevin McCullers Jr.” and other transcription errors. | Upgrade E→C for retrieved dated secondary opening commentary/list, not exact spelling/identity certification. Parent directly retrieved body; source says transcript data provided by Particle and podcast is unaffiliated with NBA. Full-list completeness is slot-level, with identity/provenance limits. |
+| [Utah / SI, October 19](https://www.si.com/nba/jazz/onsi/utah-jazz-opening-night-roster-takes-shape-after-final-cuts-what-to-know), hour unavailable | **Projection:** Keyonte George, Darryn Peterson, Lauri Markkanen, Jaren Jackson Jr., Jusuf Nurkić, Isaiah Collier, Brice Sensabaugh, Ace Bailey, Kyle Filipowski, Jaxson Hayes, Svi Mykhailiuk, Josh Okogie, Josh Green, Mo Bamba, Tony Bradley; Alexander/Hinson/Ingram two-way. | Full candidate comparison improves, but projection is not finality/continuity proof. Remains E; later Bufkin move not backdated. |
+| [Boston / Hardwood Houdini, October 18](https://hardwoodhoudini.com/dont-expect-celtics-fill-their-final-roster-spot-any-time-soon) | Carter final two-way slot; Uzan/McGlothan/DeVries/Gray waived; reports 14+3, without full final names. | Earlier count/cut evidence, not complete pre-cutoff list. Remains D for best full-list timing. |
+| [Dallas / DMN, October 19, 10:00 CDT](https://www.dallasnews.com/sports/mavericks/article/mavs-waive-dwight-powell-22483639.php) (`15:00Z`) | Powell cut, 15 standard; no complete named standard/two-way list. | Corroborates count, not names; remains B. |
+| [Portland / Sport News Africa](https://sportnewsafrica.com/en/news/nba-trail-blazers-the-keys-to-a-2026-2027-season-built-around-morant-lillard-and-avdija) | Published October 18 but body says roster updated October 20; 17 names, Kent/Tonje two-way, Youngblood availability “to be monitored.” | Internal timing inconsistency and no decisive Youngblood class. Remains E, no selection of standard versus two-way. |
+
+Additional bounded searches for **Brooklyn, Chicago, Cleveland, Denver, Houston, Clippers, Atlanta, Charlotte and Oklahoma City** produced no new usable pre-cutoff final named list. Chicago's surfaced game-notes edition was November 11; CLE current/post-cutoff RealGM list, DEN October 20 preview and later/current roster results were excluded. Phoenix's already-inspected artwork and known Reath conversion were not new evidence; Timme/Spencer classes remain unsupported by the artwork. Exact unsuccessful query strings/URLs were not all retained in the worker handoff: these are bounded negative findings, not reproducible URL-level failures. Do not repeat those same broad opening-roster probes without a new artifact lead.
+
+Parent also re-fetched the [NBA league-wide roster article](https://www.nba.com/news/nba-rosters-set-for-2026-27-regular-season): body displays October 20, 00:01 (timezone unavailable), whereas search displayed October 19, 17:01. It links current team rosters rather than preserving named historical lists. It **does not authenticate the Tucson PDF** or settle cutoff membership. A further exact-season NBA-hosted roster-PDF search returned no results; that is not proof no original exists.
+
+**Current composition coverage:** A9/B1/C9/D4/E7. All 30 teams have an assessment and some reported contract evidence, but **0/30 complete financial ledgers** and no fully admitted initial snapshot. No new approximation approved.
+
 ## Checks
 
 Run the focused projection regression tests with `bun run test -- tests/application/games/prepareRealSchedule.test.ts`. They cover strict cutoff behavior, aligned standings, unknown completion times, invalid/mismatched records, and unchanged input after rejection.
