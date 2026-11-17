@@ -88,6 +88,63 @@ describe("real schedule initialization projection", () => {
     expect(JSON.stringify(input)).toBe(before);
   });
 
+  it("uses a pre-cutoff final observation as an upper bound, not an invented completion time", () => {
+    const input = snapshot();
+    Object.assign(input.games[0], {
+      completedAt: null,
+      finalObservedAt: "2026-11-12T04:59:59Z",
+    });
+    const before = JSON.stringify(input);
+    const prepared = prepareRealSchedule(input, 2026, cutoff);
+    expect(prepared.games[0]).toEqual({
+      sourceGameId: "source-game-1",
+      scheduledAt: input.games[0].scheduledAt,
+      homeTeamId: home,
+      awayTeamId: away,
+      status: "completed",
+      finalObservedAt: "2026-11-12T04:59:59Z",
+      homeScore: 110,
+      awayScore: 100,
+    });
+    expect(prepared.standings).toEqual([
+      { teamId: home, wins: 1, losses: 0 },
+      { teamId: away, wins: 0, losses: 1 },
+      { teamId: idle, wins: 0, losses: 0 },
+    ]);
+    expect(JSON.stringify(input)).toBe(before);
+  });
+
+  it.each([
+    "2026-11-12T05:00:00Z",
+    "2026-11-12T06:00:00Z",
+  ])("does not backdate a final status observed at or after cutoff: %s", (finalObservedAt) => {
+    const input = snapshot();
+    Object.assign(input.games[0], { completedAt: null, finalObservedAt });
+    const prepared = prepareRealSchedule(input, 2026, cutoff);
+    expect(prepared.games[0]).toEqual({
+      sourceGameId: "source-game-1",
+      scheduledAt: input.games[0].scheduledAt,
+      homeTeamId: home,
+      awayTeamId: away,
+      status: "scheduled",
+    });
+    expect(prepared.standings.every((row) => row.wins === 0 && row.losses === 0)).toBe(true);
+  });
+
+  it.each([
+    { completedAt: null, finalObservedAt: "2026-11-11T23:59:59Z" },
+    { completedAt: null, finalObservedAt: "2026-11-12T12:00:01Z" },
+    { completedAt: "2026-11-12T03:00:00Z", finalObservedAt: "2026-11-12T02:59:59Z" },
+    { completedAt: null, finalObservedAt: "2026-11-12T04:00:00Z", homeScore: null },
+    { completedAt: null, finalObservedAt: "2026-11-12T04:00:00Z", awayScore: 110 },
+  ])("rejects inconsistent final observation evidence %# without mutation", (evidence) => {
+    const input = snapshot();
+    Object.assign(input.games[0], evidence);
+    const before = JSON.stringify(input);
+    expect(() => prepareRealSchedule(input, 2026, cutoff)).toThrow();
+    expect(JSON.stringify(input)).toBe(before);
+  });
+
   it.each([
     [2025, cutoff],
     [2026, new Date("2026-11-11T05:00:00Z")],

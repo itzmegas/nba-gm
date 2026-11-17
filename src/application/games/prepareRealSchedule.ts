@@ -19,6 +19,7 @@ const snapshotSchema = z.strictObject({
         homeTeamId: z.uuid(),
         awayTeamId: z.uuid(),
         completedAt: instant.nullable(),
+        finalObservedAt: instant.optional(),
         homeScore: score,
         awayScore: score,
       })
@@ -33,6 +34,7 @@ interface InitialRealGame {
   awayTeamId: string;
   status: (typeof SCHEDULED_GAME_STATUS)[keyof typeof SCHEDULED_GAME_STATUS];
   completedAt?: string;
+  finalObservedAt?: string;
   homeScore?: number;
   awayScore?: number;
 }
@@ -73,18 +75,23 @@ export function prepareRealSchedule(raw: unknown, seasonYear: number, cutoff: Da
       awayTeamId: game.awayTeamId,
     };
 
-    if (game.completedAt !== null) {
-      const endTime = Date.parse(game.completedAt);
+    const completionTime = game.completedAt === null ? null : Date.parse(game.completedAt);
+    const finalObservedTime =
+      game.finalObservedAt === undefined ? null : Date.parse(game.finalObservedAt);
+    const endBound = completionTime ?? finalObservedTime;
+    if (endBound !== null) {
       if (
         game.homeScore === null ||
         game.awayScore === null ||
         game.homeScore === game.awayScore ||
-        endTime < Date.parse(game.scheduledAt) ||
-        endTime > observedTime
+        endBound < Date.parse(game.scheduledAt) ||
+        endBound > observedTime ||
+        (finalObservedTime !== null &&
+          (finalObservedTime < endBound || finalObservedTime > observedTime))
       ) {
         throw new Error("Invalid final result or completion evidence in real schedule");
       }
-      if (endTime < cutoffTime) {
+      if (endBound < cutoffTime) {
         const winner = game.homeScore > game.awayScore ? home : away;
         const loser = winner === home ? away : home;
         winner.wins++;
@@ -92,7 +99,8 @@ export function prepareRealSchedule(raw: unknown, seasonYear: number, cutoff: Da
         games.push({
           ...fixture,
           status: SCHEDULED_GAME_STATUS.COMPLETED,
-          completedAt: game.completedAt,
+          ...(game.completedAt !== null ? { completedAt: game.completedAt } : {}),
+          ...(game.finalObservedAt !== undefined ? { finalObservedAt: game.finalObservedAt } : {}),
           homeScore: game.homeScore,
           awayScore: game.awayScore,
         });

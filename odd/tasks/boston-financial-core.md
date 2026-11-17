@@ -1,5 +1,5 @@
 # Boston playable financial core
-Objective: implement the approved Boston financial approximation, then authoritative free-agency enforcement.
+Objective: advance real dated modern scenarios, prioritizing Start Today acquisition/reconstruction, then resume the approved Boston financial core.
 Branch: feat/real-game-scenarios; baseline: 0ab0bdb1ac60d5a0c8275a58d8e7ad79ec3743d6. Delivery: ask-on-risk; chain: feature-branch-chain (user selected). Forecast exceeds 400 authored lines; keep coherent review slices. Runner: Bun/Vitest and isolated local PostgreSQL; no remote database access.
 
 ## Specs
@@ -12,7 +12,8 @@ Branch: feat/real-game-scenarios; baseline: 0ab0bdb1ac60d5a0c8275a58d8e7ad79ec37
 - S6: User: "Si, la idea es que en la página de nueva partida, tenemos la seleccion de la ERA y luego el equipo. Si se selecciona la era actual que permita seleccionar si empezamos hoy o al inicio de temporada. Le agregaria un \"settings\" porque a futuro quisiera expandir esas opciones, como hacer el draft de fantasía o sin salary cap, etc, pero por el momento comenzamos solo con esa opción de \"hoy\" o \"inicio de temporada\"." Add a settings section for the modern era with only the two requested start modes. Fantasy draft and disabling the salary cap are explicitly future scope, not controls to add now. Historical-era creation stays unchanged. Each start mode must identify its actual dataset cutoff, not merely alter the simulation date.
 - S7: User: "Si, me parece bien ese corte." This accepts the immediately preceding proposal: "Para **“Hoy”**, recomiendo arrancar a las **00:00 de Nueva York**, incluyendo los resultados hasta el día anterior; así evitamos partidos a medio jugar." Resolve New York's local date at creation time, including daylight-saving transitions, independently of the browser's timezone. Results must be completed before that cutoff; do not silently include games still in progress.
 - S8: User: "Si mejor vayamos con la primera opción, hagamoslo bien." This accepts real dated initialization, not date-only simulated starts. Preserve dated roster/contract snapshots and initialize the real schedule and results consistently with the approved cutoff; never silently substitute current rosters or synthetic fixtures. Offline/local versioned snapshots remain valid inputs with their original provenance.
-- S9: User: "Si, vamos con ese enfoque, demosle prioridad entocnes a eso. Primero la investigaci'on para el snapshot inicial entonces." Prioritize research for a self-assembled versioned season-opening snapshot with public evidence and disclosed approximations; Today is deferred. New consequential approximation policies remain proposals until approved. User: "Bien guardemos esta investigacion y sigamos con proxima." User: "Bien, perfecto anotemos esto y continuemos con mas equipos. Una vez que tengamos relevados todos los equipos podemos contrastar toda la info faltante y tomamos una decision." Record evidence, survey all teams, then consolidate missing information before the user's decision; do not infer new approximations from research progress. User: "Al terminar estas cuatro discrepancias, continuá con los faltantes de composición restantes. Después abordaremos contratos y presentaremos los desconocidos concretos antes de decidir nuevas aproximaciones." Attempted research is not completed reconciliation. User, November 16: "vamos con los contratos" authorizes contract research for the immediately preceding Lakers/Miami/San Antonio batch without declaring remaining league composition gaps resolved. Current user goal: "Completar la investigación pública del snapshot inicial NBA 2026-27, con corte 2026-10-20T04:00:00Z, y entregar una evaluación consolidada de qué datos están respaldados, cuáles son contradictorios y cuáles siguen desconocidos." Current constraint: "Solo investigación y documentación." Continue bounded useful research across teams without routine confirmation; preserve failed attempts and financial distinctions, consolidate approximation decisions without taking them, keep T6 open when proof remains missing. Full current request is retained verbatim in L58.
+- S9: Current user goal supersedes the prior opening-first/read-only direction retained in L58: "Avanzar con “Comenzar hoy”: obtener y reconstruir planteles, contratos, calendario, resultados y posiciones con datos reales. No reiniciar la investigación histórica de apertura ni hacer análisis exhaustivo de cada movimiento." User: "Avanzar con implementación local y tests donde los datos ya alcancen. Mantener el seguimiento existente actualizado." Keep T6 open until the actual snapshot is reconstructed and validated; endpoint access is already proven.
+- S10: User: "Priorizar plantillas de jugadores estándar." User: "Usar el tracker oficial https://gleague.nba.com/twowayplayers para los two-way, aceptando discrepancias con otras fuentes." User: "La cantidad exacta NO está decidida; preguntarla cuando sea necesario, sin asumirla." User: "Esto no autoriza inventar salarios, garantías ni cargos financieros faltantes." Version actual payloads and reuse existing adapters/projection. User: "No inventar horarios de finalización: evidencia fiable de estado final antes del corte puede bastar, pero debe representarse como tal, no como un completedAt ficticio." Do not run ingest_data.py/seeders, read credentials, access remote DBs, modify existing saves, publish or enable trades. Use the existing .venv/bin/python; no installation. Preserve historical creation and local changes. The complete current request is retained in L69.
 
 ## Tasks
 
@@ -21,8 +22,10 @@ Branch: feat/real-game-scenarios; baseline: 0ab0bdb1ac60d5a0c8275a58d8e7ad79ec37
 - T3 [S3,S4,S5] inline (no writer trigger); pending; commit pending; authoritative SQL and isolated mutation tests; independent verification required for persisted financial state, permissions and locking changes (risk items 1,2,4 as applicable).
 - T4 [S5,S6,S7] inline (no writer trigger); partial, dated initialization unavailable; commit b39c72a; isolated selector and cutoff tests passed, creation page/hook intentionally unchanged. No fake as-of behavior on live imports.
 - T5 [S5,S7,S8] inline (no writer trigger); complete for the isolated projection only; commit 7ac0982; normalized snapshot validation, cutoff projection and aligned standings covered by 18 tests. Raw-provider acquisition and complete scenario admission remain pending, not certified by this projection.
-- T6 [S5,S8,S9] inline documentation (no writer trigger), bounded read-only research delegated for evidence-budget mapping; open, source admission blocked on unavailable composition/financial proof; no new commit authorized. All 30 teams have composition assessment and reported contract samples, not full ledgers; official August schedule PDF structurally checked, revision/ID mapping pending. Obtain/admit dated roster, contract and real-game source snapshots. Do not replace missing proof with current rosters or guessed completion times.
+- T6 [S5,S8,S9,S10] inline (no writer trigger), bounded read-only maps delegated only for evidence-budget decisions; open. Prioritize actual Today roster/contract acquisition and concrete financial gaps, not historical movement research. Earlier all-team research is evidence, not a complete ledger. Obtain/admit versioned sources; do not invent missing financial facts or completion times.
 - T7 [S5,S6,S7,S8] inline (no writer trigger); pending T6; commit pending; persist scenario binding and initialize per-game rosters/contracts, real schedule/results/standings coherently before activation; preserve existing saves and historical behavior. Risk assessment/independent verification required over actual persisted/auth/locking changes.
+- T8 [S8,S9,S10] inline (no writer trigger); checking, commit pending; actual NBA schedule/three boxscores/current roster, B-Ref contracts and official two-way captures retained; phase catalog and offline regressions pass. This bounded acquisition/classification unit is not T6 admission. About 650 authored lines including the previously untracked probes, tests and source documentation form one coherent unit; generated payloads excluded. Existing feature-branch-chain retained; no size-only split or publishing.
+- T9 [S7,S8,S9,S10] inline (no writer trigger); checked, commit pending; prepareRealSchedule accepts explicit observed-final upper bounds without fabricated completedAt; prior exact-completion behavior preserved. Risk: item 3 (existing projection evidence contract); independent verifier PASS, 81 legacy differential cases identical; regression probes retained.
 
 ## Log
 
@@ -202,3 +205,86 @@ Branch: feat/real-game-scenarios; baseline: 0ab0bdb1ac60d5a0c8275a58d8e7ad79ec37
 - L66 Checks:30unique composition/30financial rows;A9/B1/C9/D4/E7;27new-source teams+3detailed;L1–L65/anchors/cutoff/schedule assertions/git diff --check passed. bun biome check:474files, only known manifest final-newline error(exit1), byte-identical HEAD, no fixes. No functional RED/suite/browser/DB/TEST/integration for passive docs. Risk:none for docs, historical proof incomplete.
 - L67 First in-place #3423 update succeeded but full-readback assertion failed at the tool's content bound. Shortened only new narrative L59–L66, preserving prior history and verbatim L58; resynchronize/read back this exact current file before claiming full mirror success.
 - L68 Full #3423 readback through L67 then matched the exact local task payload (48,559bytes including locator). Mirror-size incident resolved without replacing local history from stale memory; final payload includes this entry and is subject to the same exact readback check. No commits/publishing or changes beyond the three documentation files.
+- L69 User continuation, November 17, 2026 (verbatim):
+
+  > Continuar en /src/propios/nba-gm, rama feat/real-game-scenarios.
+  >
+  > OBJETIVO
+  > Avanzar con “Comenzar hoy”: obtener y reconstruir planteles, contratos, calendario, resultados y posiciones con datos reales. No reiniciar la investigación histórica de apertura ni hacer análisis exhaustivo de cada movimiento.
+  >
+  > RECUPERACIÓN
+  > Recuperar Engram de nba-gm, especialmente el resumen #3566 y la actualización #3567.
+  > Leer:
+  > - docs/REAL_GAME_SCENARIOS.md
+  > - odd/tasks/boston-financial-core.md
+  > - scripts/probe_nba_endpoints.py
+  > - scripts/test_probe_nba_endpoints.py
+  >
+  > Revisar git status y preservar los cambios:
+  > - docs/REAL_GAME_SCENARIOS.md modificado.
+  > - Los dos scripts del probe están sin trackear.
+  > - Último commit de investigación: f0273e7.
+  > No sobrescribir el seguimiento local con el antiguo espejo #3423.
+  >
+  > DECISIONES DEL USUARIO
+  > - Priorizar plantillas de jugadores estándar.
+  > - Usar el tracker oficial https://gleague.nba.com/twowayplayers para los two-way, aceptando discrepancias con otras fuentes.
+  > - No necesitamos exactitud absoluta para cada movimiento.
+  > - Se propuso usar unos días de margen para disponer de información estable. La cantidad exacta NO está decidida; preguntarla cuando sea necesario, sin asumirla.
+  > - Esto no autoriza inventar salarios, garantías ni cargos financieros faltantes.
+  >
+  > ESTADO VERIFICADO
+  > Existe .venv con nba_api==1.12.0, instalada por petición explícita.
+  > Usar .venv/bin/python, no el Python del sistema.
+  >
+  > Comando funcional:
+  > .venv/bin/python scripts/probe_nba_endpoints.py --sdk --season 2026-27 --timeout 10
+  >
+  > Con SDK funcionaron:
+  > - Calendario 2026-27: 1.274 entradas, 272 con estado final.
+  > - Boxscore del ejemplo obtenido del calendario: 0012600009, Toronto 105 / Miami 129.
+  > Ese partido es de octubre 3, anterior al inicio de temporada. NO interpretar los totales como calendario exclusivo de temporada regular.
+  > El boxscore observado no contiene completedAt.
+  >
+  > Los pedidos HTTP directos habían fallado; no repetirlos como prueba de que el SDK es inaccesible.
+  > La causa de la diferencia no está aislada.
+  >
+  > VERIFICACIONES
+  > - 6 tests offline del probe pasan.
+  > - Vitest: 149 archivos / 1.254 tests pasan.
+  > - pip check pasa.
+  > - Verificación independiente: PASS, sin bloqueadores.
+  > - Scratch del verificador eliminado.
+  > - Biome falla únicamente por el formato preexistente de .engram/manifest.json; no corregirlo incidentalmente.
+  > - RDD está deshabilitado por preferencia clone-local.
+  >
+  > TRABAJO SIGUIENTE
+  > 1. Obtener y conservar payloads reales versionados del calendario y boxscores.
+  > 2. Separar temporada regular, pretemporada, playoffs y partidos de NBA Cup según evidencia del proveedor.
+  > 3. Reutilizar prepareRealSchedule y los adaptadores existentes; identificar qué falta conectar, sin duplicarlos.
+  > 4. Reconstruir resultados y posiciones coherentes con el corte. No inventar horarios de finalización: evidencia fiable de estado final antes del corte puede bastar, pero debe representarse como tal, no como un completedAt ficticio.
+  > 5. Cruzar plantillas estándar con contratos de Basketball-Reference y completar two-way desde el tracker oficial.
+  > 6. Presentar solamente faltantes financieros concretos; no convertir desconocidos en cero.
+  > 7. Avanzar con implementación local y tests donde los datos ya alcancen. Mantener el seguimiento existente actualizado.
+  >
+  > FUENTES
+  > - https://www.basketball-reference.com/contracts/players.html
+  > - https://gleague.nba.com/twowayplayers
+  > - https://www.hoopsrumors.com/2026/07/2026-27-nba-two-way-contract-tracker.html
+  > - Documentación de nba_api en github.com/swar/nba_api
+  >
+  > LÍMITES
+  > No ejecutar ingest_data.py ni los seeders: leen credenciales y escriben en Supabase.
+  > No acceder a bases remotas, modificar partidas existentes, publicar cambios ni habilitar trades.
+  > No instalar nuevamente nba_api.
+  > Preservar creación histórica y partidas existentes.
+  > No declarar terminada la integración solo porque funcionan los endpoints.
+  > Queda pendiente reconstruir y validar el snapshot; el acceso a la API ya está comprobado.
+- L70 Recovery: exact workspace/project nba-gm; #3566/#3567 read, SDK verification already PASS with no pending actor. Confirmed branch, f0273e7 and original three local changes; .venv reports nba_api 1.12.0, RDD off clone-local. Local task file read before reconciling S9/S10; no stale mirror restoration. T8 implementation stays inline; one read-only map delegated because adapter/source understanding exceeded the evidence budget. Mirror synchronization pending until readback.
+- L71 T8 RED: optional --output-dir regression failed with unrecognized argument (six prior tests passed). GREEN: seven offline probe tests passed. SDK captures saved under data/real-scenarios/2026-27/2026-11-17 with exclusive creation: 1,274 schedule entries plus preseason 0012600009, regular 0022600001 and Cup group 0022600015 boxscores. Finals observed after the current midnight are not historical completion evidence. Raw inventory: 67 explicitly labeled preseason, 1,206 regular-ID entries including six unassigned Cup quarter/semi placeholders, one explicitly labeled Cup championship; 205 regular final statuses. Actual payloads, not an admitted snapshot. Source-independent projection reuse and missing persistence/version/UUID seams confirmed by the bounded map; no DB operations.
+- L72 T9 RED observed before implementation: new finalObservedAt cases failed strict schema validation (3 failed/23 passed). GREEN: 26 projection tests passed. Independent verifier PASS: 24 additional probes, unchanged input hashes, 81 baseline/candidate legacy cases byte-identical. Retained those probes as prepareRealScheduleEvidence.test.ts; no code correction requested. Exact completion remains authoritative with consistent later final observation; equality/late observed-only evidence excludes results and standings. This does not certify complete Today initialization.
+- L73 T8 source catalog RED: absent module; GREEN: six source tests using the retained real schedule. Self-check then exposed a conflicting preseason label/004 namespace: observed RED (1 failed/7 passed), corrected the new isolated classifier, and added documented playoff-namespace coverage. Official NBA Cup 101 retrieved: groups/quarters/semis count regular standings, final excluded. TBD times/opponents stay unresolved, not fabricated fixtures.
+- L74 Current-source acquisition: CommonAllPlayers 527 rows/523 assigned, B-Ref global 462 contracts, official tracker 90 players (header excluded via existing team map). Bun tracker request timed out; webfetch recovered complete HTML. A second read-only map identified existing identity/team/parser seams but could not execute the join; parent ran it in memory with those existing helpers and assertions. Diagnostic records 418 exact contract matches, 87 exact tracker matches, 19 remaining roster records: eight identity leads (including Udeh punctuation), six duplicate-payroll blockers and five without corresponding contract rows (Robinson CHI, Jackson IND, Cardwell SAC, Bradley UTA, Vukčević WAS). Twenty-five remaining-guaranteed totals blank; no zeros/defaults or deleted liabilities. Actual global source retained; generated per-team parser metadata is explicitly not provenance. No historical cutoff or complete financial ledger admitted.
+- L75 First full checks: 150 Vitest files/1,268 tests and tsc passed; Biome failed only the unchanged manifest, with the large schedule reported outside its processing-size limit. Parent spot check after retaining verifier probes: 56 tests passed. Final checks follow classifier correction and new passive captures; source projection unchanged since independent PASS. RDD remains disabled/unmanaged; no DB, credentials, seeders, installations, existing-save changes, trades or remote publication.
+- L76 Final suite passed 151 files/1,294 tests; tsc found a null-only inferred fixture field in the retained verifier test. Parent corrected only its nullable type annotation; targeted recheck follows, not another full sweep. Biome still only the known manifest failure. Engram in-place mirror append was refused: "replacement result exceeds maximum observation length". The local full task document remains authoritative and preserved. #3423 has only partially updated headers/tasks through the old log; full mirror is pending, not synchronized. Do not restore the task file from it.
+- L77 Parent targeted recheck: tsc exit 0, 50 projection/evidence tests passed, Biome changed test passed, git diff --check passed. Actual three boxscores match schedule IDs/teams/tips/scores; catalog has 1,200 defined regular games and 30×80 appearances. Reconciliation arithmetic revealed one contract/tracker overlap: Pete Nance (MIL), official two-way but B-Ref salary $2,537,526. Keep accepted tracker membership; amount is not admitted as two-way terms. Diagnostic/docs now distinguish this concrete conflict instead of counting 418 matches as standard contracts.
