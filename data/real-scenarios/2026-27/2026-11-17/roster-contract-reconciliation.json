@@ -1,0 +1,1504 @@
+{
+  "kind": "current-source-reconciliation-not-admitted-scenario",
+  "generatedAt": "2026-11-17T09:33:24.478Z",
+  "sourceCaptures": ["common-all-players.json", "contracts-players.json", "gleague-two-way.json"],
+  "method": "Existing per-team BRef parser applied to team-filtered source rows in memory; generated team-page metadata is NOT provenance. Actual source is contracts-players.json. Existing team-qualified identity reconciler and name canonicalization; no curated exceptions.",
+  "cutoffAt": null,
+  "rosterPlayers": 523,
+  "contractRows": 462,
+  "officialTwoWayPlayers": 90,
+  "matchedContractPlayers": 418,
+  "matchedOfficialTwoWayOnNbaRoster": 87,
+  "officialTwoWayWithContractRow": [
+    {
+      "name": "Pete Nance",
+      "team": "MIL",
+      "basketballReferenceSalary2026": 2537526,
+      "resolution": "Official tracker determines two-way membership; do not treat the conflicting payroll amount as admitted two-way terms."
+    }
+  ],
+  "unmatchedRosterPlayers": [
+    {
+      "nbaId": 1642369,
+      "name": "Michael Ajayi",
+      "team": "CHA",
+      "officialTwoWayMatch": true,
+      "sameNameOtherTeam": []
+    },
+    {
+      "nbaId": 1643022,
+      "name": "Jaden Akins",
+      "team": "NYK",
+      "officialTwoWayMatch": true,
+      "sameNameOtherTeam": []
+    },
+    {
+      "nbaId": 1643515,
+      "name": "Christian Anderson",
+      "team": "CHA",
+      "officialTwoWayMatch": false,
+      "sameNameOtherTeam": []
+    },
+    {
+      "nbaId": 1643591,
+      "name": "Tobe Awaka",
+      "team": "CHI",
+      "officialTwoWayMatch": true,
+      "sameNameOtherTeam": []
+    },
+    {
+      "nbaId": 1642964,
+      "name": "Brooks Barnhizer",
+      "team": "OKC",
+      "officialTwoWayMatch": true,
+      "sameNameOtherTeam": []
+    },
+    {
+      "nbaId": 203078,
+      "name": "Bradley Beal",
+      "team": "LAC",
+      "officialTwoWayMatch": false,
+      "sameNameOtherTeam": ["LAC", "PHO"]
+    },
+    {
+      "nbaId": 1641736,
+      "name": "Reece Beekman",
+      "team": "WAS",
+      "officialTwoWayMatch": true,
+      "sameNameOtherTeam": []
+    },
+    {
+      "nbaId": 1643548,
+      "name": "Tyler Bilodeau",
+      "team": "BKN",
+      "officialTwoWayMatch": true,
+      "sameNameOtherTeam": []
+    },
+    {
+      "nbaId": 1642927,
+      "name": "Nate Bittle",
+      "team": "TOR",
+      "officialTwoWayMatch": true,
+      "sameNameOtherTeam": []
+    },
+    {
+      "nbaId": 1641778,
+      "name": "Leaky Black",
+      "team": "SAC",
+      "officialTwoWayMatch": true,
+      "sameNameOtherTeam": []
+    },
+    {
+      "nbaId": 1643573,
+      "name": "Kylan Boswell",
+      "team": "CHA",
+      "officialTwoWayMatch": true,
+      "sameNameOtherTeam": []
+    },
+    {
+      "nbaId": 1628396,
+      "name": "Tony Bradley",
+      "team": "UTA",
+      "officialTwoWayMatch": false,
+      "sameNameOtherTeam": []
+    },
+    {
+      "nbaId": 1641780,
+      "name": "Johni Broome",
+      "team": "MIN",
+      "officialTwoWayMatch": true,
+      "sameNameOtherTeam": ["LAC"]
+    },
+    {
+      "nbaId": 1641738,
+      "name": "Kobe Brown",
+      "team": "IND",
+      "officialTwoWayMatch": true,
+      "sameNameOtherTeam": []
+    },
+    {
+      "nbaId": 1643576,
+      "name": "Maliq Brown",
+      "team": "SAS",
+      "officialTwoWayMatch": true,
+      "sameNameOtherTeam": []
+    },
+    {
+      "nbaId": 1641723,
+      "name": "Kobe Bufkin",
+      "team": "UTA",
+      "officialTwoWayMatch": true,
+      "sameNameOtherTeam": []
+    },
+    {
+      "nbaId": 202710,
+      "name": "Jimmy Butler III",
+      "team": "GSW",
+      "officialTwoWayMatch": false,
+      "sameNameOtherTeam": []
+    },
+    {
+      "nbaId": 203484,
+      "name": "Kentavious Caldwell-Pope",
+      "team": "PHI",
+      "officialTwoWayMatch": false,
+      "sameNameOtherTeam": ["MEM", "PHI"]
+    },
+    {
+      "nbaId": 1642928,
+      "name": "Dylan Cardwell",
+      "team": "SAC",
+      "officialTwoWayMatch": false,
+      "sameNameOtherTeam": []
+    },
+    {
+      "nbaId": 1642269,
+      "name": "Devin Carter",
+      "team": "BOS",
+      "officialTwoWayMatch": true,
+      "sameNameOtherTeam": ["ATL"]
+    },
+    {
+      "nbaId": 1630658,
+      "name": "Colin Castleton",
+      "team": "ORL",
+      "officialTwoWayMatch": true,
+      "sameNameOtherTeam": []
+    },
+    {
+      "nbaId": 1642353,
+      "name": "Cam Christie",
+      "team": "LAC",
+      "officialTwoWayMatch": true,
+      "sameNameOtherTeam": []
+    },
+    {
+      "nbaId": 1642383,
+      "name": "Walter Clayton Jr.",
+      "team": "DAL",
+      "officialTwoWayMatch": true,
+      "sameNameOtherTeam": []
+    },
+    {
+      "nbaId": 1643721,
+      "name": "Carson Cooper",
+      "team": "LAL",
+      "officialTwoWayMatch": true,
+      "sameNameOtherTeam": []
+    },
+    {
+      "nbaId": 1643595,
+      "name": "Quadir Copeland",
+      "team": "HOU",
+      "officialTwoWayMatch": true,
+      "sameNameOtherTeam": []
+    },
+    {
+      "nbaId": 1643018,
+      "name": "LJ Cryer",
+      "team": "GSW",
+      "officialTwoWayMatch": true,
+      "sameNameOtherTeam": []
+    },
+    {
+      "nbaId": 1642484,
+      "name": "RayJ Dennis",
+      "team": "ATL",
+      "officialTwoWayMatch": true,
+      "sameNameOtherTeam": []
+    },
+    {
+      "nbaId": 1643738,
+      "name": "Malik Dia",
+      "team": "NOP",
+      "officialTwoWayMatch": true,
+      "sameNameOtherTeam": []
+    },
+    {
+      "nbaId": 1643717,
+      "name": "Josh Dix",
+      "team": "OKC",
+      "officialTwoWayMatch": true,
+      "sameNameOtherTeam": []
+    },
+    {
+      "nbaId": 1643621,
+      "name": "Tre Donaldson",
+      "team": "MIA",
+      "officialTwoWayMatch": true,
+      "sameNameOtherTeam": []
+    },
+    {
+      "nbaId": 1629605,
+      "name": "Tacko Fall",
+      "team": "PHI",
+      "officialTwoWayMatch": true,
+      "sameNameOtherTeam": []
+    },
+    {
+      "nbaId": 1643551,
+      "name": "Ja'Kobi Gillespie",
+      "team": "SAS",
+      "officialTwoWayMatch": true,
+      "sameNameOtherTeam": []
+    },
+    {
+      "nbaId": 1642884,
+      "name": "Vladislav Goldin",
+      "team": "MIA",
+      "officialTwoWayMatch": true,
+      "sameNameOtherTeam": []
+    },
+    {
+      "nbaId": 1641790,
+      "name": "PJ Hall",
+      "team": "CHA",
+      "officialTwoWayMatch": true,
+      "sameNameOtherTeam": []
+    },
+    {
+      "nbaId": 1641989,
+      "name": "Elijah Harkless",
+      "team": "DET",
+      "officialTwoWayMatch": true,
+      "sameNameOtherTeam": []
+    },
+    {
+      "nbaId": 1641722,
+      "name": "Jordan Hawkins",
+      "team": "CHI",
+      "officialTwoWayMatch": true,
+      "sameNameOtherTeam": ["MEM"]
+    },
+    {
+      "nbaId": 1641842,
+      "name": "Ronald Holland II",
+      "team": "DET",
+      "officialTwoWayMatch": false,
+      "sameNameOtherTeam": []
+    },
+    {
+      "nbaId": 1641747,
+      "name": "DaRon Holmes II",
+      "team": "DEN",
+      "officialTwoWayMatch": false,
+      "sameNameOtherTeam": []
+    },
+    {
+      "nbaId": 1643624,
+      "name": "Bryce Hopkins",
+      "team": "DEN",
+      "officialTwoWayMatch": true,
+      "sameNameOtherTeam": []
+    },
+    {
+      "nbaId": 1641724,
+      "name": "Jett Howard",
+      "team": "DAL",
+      "officialTwoWayMatch": true,
+      "sameNameOtherTeam": []
+    },
+    {
+      "nbaId": 1643633,
+      "name": "Graham Ike",
+      "team": "GSW",
+      "officialTwoWayMatch": true,
+      "sameNameOtherTeam": []
+    },
+    {
+      "nbaId": 1631127,
+      "name": "Harrison Ingram",
+      "team": "UTA",
+      "officialTwoWayMatch": true,
+      "sameNameOtherTeam": []
+    },
+    {
+      "nbaId": 1628371,
+      "name": "Jonathan Isaac",
+      "team": "ORL",
+      "officialTwoWayMatch": false,
+      "sameNameOtherTeam": ["ORL", "ORL"]
+    },
+    {
+      "nbaId": 1641713,
+      "name": "GG Jackson",
+      "team": "MEM",
+      "officialTwoWayMatch": false,
+      "sameNameOtherTeam": []
+    },
+    {
+      "nbaId": 1631245,
+      "name": "Quenton Jackson",
+      "team": "IND",
+      "officialTwoWayMatch": false,
+      "sameNameOtherTeam": []
+    },
+    {
+      "nbaId": 1643052,
+      "name": "Chaney Johnson",
+      "team": "BKN",
+      "officialTwoWayMatch": true,
+      "sameNameOtherTeam": []
+    },
+    {
+      "nbaId": 1642352,
+      "name": "Keshad Johnson",
+      "team": "MIA",
+      "officialTwoWayMatch": true,
+      "sameNameOtherTeam": []
+    },
+    {
+      "nbaId": 1642403,
+      "name": "Isaac Jones",
+      "team": "DET",
+      "officialTwoWayMatch": true,
+      "sameNameOtherTeam": []
+    },
+    {
+      "nbaId": 1642880,
+      "name": "Kam Jones",
+      "team": "MIL",
+      "officialTwoWayMatch": true,
+      "sameNameOtherTeam": []
+    },
+    {
+      "nbaId": 1642357,
+      "name": "David Jones Garcia",
+      "team": "SAS",
+      "officialTwoWayMatch": true,
+      "sameNameOtherTeam": []
+    },
+    {
+      "nbaId": 1641751,
+      "name": "Arthur Kaluma",
+      "team": "LAL",
+      "officialTwoWayMatch": true,
+      "sameNameOtherTeam": []
+    },
+    {
+      "nbaId": 1643257,
+      "name": "Jayson Kent",
+      "team": "POR",
+      "officialTwoWayMatch": true,
+      "sameNameOtherTeam": []
+    },
+    {
+      "nbaId": 1642261,
+      "name": "Dalton Knecht",
+      "team": "NYK",
+      "officialTwoWayMatch": true,
+      "sameNameOtherTeam": ["LAL"]
+    },
+    {
+      "nbaId": 1643588,
+      "name": "Tobi Lawal",
+      "team": "DAL",
+      "officialTwoWayMatch": true,
+      "sameNameOtherTeam": []
+    },
+    {
+      "nbaId": 1642502,
+      "name": "Malevy Leons",
+      "team": "GSW",
+      "officialTwoWayMatch": true,
+      "sameNameOtherTeam": []
+    },
+    {
+      "nbaId": 203081,
+      "name": "Damian Lillard",
+      "team": "POR",
+      "officialTwoWayMatch": false,
+      "sameNameOtherTeam": ["MIL", "POR"]
+    },
+    {
+      "nbaId": 1631126,
+      "name": "Caleb Love",
+      "team": "PHI",
+      "officialTwoWayMatch": true,
+      "sameNameOtherTeam": []
+    },
+    {
+      "nbaId": 1643568,
+      "name": "Nick Martinelli",
+      "team": "LAC",
+      "officialTwoWayMatch": true,
+      "sameNameOtherTeam": []
+    },
+    {
+      "nbaId": 1642942,
+      "name": "Jahmai Mashack",
+      "team": "MEM",
+      "officialTwoWayMatch": true,
+      "sameNameOtherTeam": []
+    },
+    {
+      "nbaId": 1643024,
+      "name": "Chris Mañon",
+      "team": "LAL",
+      "officialTwoWayMatch": true,
+      "sameNameOtherTeam": []
+    },
+    {
+      "nbaId": 1641755,
+      "name": "Kevin McCullar Jr.",
+      "team": "TOR",
+      "officialTwoWayMatch": true,
+      "sameNameOtherTeam": []
+    },
+    {
+      "nbaId": 1642434,
+      "name": "Riley Minix",
+      "team": "CLE",
+      "officialTwoWayMatch": true,
+      "sameNameOtherTeam": []
+    },
+    {
+      "nbaId": 1641759,
+      "name": "Dillon Mitchell",
+      "team": "BOS",
+      "officialTwoWayMatch": true,
+      "sameNameOtherTeam": []
+    },
+    {
+      "nbaId": 1642367,
+      "name": "Jonathan Mogbo",
+      "team": "SAC",
+      "officialTwoWayMatch": true,
+      "sameNameOtherTeam": []
+    },
+    {
+      "nbaId": 1631457,
+      "name": "Alex Morales",
+      "team": "ORL",
+      "officialTwoWayMatch": true,
+      "sameNameOtherTeam": []
+    },
+    {
+      "nbaId": 1641761,
+      "name": "Grant Nelson",
+      "team": "BKN",
+      "officialTwoWayMatch": true,
+      "sameNameOtherTeam": []
+    },
+    {
+      "nbaId": 1643593,
+      "name": "Izaiyah Nelson",
+      "team": "ORL",
+      "officialTwoWayMatch": true,
+      "sameNameOtherTeam": []
+    },
+    {
+      "nbaId": 1642948,
+      "name": "Ryan Nembhard",
+      "team": "DEN",
+      "officialTwoWayMatch": true,
+      "sameNameOtherTeam": ["CHO"]
+    },
+    {
+      "nbaId": 1643589,
+      "name": "Tyler Nickel",
+      "team": "NYK",
+      "officialTwoWayMatch": true,
+      "sameNameOtherTeam": []
+    },
+    {
+      "nbaId": 1643590,
+      "name": "Felix Okpara",
+      "team": "WAS",
+      "officialTwoWayMatch": true,
+      "sameNameOtherTeam": []
+    },
+    {
+      "nbaId": 1641807,
+      "name": "Norchad Omier",
+      "team": "CLE",
+      "officialTwoWayMatch": true,
+      "sameNameOtherTeam": []
+    },
+    {
+      "nbaId": 1642391,
+      "name": "Ugonna Onyenso",
+      "team": "DET",
+      "officialTwoWayMatch": true,
+      "sameNameOtherTeam": []
+    },
+    {
+      "nbaId": 1642877,
+      "name": "Micah Peavy",
+      "team": "OKC",
+      "officialTwoWayMatch": true,
+      "sameNameOtherTeam": ["MEM"]
+    },
+    {
+      "nbaId": 1642951,
+      "name": "Sean Pedulla",
+      "team": "SAC",
+      "officialTwoWayMatch": true,
+      "sameNameOtherTeam": []
+    },
+    {
+      "nbaId": 1641763,
+      "name": "Julian Phillips",
+      "team": "HOU",
+      "officialTwoWayMatch": true,
+      "sameNameOtherTeam": []
+    },
+    {
+      "nbaId": 1629618,
+      "name": "Jalen Pickett",
+      "team": "LAC",
+      "officialTwoWayMatch": true,
+      "sameNameOtherTeam": []
+    },
+    {
+      "nbaId": 1643555,
+      "name": "Jaron Pierre Jr.",
+      "team": "NOP",
+      "officialTwoWayMatch": true,
+      "sameNameOtherTeam": []
+    },
+    {
+      "nbaId": 1626171,
+      "name": "Bobby Portis Jr.",
+      "team": "MIA",
+      "officialTwoWayMatch": false,
+      "sameNameOtherTeam": []
+    },
+    {
+      "nbaId": 1641765,
+      "name": "Olivier-Maxence Prosper",
+      "team": "MEM",
+      "officialTwoWayMatch": false,
+      "sameNameOtherTeam": ["DAL", "MEM"]
+    },
+    {
+      "nbaId": 1642389,
+      "name": "Zyon Pullin",
+      "team": "MIN",
+      "officialTwoWayMatch": true,
+      "sameNameOtherTeam": []
+    },
+    {
+      "nbaId": 1641871,
+      "name": "Duop Reath",
+      "team": "PHX",
+      "officialTwoWayMatch": true,
+      "sameNameOtherTeam": []
+    },
+    {
+      "nbaId": 1642882,
+      "name": "Julian Reese",
+      "team": "NOP",
+      "officialTwoWayMatch": true,
+      "sameNameOtherTeam": []
+    },
+    {
+      "nbaId": 1631115,
+      "name": "Orlando Robinson",
+      "team": "CHI",
+      "officialTwoWayMatch": false,
+      "sameNameOtherTeam": []
+    },
+    {
+      "nbaId": 1641712,
+      "name": "Rayan Rupert",
+      "team": "PHI",
+      "officialTwoWayMatch": true,
+      "sameNameOtherTeam": []
+    },
+    {
+      "nbaId": 1642504,
+      "name": "Cormac Ryan",
+      "team": "MIL",
+      "officialTwoWayMatch": true,
+      "sameNameOtherTeam": []
+    },
+    {
+      "nbaId": 1643563,
+      "name": "Richie Saunders",
+      "team": "MEM",
+      "officialTwoWayMatch": true,
+      "sameNameOtherTeam": []
+    },
+    {
+      "nbaId": 1643637,
+      "name": "Jaylin Sellers",
+      "team": "CHI",
+      "officialTwoWayMatch": true,
+      "sameNameOtherTeam": []
+    },
+    {
+      "nbaId": 1641771,
+      "name": "Jalen Slawson",
+      "team": "IND",
+      "officialTwoWayMatch": true,
+      "sameNameOtherTeam": []
+    },
+    {
+      "nbaId": 1642914,
+      "name": "Javon Small",
+      "team": "MEM",
+      "officialTwoWayMatch": true,
+      "sameNameOtherTeam": []
+    },
+    {
+      "nbaId": 1643552,
+      "name": "Braden Smith",
+      "team": "IND",
+      "officialTwoWayMatch": true,
+      "sameNameOtherTeam": []
+    },
+    {
+      "nbaId": 1641869,
+      "name": "Malachi Smith",
+      "team": "TOR",
+      "officialTwoWayMatch": true,
+      "sameNameOtherTeam": []
+    },
+    {
+      "nbaId": 1630311,
+      "name": "Pat Spencer",
+      "team": "PHX",
+      "officialTwoWayMatch": true,
+      "sameNameOtherTeam": []
+    },
+    {
+      "nbaId": 202691,
+      "name": "Klay Thompson",
+      "team": "MIA",
+      "officialTwoWayMatch": false,
+      "sameNameOtherTeam": ["DAL", "MIA"]
+    },
+    {
+      "nbaId": 1631166,
+      "name": "Drew Timme",
+      "team": "PHX",
+      "officialTwoWayMatch": true,
+      "sameNameOtherTeam": []
+    },
+    {
+      "nbaId": 1642910,
+      "name": "John Tonje",
+      "team": "POR",
+      "officialTwoWayMatch": true,
+      "sameNameOtherTeam": []
+    },
+    {
+      "nbaId": 1631131,
+      "name": "Oscar Tshiebwe",
+      "team": "HOU",
+      "officialTwoWayMatch": true,
+      "sameNameOtherTeam": []
+    },
+    {
+      "nbaId": 1643640,
+      "name": "Ernest Udeh, Jr.",
+      "team": "CLE",
+      "officialTwoWayMatch": false,
+      "sameNameOtherTeam": []
+    },
+    {
+      "nbaId": 1641774,
+      "name": "Tristan Vukčević",
+      "team": "WAS",
+      "officialTwoWayMatch": false,
+      "sameNameOtherTeam": []
+    },
+    {
+      "nbaId": 1642364,
+      "name": "Jamir Watkins",
+      "team": "WAS",
+      "officialTwoWayMatch": true,
+      "sameNameOtherTeam": []
+    },
+    {
+      "nbaId": 1641715,
+      "name": "Cam Whitmore",
+      "team": "DEN",
+      "officialTwoWayMatch": true,
+      "sameNameOtherTeam": ["CLE"]
+    },
+    {
+      "nbaId": 1642873,
+      "name": "Amari Williams",
+      "team": "BOS",
+      "officialTwoWayMatch": true,
+      "sameNameOtherTeam": []
+    },
+    {
+      "nbaId": 1629057,
+      "name": "Robert Williams III",
+      "team": "POR",
+      "officialTwoWayMatch": false,
+      "sameNameOtherTeam": []
+    },
+    {
+      "nbaId": 1630592,
+      "name": "Jalen Wilson",
+      "team": "ATL",
+      "officialTwoWayMatch": true,
+      "sameNameOtherTeam": []
+    },
+    {
+      "nbaId": 1642959,
+      "name": "Chris Youngblood",
+      "team": "POR",
+      "officialTwoWayMatch": true,
+      "sameNameOtherTeam": []
+    },
+    {
+      "nbaId": 1642911,
+      "name": "Rocco Zikarsky",
+      "team": "MIN",
+      "officialTwoWayMatch": true,
+      "sameNameOtherTeam": []
+    }
+  ],
+  "noCurrentSalary": [],
+  "noGuaranteedTotal": [
+    {
+      "name": "Moussa Diabaté",
+      "team": "CHO"
+    },
+    {
+      "name": "Alpha Diallo",
+      "team": "DEN"
+    },
+    {
+      "name": "Duncan Robinson",
+      "team": "DET"
+    },
+    {
+      "name": "Paul Reed",
+      "team": "DET"
+    },
+    {
+      "name": "Georges Niang",
+      "team": "GSW"
+    },
+    {
+      "name": "Brandon Williams",
+      "team": "GSW"
+    },
+    {
+      "name": "Jay Huff",
+      "team": "IND"
+    },
+    {
+      "name": "Nicolas Batum",
+      "team": "LAC"
+    },
+    {
+      "name": "Kris Dunn",
+      "team": "LAC"
+    },
+    {
+      "name": "Bronny James",
+      "team": "LAL"
+    },
+    {
+      "name": "Scotty Pippen Jr.",
+      "team": "MEM"
+    },
+    {
+      "name": "Jaylen Wells",
+      "team": "MEM"
+    },
+    {
+      "name": "Dru Smith",
+      "team": "MIA"
+    },
+    {
+      "name": "Myron Gardner",
+      "team": "MIA"
+    },
+    {
+      "name": "Trendon Watford",
+      "team": "NOP"
+    },
+    {
+      "name": "James Wiseman",
+      "team": "NYK"
+    },
+    {
+      "name": "Ajay Mitchell",
+      "team": "OKC"
+    },
+    {
+      "name": "Jabari Walker",
+      "team": "PHI"
+    },
+    {
+      "name": "Adem Bona",
+      "team": "PHI"
+    },
+    {
+      "name": "Vít Krejčí",
+      "team": "POR"
+    },
+    {
+      "name": "Sidy Cissoko",
+      "team": "POR"
+    },
+    {
+      "name": "Ben Simmons",
+      "team": "SAC"
+    },
+    {
+      "name": "Jamison Battle",
+      "team": "TOR"
+    },
+    {
+      "name": "Svi Mykhailiuk",
+      "team": "UTA"
+    },
+    {
+      "name": "Kyle Filipowski",
+      "team": "UTA"
+    }
+  ],
+  "unmatchedContractRows": [
+    {
+      "sourcePlayerId": "cartede02",
+      "sourceFullName": "Devin Carter",
+      "sourceTeam": "ATL",
+      "reason": "no-exact-provider-record"
+    },
+    {
+      "sourcePlayerId": "dilliro01",
+      "sourceFullName": "Rob Dillingham",
+      "sourceTeam": "CHO",
+      "reason": "no-exact-provider-record"
+    },
+    {
+      "sourcePlayerId": "anderch02",
+      "sourceFullName": "Christian Anderson Jr.",
+      "sourceTeam": "CHO",
+      "reason": "no-exact-provider-record"
+    },
+    {
+      "sourcePlayerId": "connapa01",
+      "sourceFullName": "Pat Connaughton",
+      "sourceTeam": "CHO",
+      "reason": "no-exact-provider-record"
+    },
+    {
+      "sourcePlayerId": "nembhry01",
+      "sourceFullName": "Ryan Nembhard",
+      "sourceTeam": "CHO",
+      "reason": "no-exact-provider-record"
+    },
+    {
+      "sourcePlayerId": "whitmca01",
+      "sourceFullName": "Cam Whitmore",
+      "sourceTeam": "CLE",
+      "reason": "no-exact-provider-record"
+    },
+    {
+      "sourcePlayerId": "rubiori01",
+      "sourceFullName": "Ricky Rubio",
+      "sourceTeam": "CLE",
+      "reason": "no-exact-provider-record"
+    },
+    {
+      "sourcePlayerId": "thompkl01",
+      "sourceFullName": "Klay Thompson",
+      "sourceTeam": "DAL",
+      "reason": "duplicate-source-player"
+    },
+    {
+      "sourcePlayerId": "mcgeeja01",
+      "sourceFullName": "JaVale McGee",
+      "sourceTeam": "DAL",
+      "reason": "no-exact-provider-record"
+    },
+    {
+      "sourcePlayerId": "prospol01",
+      "sourceFullName": "Olivier-Maxence Prosper",
+      "sourceTeam": "DAL",
+      "reason": "duplicate-source-player"
+    },
+    {
+      "sourcePlayerId": "holmeda01",
+      "sourceFullName": "DaRon Holmes",
+      "sourceTeam": "DEN",
+      "reason": "no-exact-provider-record"
+    },
+    {
+      "sourcePlayerId": "hollaro01",
+      "sourceFullName": "Ron Holland",
+      "sourceTeam": "DET",
+      "reason": "no-exact-provider-record"
+    },
+    {
+      "sourcePlayerId": "harriga01",
+      "sourceFullName": "Gary Harris",
+      "sourceTeam": "DET",
+      "reason": "no-exact-provider-record"
+    },
+    {
+      "sourcePlayerId": "butleji01",
+      "sourceFullName": "Jimmy Butler",
+      "sourceTeam": "GSW",
+      "reason": "no-exact-provider-record"
+    },
+    {
+      "sourcePlayerId": "bealbr01",
+      "sourceFullName": "Bradley Beal",
+      "sourceTeam": "LAC",
+      "reason": "duplicate-source-player"
+    },
+    {
+      "sourcePlayerId": "batumni01",
+      "sourceFullName": "Nicolas Batum",
+      "sourceTeam": "LAC",
+      "reason": "no-exact-provider-record"
+    },
+    {
+      "sourcePlayerId": "broomjo01",
+      "sourceFullName": "Johni Broome",
+      "sourceTeam": "LAC",
+      "reason": "no-exact-provider-record"
+    },
+    {
+      "sourcePlayerId": "knechda01",
+      "sourceFullName": "Dalton Knecht",
+      "sourceTeam": "LAL",
+      "reason": "no-exact-provider-record"
+    },
+    {
+      "sourcePlayerId": "caldwke01",
+      "sourceFullName": "Kentavious Caldwell-Pope",
+      "sourceTeam": "MEM",
+      "reason": "duplicate-source-player"
+    },
+    {
+      "sourcePlayerId": "hawkijo01",
+      "sourceFullName": "Jordan Hawkins",
+      "sourceTeam": "MEM",
+      "reason": "no-exact-provider-record"
+    },
+    {
+      "sourcePlayerId": "russeda01",
+      "sourceFullName": "D'Angelo Russell",
+      "sourceTeam": "MEM",
+      "reason": "no-exact-provider-record"
+    },
+    {
+      "sourcePlayerId": "claytwa01",
+      "sourceFullName": "Walter Clayton",
+      "sourceTeam": "MEM",
+      "reason": "no-exact-provider-record"
+    },
+    {
+      "sourcePlayerId": "anthoco01",
+      "sourceFullName": "Cole Anthony",
+      "sourceTeam": "MEM",
+      "reason": "no-exact-provider-record"
+    },
+    {
+      "sourcePlayerId": "prospol01",
+      "sourceFullName": "Olivier-Maxence Prosper",
+      "sourceTeam": "MEM",
+      "reason": "duplicate-source-player"
+    },
+    {
+      "sourcePlayerId": "jacksgg01",
+      "sourceFullName": "GG Jackson II",
+      "sourceTeam": "MEM",
+      "reason": "no-exact-provider-record"
+    },
+    {
+      "sourcePlayerId": "peavymi01",
+      "sourceFullName": "Micah Peavy",
+      "sourceTeam": "MEM",
+      "reason": "no-exact-provider-record"
+    },
+    {
+      "sourcePlayerId": "diakima01",
+      "sourceFullName": "Mamadi Diakite",
+      "sourceTeam": "MEM",
+      "reason": "no-exact-provider-record"
+    },
+    {
+      "sourcePlayerId": "portibo01",
+      "sourceFullName": "Bobby Portis",
+      "sourceTeam": "MIA",
+      "reason": "no-exact-provider-record"
+    },
+    {
+      "sourcePlayerId": "thompkl01",
+      "sourceFullName": "Klay Thompson",
+      "sourceTeam": "MIA",
+      "reason": "duplicate-source-player"
+    },
+    {
+      "sourcePlayerId": "lillada01",
+      "sourceFullName": "Damian Lillard",
+      "sourceTeam": "MIL",
+      "reason": "duplicate-source-player"
+    },
+    {
+      "sourcePlayerId": "porteke02",
+      "sourceFullName": "Kevin Porter Jr.",
+      "sourceTeam": "MIL",
+      "reason": "no-exact-provider-record"
+    },
+    {
+      "sourcePlayerId": "micicva01",
+      "sourceFullName": "Vasilije Micić",
+      "sourceTeam": "MIL",
+      "reason": "no-exact-provider-record"
+    },
+    {
+      "sourcePlayerId": "konchjo01",
+      "sourceFullName": "John Konchar",
+      "sourceTeam": "MIN",
+      "reason": "no-exact-provider-record"
+    },
+    {
+      "sourcePlayerId": "gibsota01",
+      "sourceFullName": "Taj Gibson",
+      "sourceTeam": "NOP",
+      "reason": "no-exact-provider-record"
+    },
+    {
+      "sourcePlayerId": "isaacjo01",
+      "sourceFullName": "Jonathan Isaac",
+      "sourceTeam": "ORL",
+      "reason": "duplicate-source-player"
+    },
+    {
+      "sourcePlayerId": "isaacjo01",
+      "sourceFullName": "Jonathan Isaac",
+      "sourceTeam": "ORL",
+      "reason": "duplicate-source-player"
+    },
+    {
+      "sourcePlayerId": "caldwke01",
+      "sourceFullName": "Kentavious Caldwell-Pope",
+      "sourceTeam": "PHI",
+      "reason": "duplicate-source-player"
+    },
+    {
+      "sourcePlayerId": "bealbr01",
+      "sourceFullName": "Bradley Beal",
+      "sourceTeam": "PHO",
+      "reason": "duplicate-source-player"
+    },
+    {
+      "sourcePlayerId": "littlna01",
+      "sourceFullName": "Nassir Little",
+      "sourceTeam": "PHO",
+      "reason": "no-exact-provider-record"
+    },
+    {
+      "sourcePlayerId": "highsha01",
+      "sourceFullName": "Haywood Highsmith",
+      "sourceTeam": "PHO",
+      "reason": "no-exact-provider-record"
+    },
+    {
+      "sourcePlayerId": "liddeej01",
+      "sourceFullName": "E.J. Liddell",
+      "sourceTeam": "PHO",
+      "reason": "no-exact-provider-record"
+    },
+    {
+      "sourcePlayerId": "williro04",
+      "sourceFullName": "Robert Williams",
+      "sourceTeam": "POR",
+      "reason": "no-exact-provider-record"
+    },
+    {
+      "sourcePlayerId": "lillada01",
+      "sourceFullName": "Damian Lillard",
+      "sourceTeam": "POR",
+      "reason": "duplicate-source-player"
+    },
+    {
+      "sourcePlayerId": "louzama01",
+      "sourceFullName": "Didi Louzada",
+      "sourceTeam": "POR",
+      "reason": "no-exact-provider-record"
+    }
+  ],
+  "officialTwoWayNotOnSameTeamNbaRoster": [
+    {
+      "playerName": "Keshon Gilbert",
+      "nbaTeamName": "Atlanta Hawks",
+      "gLeagueAffiliateName": "College Park Skyhawks"
+    },
+    {
+      "playerName": "Ernest Udeh Jr.",
+      "nbaTeamName": "Cleveland Cavaliers",
+      "gLeagueAffiliateName": "Cleveland Charge"
+    },
+    {
+      "playerName": "Trey Alexander",
+      "nbaTeamName": "Utah Jazz",
+      "gLeagueAffiliateName": "Salt Lake City Stars"
+    }
+  ],
+  "perTeam": [
+    {
+      "team": "ATL",
+      "roster": 17,
+      "matchedContracts": 15,
+      "officialTwoWayMatches": 2,
+      "unmatchedNonTracker": []
+    },
+    {
+      "team": "BKN",
+      "roster": 18,
+      "matchedContracts": 15,
+      "officialTwoWayMatches": 3,
+      "unmatchedNonTracker": []
+    },
+    {
+      "team": "BOS",
+      "roster": 17,
+      "matchedContracts": 14,
+      "officialTwoWayMatches": 3,
+      "unmatchedNonTracker": []
+    },
+    {
+      "team": "CHA",
+      "roster": 18,
+      "matchedContracts": 14,
+      "officialTwoWayMatches": 3,
+      "unmatchedNonTracker": [
+        {
+          "nbaId": 1643515,
+          "name": "Christian Anderson",
+          "team": "CHA",
+          "officialTwoWayMatch": false,
+          "sameNameOtherTeam": []
+        }
+      ]
+    },
+    {
+      "team": "CHI",
+      "roster": 18,
+      "matchedContracts": 14,
+      "officialTwoWayMatches": 3,
+      "unmatchedNonTracker": [
+        {
+          "nbaId": 1631115,
+          "name": "Orlando Robinson",
+          "team": "CHI",
+          "officialTwoWayMatch": false,
+          "sameNameOtherTeam": []
+        }
+      ]
+    },
+    {
+      "team": "CLE",
+      "roster": 17,
+      "matchedContracts": 14,
+      "officialTwoWayMatches": 2,
+      "unmatchedNonTracker": [
+        {
+          "nbaId": 1643640,
+          "name": "Ernest Udeh, Jr.",
+          "team": "CLE",
+          "officialTwoWayMatch": false,
+          "sameNameOtherTeam": []
+        }
+      ]
+    },
+    {
+      "team": "DAL",
+      "roster": 18,
+      "matchedContracts": 15,
+      "officialTwoWayMatches": 3,
+      "unmatchedNonTracker": []
+    },
+    {
+      "team": "DEN",
+      "roster": 17,
+      "matchedContracts": 13,
+      "officialTwoWayMatches": 3,
+      "unmatchedNonTracker": [
+        {
+          "nbaId": 1641747,
+          "name": "DaRon Holmes II",
+          "team": "DEN",
+          "officialTwoWayMatch": false,
+          "sameNameOtherTeam": []
+        }
+      ]
+    },
+    {
+      "team": "DET",
+      "roster": 18,
+      "matchedContracts": 14,
+      "officialTwoWayMatches": 3,
+      "unmatchedNonTracker": [
+        {
+          "nbaId": 1641842,
+          "name": "Ronald Holland II",
+          "team": "DET",
+          "officialTwoWayMatch": false,
+          "sameNameOtherTeam": []
+        }
+      ]
+    },
+    {
+      "team": "GSW",
+      "roster": 18,
+      "matchedContracts": 14,
+      "officialTwoWayMatches": 3,
+      "unmatchedNonTracker": [
+        {
+          "nbaId": 202710,
+          "name": "Jimmy Butler III",
+          "team": "GSW",
+          "officialTwoWayMatch": false,
+          "sameNameOtherTeam": []
+        }
+      ]
+    },
+    {
+      "team": "HOU",
+      "roster": 17,
+      "matchedContracts": 14,
+      "officialTwoWayMatches": 3,
+      "unmatchedNonTracker": []
+    },
+    {
+      "team": "IND",
+      "roster": 17,
+      "matchedContracts": 13,
+      "officialTwoWayMatches": 3,
+      "unmatchedNonTracker": [
+        {
+          "nbaId": 1631245,
+          "name": "Quenton Jackson",
+          "team": "IND",
+          "officialTwoWayMatch": false,
+          "sameNameOtherTeam": []
+        }
+      ]
+    },
+    {
+      "team": "LAC",
+      "roster": 18,
+      "matchedContracts": 14,
+      "officialTwoWayMatches": 3,
+      "unmatchedNonTracker": [
+        {
+          "nbaId": 203078,
+          "name": "Bradley Beal",
+          "team": "LAC",
+          "officialTwoWayMatch": false,
+          "sameNameOtherTeam": ["LAC", "PHO"]
+        }
+      ]
+    },
+    {
+      "team": "LAL",
+      "roster": 18,
+      "matchedContracts": 15,
+      "officialTwoWayMatches": 3,
+      "unmatchedNonTracker": []
+    },
+    {
+      "team": "MEM",
+      "roster": 18,
+      "matchedContracts": 13,
+      "officialTwoWayMatches": 3,
+      "unmatchedNonTracker": [
+        {
+          "nbaId": 1641713,
+          "name": "GG Jackson",
+          "team": "MEM",
+          "officialTwoWayMatch": false,
+          "sameNameOtherTeam": []
+        },
+        {
+          "nbaId": 1641765,
+          "name": "Olivier-Maxence Prosper",
+          "team": "MEM",
+          "officialTwoWayMatch": false,
+          "sameNameOtherTeam": ["DAL", "MEM"]
+        }
+      ]
+    },
+    {
+      "team": "MIA",
+      "roster": 17,
+      "matchedContracts": 12,
+      "officialTwoWayMatches": 3,
+      "unmatchedNonTracker": [
+        {
+          "nbaId": 1626171,
+          "name": "Bobby Portis Jr.",
+          "team": "MIA",
+          "officialTwoWayMatch": false,
+          "sameNameOtherTeam": []
+        },
+        {
+          "nbaId": 202691,
+          "name": "Klay Thompson",
+          "team": "MIA",
+          "officialTwoWayMatch": false,
+          "sameNameOtherTeam": ["DAL", "MIA"]
+        }
+      ]
+    },
+    {
+      "team": "MIL",
+      "roster": 18,
+      "matchedContracts": 16,
+      "officialTwoWayMatches": 3,
+      "unmatchedNonTracker": []
+    },
+    {
+      "team": "MIN",
+      "roster": 17,
+      "matchedContracts": 14,
+      "officialTwoWayMatches": 3,
+      "unmatchedNonTracker": []
+    },
+    {
+      "team": "NOP",
+      "roster": 18,
+      "matchedContracts": 15,
+      "officialTwoWayMatches": 3,
+      "unmatchedNonTracker": []
+    },
+    {
+      "team": "NYK",
+      "roster": 17,
+      "matchedContracts": 14,
+      "officialTwoWayMatches": 3,
+      "unmatchedNonTracker": []
+    },
+    {
+      "team": "OKC",
+      "roster": 18,
+      "matchedContracts": 15,
+      "officialTwoWayMatches": 3,
+      "unmatchedNonTracker": []
+    },
+    {
+      "team": "ORL",
+      "roster": 17,
+      "matchedContracts": 13,
+      "officialTwoWayMatches": 3,
+      "unmatchedNonTracker": [
+        {
+          "nbaId": 1628371,
+          "name": "Jonathan Isaac",
+          "team": "ORL",
+          "officialTwoWayMatch": false,
+          "sameNameOtherTeam": ["ORL", "ORL"]
+        }
+      ]
+    },
+    {
+      "team": "PHI",
+      "roster": 17,
+      "matchedContracts": 13,
+      "officialTwoWayMatches": 3,
+      "unmatchedNonTracker": [
+        {
+          "nbaId": 203484,
+          "name": "Kentavious Caldwell-Pope",
+          "team": "PHI",
+          "officialTwoWayMatch": false,
+          "sameNameOtherTeam": ["MEM", "PHI"]
+        }
+      ]
+    },
+    {
+      "team": "PHX",
+      "roster": 17,
+      "matchedContracts": 14,
+      "officialTwoWayMatches": 3,
+      "unmatchedNonTracker": []
+    },
+    {
+      "team": "POR",
+      "roster": 17,
+      "matchedContracts": 12,
+      "officialTwoWayMatches": 3,
+      "unmatchedNonTracker": [
+        {
+          "nbaId": 203081,
+          "name": "Damian Lillard",
+          "team": "POR",
+          "officialTwoWayMatch": false,
+          "sameNameOtherTeam": ["MIL", "POR"]
+        },
+        {
+          "nbaId": 1629057,
+          "name": "Robert Williams III",
+          "team": "POR",
+          "officialTwoWayMatch": false,
+          "sameNameOtherTeam": []
+        }
+      ]
+    },
+    {
+      "team": "SAC",
+      "roster": 17,
+      "matchedContracts": 13,
+      "officialTwoWayMatches": 3,
+      "unmatchedNonTracker": [
+        {
+          "nbaId": 1642928,
+          "name": "Dylan Cardwell",
+          "team": "SAC",
+          "officialTwoWayMatch": false,
+          "sameNameOtherTeam": []
+        }
+      ]
+    },
+    {
+      "team": "SAS",
+      "roster": 17,
+      "matchedContracts": 14,
+      "officialTwoWayMatches": 3,
+      "unmatchedNonTracker": []
+    },
+    {
+      "team": "TOR",
+      "roster": 17,
+      "matchedContracts": 14,
+      "officialTwoWayMatches": 3,
+      "unmatchedNonTracker": []
+    },
+    {
+      "team": "UTA",
+      "roster": 17,
+      "matchedContracts": 14,
+      "officialTwoWayMatches": 2,
+      "unmatchedNonTracker": [
+        {
+          "nbaId": 1628396,
+          "name": "Tony Bradley",
+          "team": "UTA",
+          "officialTwoWayMatch": false,
+          "sameNameOtherTeam": []
+        }
+      ]
+    },
+    {
+      "team": "WAS",
+      "roster": 18,
+      "matchedContracts": 14,
+      "officialTwoWayMatches": 3,
+      "unmatchedNonTracker": [
+        {
+          "nbaId": 1641774,
+          "name": "Tristan Vukčević",
+          "team": "WAS",
+          "officialTwoWayMatch": false,
+          "sameNameOtherTeam": []
+        }
+      ]
+    }
+  ]
+}

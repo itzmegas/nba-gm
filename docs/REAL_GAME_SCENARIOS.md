@@ -2,6 +2,169 @@
 
 Modern games must initialize from a versioned dataset matching the selected cutoff, not from live rosters combined with an earlier calendar date. This work is in progress; the new selector is not connected to game creation.
 
+## Current Today policy and endpoint probe
+
+User direction, November 17, 2026 supersedes the earlier Today deferral below:
+prioritize standard-player rosters and use the official G League tracker for two-way
+membership even when other trackers disagree. This is an accepted membership
+approximation, not approval to invent individual contract guarantees or missing
+financial charges. A several-day data lag was suggested; its exact duration is
+not selected or implemented.
+
+Probe the public NBA endpoints without installing Python dependencies:
+
+```bash
+.venv/bin/python scripts/probe_nba_endpoints.py --season 2026-27 --timeout 10
+# Optionally supply a known current-season game ID to test boxscore independently:
+.venv/bin/python scripts/probe_nba_endpoints.py --season 2026-27 --game-id YOUR_GAME_ID --timeout 10
+```
+
+The project also has an existing `.venv`. With `nba_api==1.12.0` installed,
+use the client's own transport instead of the raw HTTP probe:
+
+```bash
+.venv/bin/python scripts/probe_nba_endpoints.py --sdk --season 2026-27 --timeout 10
+```
+
+SDK mode requests the stats schedule and a boxscore, not the separate raw CDN
+schedule. It does not run the ingestion scripts, read `.env.local`, or access
+Supabase. The raw HTTP mode remains available without `nba_api`.
+
+The script requests the season-specific stats schedule, the current CDN schedule,
+and a CDN boxscore. Without `--game-id`, it selects a final game from a successfully
+retrieved schedule when available, otherwise a scheduled game. The CDN schedule is
+not season-selectable; a season mismatch is reported as failure.
+
+Each request prints one JSON diagnostic with observation time, URL, status and
+basic payload summary. Exit code 1 means at least one request failed or was skipped;
+successful responses remain visible. There are no retries, credentials, database
+access or browser-header spoofing. Files are written only with `--output-dir`.
+Timeout is per socket operation,
+not a guaranteed whole-run deadline. A successful probe is not full dataset
+validation or proof that a final result was already final at an earlier cutoff.
+
+Offline checks:
+`TMPDIR=/tmp/opencode PYTHONDONTWRITEBYTECODE=1 .venv/bin/python -m unittest discover -s scripts -p test_probe_nba_endpoints.py`.
+
+Observed November 17, 2026, with `--timeout 10 --game-id 0022000181`:
+the stats schedule timed out; CDN schedule and boxscore returned HTTP 403.
+The boxscore ID is the upstream documentation's historical example, not a
+2026-27 game. No current-season payload was obtained or admitted. Five offline
+tests passed, and the existing Vitest suite passed 149 files / 1,254 tests.
+Biome still reports only the pre-existing `.engram/manifest.json` formatting error.
+
+The installed client was subsequently upgraded from 1.11.4 to **1.12.0** at the
+user's request; package metadata/imports and `pip check` passed. With SDK mode,
+the schedule returned **1,274 entries / 272 final statuses** for 2026-27.
+The automatically selected sample `0012600009` (October 3, before season opening)
+returned a final boxscore, Toronto 105 / Miami 129. These counts include entries
+outside the regular-season scenario; they are not an admitted regular-season
+inventory. The sample has no explicit `completedAt`. Access with the client works
+despite the earlier raw HTTP failures; the cause of that difference was not
+isolated. Six offline probe tests now pass.
+
+## Captured Today sources: November 17, 2026
+
+Actual SDK dictionaries and retrieved HTML are retained under
+[`data/real-scenarios/2026-27/2026-11-17`](../data/real-scenarios/2026-27/2026-11-17).
+These are **source observations, not an admitted scenario**. No lag or effective
+Today cutoff has been chosen. Capture envelopes record the source URL,
+observation time, transport, SDK version when applicable, and unchanged payload
+values; they are not byte-for-byte HTTP recordings.
+
+To retain another edition, choose a **new** directory:
+
+```bash
+.venv/bin/python scripts/probe_nba_endpoints.py --sdk --season 2026-27 \
+  --timeout 10 --output-dir data/real-scenarios/2026-27/NEW_EDITION
+```
+
+Existing capture files are never overwritten; collisions fail that request.
+Without this option, the probe still only prints diagnostics. A file path appears
+as `capturePath` after successful persistence.
+
+| Capture | Observed content | Limitation |
+| --- | --- | --- |
+| `stats-schedule.json` | 1,274 entries: 67 preseason, 1,206 regular-season entries, one Cup championship; no playoffs in this edition. | Regular-season entries include six quarter/semi slots without opponents/time. Only 1,200 defined games, 80 appearances per team—not a complete 82-game inventory. |
+| `cdn-boxscore-0012600009.json` | Preseason: Toronto 105 / Miami 129. | Not a regular-season result. |
+| `cdn-boxscore-0022600001.json` | Regular season: Detroit 121 / Boston 113. | Final observed on November 17; no explicit completion timestamp. |
+| `cdn-boxscore-0022600015.json` | Cup group: Washington 95 / Charlotte 79. | Same evidence-time limit; Cup group games do count toward regular-season standings. |
+| `common-all-players.json` | NBA SDK current-season roster: 527 rows, 523 assigned to teams and four unassigned. | Current team assignment, not historical membership or standard/two-way classification. |
+| `contracts-players.json` | Basketball-Reference global `#player-contracts` HTML, 462 rows. | Payroll includes rows that are not active roster contracts; amount is not automatically cap hit or annual guarantee. |
+| `gleague-two-way.json` | Official tracker HTML for 2026-27, 90 player rows. | Accepted membership source; does not disclose individual salaries/guarantees. |
+
+The direct tracker request timed out after 20 seconds; the ordinary web-fetch
+tool retrieved its complete HTML, which was retained without another download.
+The existing tracker parser also returns its `<td>` header as a row. The
+reconciliation filters against the existing NBA team-name map, retaining 90
+players and excluding that header; no incidental shared-parser change.
+
+### Competition classification
+
+`src/infrastructure/schedule/nbaScheduleSource.ts` validates the capture and
+preserves separate regular season, preseason, playoffs and Cup-final phases.
+It uses the provider's labels/subtypes for Cup stages and preseason, together
+with the [documented NBA game-ID namespaces](https://github.com/swar/nba_api/blob/master/docs/ai_agents.md)
+for regular season (`002`) and playoffs (`004`), rather than guessed dates or
+week numbers. Unknown/conflicting phases and duplicate identities are rejected.
+`TBD` times remain null; unresolved opponent IDs remain flagged, not invented.
+
+The [official 2026 Cup rules](https://www.nba.com/news/nba-cup-101), updated
+October 28, explicitly count Group Play, Quarterfinals and Semifinals in
+regular-season standings, excluding the Championship. This capture contains
+60 group fixtures and six unresolved knockout slots, plus the excluded final.
+It has **205 regular-season Final statuses**, not 272 regular-season results.
+
+Final observations are retained as `finalObservedAt`, never as `completedAt`.
+All these captures were collected **after** November 17 midnight New York.
+They cannot alone prove a Final status before that midnight, much less before
+an earlier lagged cutoff. A multi-day lag does not itself supply historical
+evidence; retain dated final reports or earlier captures where required.
+
+### Current roster/contract reconciliation
+
+`roster-contract-reconciliation.json` is a one-off offline diagnostic, not
+an admitted roster or financial ledger. It reuses the existing team mapping,
+`canonicalizePlayerName`, team-qualified identity reconciler and B-Ref parser.
+For this offline inspection only, the global HTML was split into team-filtered
+tables in memory; generated per-team parser metadata is **not** asserted as
+provenance. The original global capture remains the source.
+
+- **418** NBA roster players match contract rows without curated exceptions.
+  One overlaps the official two-way list: Pete Nance (MIL), whose B-Ref row
+  shows $2,537,526. Keep the approved official two-way membership, but do not
+  silently adopt this conflicting payroll amount as his two-way salary.
+- **87/90** official tracker names match NBA membership on the same team.
+  The other three are Keshon Gilbert, Trey Alexander and the spelling
+  `Ernest Udeh, Jr.` versus `Ernest Udeh Jr.`; these are discrepancies/identity
+  work, not authority to replace the official two-way list.
+- **19** roster records neither match a contract nor exactly match the tracker.
+  They are not 19 missing salaries: eight are name/suffix leads (including
+  Udeh), six are duplicate-payroll identity blockers, and five have no matching
+  contract row in this capture.
+
+| Concrete gap | Records | Next evidence needed |
+| --- | --- | --- |
+| No corresponding current contract row | Orlando Robinson (CHI), Quenton Jackson (IND), Dylan Cardwell (SAC), Tony Bradley (UTA), Tristan Vukčević (WAS) | Contract class and actual terms; absence is not zero salary or proof of a standard contract. |
+| Name/suffix mismatch | Christian Anderson/Jr., Jimmy Butler/III, Ronald/Ron Holland/II, DaRon Holmes/II, GG Jackson/II, Bobby Portis/Jr., Robert Williams/III; Udeh punctuation | Corroborated provider identity, not fuzzy automatic matching. |
+| Multiple payroll rows for one player | Beal, Caldwell-Pope, Lillard, Prosper, Thompson; Isaac has two Orlando rows | Distinguish active contract from retained/replaced obligations before projecting financial state; do not deduplicate away liabilities. |
+| Blank remaining-guaranteed total | 25 B-Ref rows, itemized in the diagnostic | Actual protection evidence; a blank is null, not zero or fully guaranteed. |
+| Two-way/payroll conflict | Pete Nance (MIL), official two-way versus B-Ref $2,537,526 | Actual current two-way terms; membership policy does not authorize a financial guess. |
+
+All 462 parsed rows contain a 2026-27 salary cell, but this does not resolve the
+unmatched roster records. Future blank cells, annual guarantees, bonuses, cap
+adjustments and retained obligations remain distinct unknowns. No missing value
+was converted to zero and no financial approximation was added.
+
+### Remaining integration seam
+
+The catalog is not passed into `useCreateGame` yet. It still needs admitted
+NBA-ID-to-local-UUID bindings, the chosen cutoff and sufficient historical
+result/membership evidence, resolved Cup-dependent fixture policy, financial
+reconciliation, and atomic per-game scenario persistence. Reuse
+`prepareRealSchedule` for results/standings; do not write another win/loss
+aggregator. Historical creation and existing saves are untouched.
+
 ## Approved cutoffs
 
 - **Today:** midnight America/New_York on the local New York creation date. Only games completed strictly before that instant contribute results or standings.
