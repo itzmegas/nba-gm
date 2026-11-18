@@ -1,8 +1,8 @@
 # NBA Business Rules — "The Association" GM Simulator
 
-> **Purpose**: This document is the single source of truth for all NBA Collective Bargaining Agreement (CBA) rules that govern the simulator's game engine. Each section describes the real-world rule, the relevant numbers, and a fidelity note indicating whether the simulator implements the rule at **[FULL]**, **[SIMPLIFIED]**, or **[DEFERRED]** fidelity.
+> **Purpose**: This document summarizes NBA Collective Bargaining Agreement (CBA) rules and the simulator's fidelity goals. A rule being listed here does not mean the game enforces it. For verified trade coverage, start with the [Trade Rulebook](#trade-rulebook).
 >
-> **Reference CBA**: 2023 CBA (effective through 2029-30 season). Dollar amounts reflect the **2024-25 season** unless noted otherwise.
+> **Reference CBA**: [Official 2023 NBA–NBPA CBA](https://nbpa.com/cba). Dollar amounts reflect the **2024-25 season** unless noted otherwise.
 >
 > **How the simulator uses this**: The domain layer (`src/domain`) encodes these rules as pure TypeScript logic. The `SalaryCapCalculator` domain service, the `ValidateTrade` use case, and future free-agency/draft engines all derive their behavior from the rules documented here.
 
@@ -248,6 +248,46 @@ Options can only be placed on the final year of a contract.
 ---
 
 ## 4. Trades
+
+### Trade Rulebook
+
+Passing the trade preview does not mean a deal is executable or legal under the NBA CBA. The preview estimates the result; the server decides whether it can be saved.
+
+#### Salary matching and aprons — Simplified preview
+
+**NBA reference:** Start with cap room, then check the matching formula and apron restrictions that apply to the deal (CBA Article VII, §§2 and 6).
+
+**In the game:** The preview totals incoming and outgoing player salaries. It uses fixed matching tiers, switches formulas at the luxury tax line, and applies 100% matching above the second apron. It does not model cap-room absorption, a separate first-apron matching rule, or the second-apron ban on aggregation.
+
+**Example:** Two $15M salaries can pass the preview's second-apron matching check against one $30M salary. The same totals do not make aggregation legal in the NBA.
+
+#### Hard cap — Checked in preview when supplied
+
+**NBA reference:** An apron is a league threshold; a hard cap is a team-specific ceiling triggered by certain transactions. See [Hard Cap Evidence](HARD_CAP_EVIDENCE.md) for the official trigger table.
+
+**In the game:** The preview checks a team's hard-cap limit if it receives one. It does not create a new hard cap from a trade. The server-side trade path in this repository blocks deals involving players rather than treating an unknown hard-cap status as unrestricted.
+
+#### Roster size — Simplified preview
+
+**In the game:** The preview counts players and blocks rosters outside **12–15**. It does not apply a separate two-way count or the temporary roster exceptions described in the [Fanspo Rulebook](https://fanspo.com/nba/trade-machine/rules).
+
+#### Draft picks — Transfer checks only
+
+**NBA reference:** The Stepien rule protects against leaving a team without a first-round pick in consecutive future drafts. Check the [NBA Constitution and By-Laws](NBA-Constitution-By-Laws-June-2024.md) alongside the CBA's separate frozen-pick rules.
+
+**In the game:** For pick-only deals, the server checks current ownership and the pick's transferability flag. It does not calculate Stepien compliance, the draft horizon, or whether the second apron should freeze a pick.
+
+**Example:** If a team already lacks a first-rounder next year, the transferability flag alone does not establish whether it can trade its only first-rounder the following year.
+
+#### Player restrictions, calendar, and exceptions — Not modeled
+
+**In the game:** The trade path does not check the trade deadline, recently signed or traded players, player consent, poison-pill salary adjustments, cash, or absorption through trade exceptions.
+
+**Sources:** Use the [official CBA](https://nbpa.com/cba) and NBA rules for legal interpretation. Use [Fanspo](https://fanspo.com/nba/trade-machine/rules) as a secondary reference for examples, glossary, and how to explain coverage and omissions. Its 2026–27 figures are not simulator configuration.
+
+**Implementation:** [Preview validator](../src/domain/services/TradeValidator.ts) · [Matching constants](../src/domain/constants/nba-rules.ts) · [Server execution](../supabase/migrations/20261110100000_authoritative_trade_boundary.sql)
+
+The older formulas and examples below describe the original simplified model; do not use them as a current NBA rules reference.
 
 ### 4.1 Salary Matching Rules
 
@@ -638,18 +678,7 @@ This section maps every major rule to its implementation fidelity in the MVP and
 
 ### Trades
 
-| Rule | Fidelity | Notes |
-|---|---|---|
-| Salary matching (taxpayer rule) | **[FULL]** | 125% + $100K |
-| Salary matching (non-taxpayer tiers) | **[FULL]** | 175%/$5M/125% tiers |
-| Salary matching (second apron) | **[DEFERRED]** | Implement when apron system is added |
-| Salary aggregation rules | **[SIMPLIFIED]** | Allow aggregation but skip 60-day restriction |
-| Trade deadline enforcement | **[FULL]** | Block trades after February 5 |
-| Stepien Rule | **[FULL]** | Critical for realistic AI and player behavior |
-| Draft pick protections | **[SIMPLIFIED]** | Support top-N protections only |
-| No-trade clauses | **[DEFERRED]** | Adds negotiation complexity; defer |
-| Cash considerations | **[DEFERRED]** | Minor feature |
-| 3-month / Dec 15 trade restriction | **[DEFERRED]** | Edge case timing |
+See the [Trade Rulebook](#trade-rulebook) for verified preview and server coverage.
 
 ### Free Agency
 
