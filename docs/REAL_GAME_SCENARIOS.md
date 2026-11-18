@@ -2,6 +2,34 @@
 
 Modern games must initialize from a versioned dataset matching the selected cutoff, not from live rosters combined with an earlier calendar date. This work is in progress; the new selector is not connected to game creation.
 
+## MVP contract reconciliation policy
+
+Use one bounded review pass for material cap discrepancies; do not repeat
+league-wide comparisons to fill every historical gap. This policy is documented,
+not implemented, and does not admit financial data to an opening snapshot.
+
+| Case | MVP rule |
+| --- | --- |
+| Confirmed two-way | Model a one-year contract at 50% of the season's zero-years-of-service minimum (full-season reference: $678,882 for 2026–27). Charge $0 against the salary cap while the contract remains two-way. This is a contract-class rule, not a conversion of a missing provider value to zero. Omit individual proration and guarantee schedules; Udeh's reported $91,000 guarantee is not a universal default. See the [NBA–NBPA CBA](https://nbpa.com/cba). |
+| Standard contract with one matching row | Prefer Basketball Reference (B-Ref). Use ESPN Core only for a genuine gap after verifying player identity and the linked season. Compare sources only for the same contract and financial measure; keep base salary and cap hit separate. An unlabeled or ambiguous `salary` is not a confirmed cap hit. |
+| Waiver, buyout, or multiple payroll rows | Separate the player's active contract from any retained obligation, by team and season. Do not sum or discard rows automatically. Check one additional dated source if the discrepancy is **$2 million or more** or could change a team's ability to make a signing or use an exception. This threshold is an MVP review policy, not an NBA rule. |
+
+If the extra check does not resolve a charge, record an **estimate** only when
+there is evidence for one, and record its basis. Otherwise leave the charge
+**pending**, not zero. Do not show exact cap room when it depends on an
+unresolved or estimated material charge.
+
+**Example — Klay Thompson:** Miami's $5.6 million for 2026–27 is a candidate
+for the active contract. Dallas's retained charge is separate and remains
+pending: neither B-Ref's $23.06 million annual column nor the $17.46 million
+pre-buyout amount shown by ESPN Core establishes Dallas's post-buyout charge.
+
+Evidence: [opening roster analysis](OPENING_ROSTER_ANALYSIS.md),
+[ESPN Core pilot](../data/real-scenarios/2026-27/2026-11-18-espn-core/requests.jsonl),
+and [14-case follow-up](../data/real-scenarios/2026-27/2026-11-18-espn-core-followup/requests.jsonl).
+The November observations are not evidence of what was in force at the opening
+cutoff; ESPN roster and Core are not independent confirmations.
+
 ## Current Today policy and endpoint probe
 
 User direction, November 17, 2026 supersedes the earlier Today deferral below:

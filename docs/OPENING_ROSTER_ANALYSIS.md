@@ -163,7 +163,7 @@ The schedule PDF is now actually retrieved: **1,200 unique rows, 80 appearances 
 
 1. Whether any unreconciled roster composition/continuity may be represented provisionally; particularly Youngblood and Phoenix classes, Utah finality, and teams without complete final lists.
 2. Whether to choose between conflicting contract amounts/guarantees or leave affected contracts unavailable; specifically Larsson, Hardaway, Wiggins, Richards and Smart. No blanket “latest tracker wins” rule is approved.
-3. Whether to derive minimum cash/cap charges, two-way salaries and vesting from rules when individual executed terms are unavailable; rounding and effective triggers must remain explicit.
+3. Whether to derive standard minimum cash/cap charges or historical vesting when individual terms are unavailable. The [MVP two-way default](REAL_GAME_SCENARIOS.md#mvp-contract-reconciliation-policy) is a game approximation, not evidence of individual historical salary or vesting.
 4. Whether/how to approximate unverified retained obligations, bonuses and offsets for teams other than the already approved Boston scope. Unknown charges are not zero.
 5. How an opening scenario represents Cup-dependent unassigned fixtures and subsequent real schedule revisions. No invented opponents or silent use of a later edition.
 
