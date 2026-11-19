@@ -79,6 +79,7 @@ describe("SupabaseScheduleRepository", () => {
       id: "11111111-1111-4111-8111-111111111111",
       game_id: "22222222-2222-4222-8222-222222222222",
       game_date: "2026-10-15",
+      simulated_tip_at: "2026-10-15T23:30:00+00:00",
       home_team_id: "33333333-3333-4333-8333-333333333333",
       away_team_id: "44444444-4444-4444-8444-444444444444",
       status: "scheduled",
@@ -90,8 +91,33 @@ describe("SupabaseScheduleRepository", () => {
     ).resolves.toMatchObject({
       gameId: "22222222-2222-4222-8222-222222222222",
       homeTeamId: "33333333-3333-4333-8333-333333333333",
+      simulatedTipAt: "2026-10-15T23:30:00+00:00",
     });
     expect(mock.filters).toContainEqual(["game_date", "2026-10-14"]);
+  });
+
+  it("loads the full calendar beyond Supabase's 1,000-row limit with stable ordering", async () => {
+    const fixtures = Array.from({ length: 1230 }, (_, id) => ({ id: String(id) }));
+    const order: string[] = [];
+    const query = {
+      select: () => query,
+      eq: () => query,
+      order: (column: string) => {
+        order.push(column);
+        return query;
+      },
+      range: (from: number, to: number) =>
+        Promise.resolve({ data: fixtures.slice(from, to + 1), error: null }),
+      // biome-ignore lint/suspicious/noThenProperty: test double for Supabase's awaitable query builder.
+      then: (resolve: (value: { data: unknown; error: null }) => unknown) =>
+        Promise.resolve(resolve({ data: fixtures.slice(0, 1000), error: null })),
+    };
+    const repository = new SupabaseScheduleRepository({
+      from: () => query,
+    } as unknown as SupabaseClient);
+    const schedule = await repository.getByGameId("game");
+    expect(schedule.map(({ id }) => id)).toEqual(fixtures.map(({ id }) => id));
+    expect(order).toEqual(["game_date", "id", "game_date", "id"]);
   });
 
   it("selects only a future game after the simulation date", async () => {

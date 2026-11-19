@@ -400,6 +400,7 @@ export const es: Messages = {
   dailyGames: {
     title: "Partidos de la jornada",
     gameDetails: "Detalle del partido",
+    simulatedTip: "Horario simulado",
     yourGame: "Tu partido",
     backToCalendar: "Volver al calendario",
     previousDay: "Jornada anterior",

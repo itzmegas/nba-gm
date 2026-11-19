@@ -385,6 +385,7 @@ export const en = {
   dailyGames: {
     title: "Daily games",
     gameDetails: "Game details",
+    simulatedTip: "Simulated tip",
     yourGame: "Your game",
     backToCalendar: "Back to calendar",
     previousDay: "Previous game day",

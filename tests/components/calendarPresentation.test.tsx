@@ -6,6 +6,7 @@ import { afterEach, beforeEach, expect, it, vi } from "vitest";
 import SchedulePage from "@/app/(protected)/games/[gameId]/dashboard/schedule/page";
 import { I18nProvider } from "@/application/providers/I18nProvider";
 import { Calendar } from "@/components/games/Calendar";
+import { FixtureGameCard } from "@/components/games/FixtureGameCard";
 
 vi.mock("@/app/ui-preview/fonts", () => ({ display: { className: "display-font" } }));
 
@@ -64,6 +65,28 @@ beforeEach(() => {
   });
 });
 afterEach(cleanup);
+
+it("labels an assigned Cup tip as simulated in ET even when its UTC date is tomorrow", () => {
+  render(
+    <I18nProvider locale="en">
+      <FixtureGameCard
+        gameId="game"
+        fixture={{
+          id: "cup",
+          gameId: "game",
+          date: "2026-12-08",
+          homeTeamId: "lal",
+          awayTeamId: "chi",
+          status: "scheduled",
+          simulatedTipAt: "2026-12-09T03:00:00Z",
+        }}
+      />
+    </I18nProvider>
+  );
+  expect(screen.getByText(/10:00.*PM ET · Simulated tip/i).getAttribute("datetime")).toBe(
+    "2026-12-09T03:00:00Z"
+  );
+});
 
 function calendar(date = "2026-10-16") {
   return (

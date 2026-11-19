@@ -32,6 +32,34 @@
 - For already published fixtures, prefer the [NBA Cup schedule](https://www.nba.com/news/emirates-nba-cup-key-dates-schedule) in ET. [ESPN Deportes](https://espndeportes.espn.com/basquetbol/nota/_/id/17108751/nba-cup-2026-formato-grupos-calendario-resultados-highlights) corroborates the knockout windows but has inconsistent local conversions. Convert from the NBA time using the game date and destination time zone, allowing the local date to roll over.
 - Keep simulated fixtures separate from official evidence and the six provider placeholders. Do not attach provider IDs to simulated pairings or use placeholder timestamps as tips. Keep the Cup championship out of the regular-season count and do not backfill post-cutoff facts into the November 1 snapshot.
 
+### Simulator implementation
+
+The migration `20261119160000_nba_cup_2026_calendar.sql` adds an internal
+base-fixture loader and extends the existing day-advance transaction.
+`load_nba_cup_2026_base` takes the `games` array from `parseNbaScheduleCapture`
+for an initializing 2026–27 career. It joins NBA IDs to local team UUIDs and
+loads only the 1,200 base fixtures, not any scores, standings, or clock state.
+It is not a client RPC. Scenario admission, opening results and standings still
+belong to the separate snapshot initializer; this change does not enable the
+real snapshot in Settings or alter synthetic careers.
+The first advance plays any still-pending base fixtures on the opening date
+as well as the next date, without moving the initial cutoff or importing results.
+
+The schedule uses December 4–5 for quarterfinals, 6 and 10 for non-qualifiers,
+7 for quarterfinal losers, and 8 for semifinals. Quarterfinal and semifinal
+hosts follow the Cup seeds. The NBA does not publish the complete off-night
+formula: the simulator restricts the two cross-conference games to the bottom
+four teams per conference, minimizes approximate travel for those matchups, and
+prefers intraconference opponents with three base meetings. Non-qualifiers
+host once and travel once. The higher seed hosts the quarterfinal-loser game.
+Group tiebreakers use regulation scores and [2025–26 final regular-season wins](https://www.espn.com/nba/standings/_/season/2026),
+with a seeded draw if still tied. The simulated 19:30 and 22:00 ET tips
+are shown as such in game details and never use provider IDs.
+
+To verify locally, run `bun scripts/test-nba-cup-postgres.ts`. It uses the
+checked-in capture in an isolated PostgreSQL container, injects synthetic
+opening results, and advances the game through all 82 regular-season games.
+
 ## Official Cup reconciliation plan
 
 1. After group play ends November 27, find the NBA's dated knockout announcement and capture its publication time.

@@ -6619,3 +6619,7 @@ GRANT EXECUTE ON FUNCTION public.get_free_agency_market(UUID) TO authenticated;
 
 COMMIT;
 -- End canonical schema mirror for migration 056.
+
+-- New work uses the active Supabase migration chain. For the 2026–27 NBA Cup
+-- fixture provenance columns, internal loader and advance hook, apply
+-- supabase/migrations/20261119160000_nba_cup_2026_calendar.sql after this baseline.
