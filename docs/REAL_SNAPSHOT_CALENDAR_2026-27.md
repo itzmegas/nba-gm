@@ -2,7 +2,7 @@
 
 **Decision:** use the primary source's currently observed tip time when game identity and result agree; small time discrepancies do not block realism. This does not move the November 1 cutoff or make later results historical.
 **Cutoff:** `2026-11-01T00:00:00 America/New_York` (`2026-11-01T04:00:00Z`).
-**Scope:** read-only research record for the schedule and NBA Cup. No project data or source captures were changed.
+**Scope:** research record and simulation scheduling policy for the schedule and NBA Cup. No project data or source captures were changed.
 
 ## Findings
 
@@ -15,15 +15,29 @@
 - On November 19 at 09:21 UTC, Sportradar NBA trial Schedule returned HTTP 200 for `games/2026/REG/schedule.json`: 1,206 rows, of which 1,200 have NBA `reference` IDs and six are `time-tbd` with “Team TBD” and no NBA reference. The 1,200 NBA references are unique and total 80 appearances per team. Its six Cup rows do not resolve the unknown matchups; its tentative dates differ for some quarterfinal slots, and its 13:00 ET placeholder time is not a confirmed tip.
 - Sportradar Daily Change Logs returned HTTP 200 for October 31 and November 1, among other dates. `last_modified` timestamps identify modified Sportradar records, but the logs do not state which field changed or establish an NBA announcement time. They do not establish historical effective times on their own.
 - NBA Stats/Cdn requests returned 403 or timed out in the prior checks. Sportradar was reached using the existing `SPORTRADAR_API_KEY` in `.env.local`; the key is deliberately not recorded here.
-- External NBA team IDs and tricodes match all 30 team definitions in `scripts/seed-teams.ts`. That file/schema does not prove the actual database UUID bindings; no local UUIDs were queried or inferred.
+- **Team mapping verified in production.** An authorized read-only query of `teams(id, nba_id, abbreviation)` returned 30 rows with 30 unique NBA IDs and 30 distinct valid UUIDs. All IDs and abbreviations matched `scripts/seed-teams.ts`, with no missing or extra teams. When loading fixtures, resolve each NBA team ID by `teams.nba_id` and use the corresponding `teams.id` as the local UUID. No fixtures were loaded and no database records were changed.
 
-## Cup resolution plan
+## Cup scheduling for the simulation
+
+**Decision:** build the 30 conditional regular-season fixtures in the simulator using the published windows and the competition rules. The windows are official; any date, matchup, home designation, or tip assigned by the simulator is not.
+
+| Fixtures | NBA window (December 2026, ET) | When to schedule in the simulation |
+|---|---|---|
+| 4 quarterfinals | 4–5 | Once simulated group play determines the bracket. |
+| 22 games for non-qualifiers | 6–7 or 9–10 | Once simulated group play determines the non-qualifiers. |
+| 2 games between quarterfinal losers | 7, 9, or 10 | Once simulated quarterfinal results determine the losers. |
+| 2 semifinals | 8 and/or 9 | Once simulated quarterfinal results determine the winners. |
+
+- For a fixture with a date and matchup but no confirmed tip, use a standard ET slot observed in comparable scheduled games, such as 19:00 or 19:30 for an early game and 21:30 or 22:00 for a late game. Label the tip as simulated. If the NBA later confirms a tip for the same real fixture, use it in the current real-world calendar.
+- For already published fixtures, prefer the [NBA Cup schedule](https://www.nba.com/news/emirates-nba-cup-key-dates-schedule) in ET. [ESPN Deportes](https://espndeportes.espn.com/basquetbol/nota/_/id/17108751/nba-cup-2026-formato-grupos-calendario-resultados-highlights) corroborates the knockout windows but has inconsistent local conversions. Convert from the NBA time using the game date and destination time zone, allowing the local date to roll over.
+- Keep simulated fixtures separate from official evidence and the six provider placeholders. Do not attach provider IDs to simulated pairings or use placeholder timestamps as tips. Keep the Cup championship out of the regular-season count and do not backfill post-cutoff facts into the November 1 snapshot.
+
+## Official Cup reconciliation plan
 
 1. After group play ends November 27, find the NBA's dated knockout announcement and capture its publication time.
 2. Compare the announced quarterfinal opponents, host teams, dates and tips with a fresh NBA schedule and Sportradar schedule.
 3. After quarterfinal results, repeat for the two semifinal slots and two regular-season games between quarterfinal losers. Use the NBA announcement/rule for the remaining 22 teams' schedule.
 4. Classify every newly observed assignment as post-cutoff evidence. Do not retrofit those teams, tips, or results into the November 1 snapshot.
-5. Verify the real local UUID mapping from an authorized read-only query before loading fixtures.
 
 ## Evidence register
 
@@ -39,6 +53,7 @@ Observation times below refer to the research session on November 19, 2026 (UTC)
 | [Sportradar Daily Change Log](https://developer.sportradar.com/basketball/reference/nba-daily-change-log) | `last_modified` timestamp on changed schedule records; field-level before/after values not included in the change item. | October 31, November 1, 14, 15 and 16 logs queried November 19, 09:21 UTC; HTTP 200. | Detects changed records and timestamp; alone cannot identify the changed field, NBA publication date, or previous value. |
 | [NBA game page: GSW @ DAL](https://www.nba.com/game/gsw-vs-dal-0022600267) | Game/result is November 18; its page's displayed local date depends on viewer timezone. | Checked November 19, 09:32 UTC; user also supplied a screenshot. | Confirms game identity and Dallas 116–94. The displayed November 19 02:00 is consistent with `2026-11-19T01:00Z` rendered at UTC+1; it does not prove the time known on November 1. |
 | `scripts/seed-teams.ts`; `scripts/schema.sql` | Repository state. | Inspected November 19. | Confirms NBA franchise ID definitions and that the DB UUID is distinct/generated. Does not establish actual instance UUIDs. |
+| Production Supabase `teams` | Instance state at query time; no historical validity claimed. | November 19, 2026 (UTC), HTTP 200. | Confirms the one-to-one mapping for all 30 franchises. No UUIDs or credentials are recorded here. |
 
 ## Reproduction and boundaries
 
