@@ -28,7 +28,7 @@ Implementation was authorized subsequently. Track scope and observed checks in `
 
 The new-game page will expose a Settings section for the modern era, offering only **Today** and **Season start**. Fantasy draft and disabling the salary cap remain future ideas, not this implementation's scope. Historical-era creation must retain its existing behavior.
 
-The user approved **00:00 America/New_York** as the Today cutoff: use New York's local calendar date at creation time, with that date's actual midnight UTC offset. Include only games completed before the cutoff; a game still in progress is not a completed result, even if its scheduled date precedes the cutoff. Season start retains the approved official opening-date midnight boundary. Neither mode authorizes updating existing saves.
+The original Today cutoff was **00:00 America/New_York** on the creation date. The [monthly MVP policy](REAL_GAME_SCENARIOS.md#approved-cutoffs) keeps that time zone but moves the cutoff to the first day of the month. Only games proven final before the cutoff count. Season start retains the official opening-date midnight boundary. Neither mode updates existing saves.
 
 Implementation status: the isolated selector and cutoff calculation are tested, but are not connected to game creation. Current modern creation fetches live rosters; its schedule is synthetic, not an imported NBA schedule/results snapshot. Dated modern scenarios and actual-results initialization are not available in the mapped paths. Do not present changing `simulationDate` alone as successful implementation of these start modes.
 

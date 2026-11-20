@@ -36,8 +36,8 @@ User direction, November 17, 2026 supersedes the earlier Today deferral below:
 prioritize standard-player rosters and use the official G League tracker for two-way
 membership even when other trackers disagree. This is an accepted membership
 approximation, not approval to invent individual contract guarantees or missing
-financial charges. A several-day data lag was suggested; its exact duration is
-not selected or implemented.
+financial charges. The first-of-month snapshot policy below supersedes the
+proposed several-day lag.
 
 Probe the public NBA endpoints without installing Python dependencies:
 
@@ -95,10 +95,10 @@ isolated. Six offline probe tests now pass.
 
 Actual SDK dictionaries and retrieved HTML are retained under
 [`data/real-scenarios/2026-27/2026-11-17`](../data/real-scenarios/2026-27/2026-11-17).
-These are **source observations, not an admitted scenario**. No lag or effective
-Today cutoff has been chosen. Capture envelopes record the source URL,
-observation time, transport, SDK version when applicable, and unchanged payload
-values; they are not byte-for-byte HTTP recordings.
+These are **source observations, not an admitted scenario**. They do not establish
+the state at the subsequently selected November 1 pilot cutoff. Capture envelopes
+record the source URL, observation time, transport, SDK version when applicable,
+and unchanged payload values; they are not byte-for-byte HTTP recordings.
 
 To retain another edition, choose a **new** directory:
 
@@ -184,6 +184,64 @@ unmatched roster records. Future blank cells, annual guarantees, bonuses, cap
 adjustments and retained obligations remain distinct unknowns. No missing value
 was converted to zero and no financial approximation was added.
 
+### Source freshness and dated reconciliation
+
+**Atlanta and Utah now have dated explanations for the captured discrepancies.**
+This is factual reconciliation, not a rewritten capture or admitted scenario.
+The official team announcements, NBA statistics endpoint and G League tracker
+are separate sources; “official NBA data” does not imply one update cadence.
+
+| Case | Retrieved dated evidence | Captured discrepancy and disposition |
+| --- | --- | --- |
+| Atlanta: Rafael Castro / Keshon Gilbert | [Hawks announcement](https://www.nba.com/hawks/news/atlanta-hawks-sign-rafael-castro-to-a-two-way-contract), November 16, **18:41 EST = 23:41 UTC**: “have signed” Castro to a two-way contract. [Hoops Rumors](https://www.hoopsrumors.com/2026/11/hawks-to-waive-gilbert-sign-castro-to-two-way-deal.html) distinguishes its November 15 **plan** from the November 16 update: signing official, Gilbert placed on waivers. Parent retrieved both bodies. | November 17 G League capture still lists Gilbert, not Castro; NBA stats capture lists neither. [ESPN Atlanta roster](https://www.espn.com/nba/team/roster/_/name/atl/atlanta-hawks), retrieved November 17, includes Castro. **Closed fact:** Castro's two-way signing is confirmed, not merely rumored; the older lists do not reflect it. Gilbert's waiver is reported as executed, not proof of clearance or elimination of financial obligations. |
+| Utah: Trey Alexander | [Jazz announcement](https://www.nba.com/jazz/news/utah-jazz-waive-trey-alexander), November 16, **15:30 MST = 22:30 UTC**: “have waived two-way guard Trey Alexander.” Parent retrieved the official body; researcher also retrieved [Hoops Rumors confirmation](https://www.hoopsrumors.com/2026/11/jazz-waive-trey-alexander.html). | G League capture still lists Alexander; NBA stats and [ESPN Utah roster](https://www.espn.com/nba/team/roster/_/name/utah/utah-jazz) omit him. **Closed fact:** Utah announced his waiver before the capture. Clearance/effective financial treatment is not established or zeroed. |
+| Utah: Kobe Bufkin | Researcher retrieved the [official two-way signing](https://www.nba.com/jazz/news/utah-jazz-sign-kobe-bufkin-to-two-way-contract), October 24, **10:30 MDT = 16:30 UTC**. The current [Hoops Rumors tracker](https://www.hoopsrumors.com/2026/07/2026-27-nba-two-way-contract-tracker.html) also lists Bufkin. | NBA stats, ESPN and the saved G League capture include Bufkin. **Closed fact:** there is a completed two-way signing, not only the earlier October 21 proposal. Do not describe this as Alexander being replaced by Bufkin: these are separately dated events. |
+
+The immutable observations used above are:
+
+| Surface | Observation | Atlanta / Utah evidence |
+| --- | --- | --- |
+| NBA `CommonAllPlayers` capture | November 17, `09:28:43.622969Z` | Atlanta 17 players, neither Gilbert nor Castro; Utah includes Bufkin and omits Alexander. |
+| Official G League capture | November 17, `09:29:46.208678Z` | Gilbert and Alexander still listed; Castro absent. Direct inspection confirms Utah's trio is Alexander, Bufkin and Harrison Ingram. |
+| ESPN current roster bodies | Retrieved November 17; first update instant not available | Atlanta includes Castro; Utah includes Bufkin and omits Alexander. Current state is not an as-of API. |
+
+From the displayed publication times to the G League observation, the signing
+was still unreflected about **9h48m later** in Atlanta, and the waiver about
+**10h59m later** in Utah. These are observed stale intervals at minute precision,
+**not** the exact refresh delay, a median, a maximum or a guaranteed SLA. The
+first time the tracker caught up is unknown. Hoops Rumors' article time is not
+used to calculate a publication-speed advantage: announcements, reports and
+mutable article headers need not use the same clock or update semantics.
+
+**Concrete remaining gaps:**
+
+- Utah's third two-way slot is not closed by the Alexander waiver alone.
+  The [November 16 report](https://www.hoopsrumors.com/2026/11/jazz-to-sign-jonas-aidoo-on-two-way-contract.html)
+  described a plan. Utah [officially announced Aidoo's completed signing](https://www.nba.com/jazz/news/utah-jazz-sign-jonas-aidoo-to-two-way-contract)
+  on November 17 at **11:30 MST = 18:30 UTC**, after both saved November 17 observations.
+- [Hawks' human roster page](https://www.nba.com/hawks/roster) returned loading
+  placeholders in the retrieved body. That is an inspection limit, not proof
+  that the page excludes Castro or that all NBA pages lag.
+- No individual financial terms or waiver clearance were established here.
+  The Pete Nance payroll/two-way conflict above remains open.
+
+No fixed multi-day lag is selected from these two examples. A lag alone does
+not repair stale membership or reconstruct a historical roster. The accepted
+G League approximation remains the implementation policy; the dated facts
+above must stay visible as reconciliation evidence, not be erased to make
+the sources agree. No source-policy override, fallback code, payload mutation
+or game initialization change was applied in this documentation pass.
+Apply any dated fact to a selected scenario only when its effective bound
+supports that cutoff; publication is not an invented exact transaction time.
+
+For the November 1 cutoff, the [Atlanta](https://statsdmz.nba.com/pdfs/20261031/20261031_ATLNOP.pdf)
+and [Utah](https://statsdmz.nba.com/pdfs/20261031/20261031_PORUTA.pdf) gamebooks
+support 15 standard and three two-way players each. Atlanta's two-way players
+were RayJ Dennis, Keshon Gilbert (`1642933`) and Jalen Wilson; Utah's were Trey
+Alexander (`1641725`), Kobe Bufkin and Harrison Ingram. Castro and Aidoo were
+later arrivals. See the [league-wide roster audit](REAL_SNAPSHOT_ROSTERS_2026-11-01.md)
+for the remaining validation checklist.
+
 ### Remaining integration seam
 
 The catalog is not passed into `useCreateGame` yet. It still needs admitted
@@ -195,7 +253,14 @@ aggregator. Historical creation and existing saves are untouched.
 
 ## Approved cutoffs
 
-- **Today:** midnight America/New_York on the local New York creation date. Only games completed strictly before that instant contribute results or standings.
+- **Today MVP:** first day of the month at `00:00 America/New_York`. The first
+  pilot candidate is November 1, 2026 (`2026-11-01T04:00:00Z`).
+  [Basketball-Reference team payrolls](https://www.basketball-reference.com/contracts/BOS.html)
+  say “Salaries are updated monthly” without specifying a day or hour. The first
+  day is our convention, not a verified provider timestamp. Use the same cutoff
+  for rosters, contracts, results, and standings, and include only results proven
+  final strictly before it. This supersedes creation-day midnight for the MVP;
+  the selector is not yet wired to the monthly policy.
 - **Season start:** midnight America/New_York on the official season opening date. For the supported 2026-27 scenario: `2026-10-20T04:00:00Z`.
 
 An observation timestamp is not a historical effective timestamp. A game marked Final when fetched after midnight might still have been in progress at midnight. Do not substitute scheduled tip time, elapsed regulation time, or an arbitrary delay for evidence of completion.
