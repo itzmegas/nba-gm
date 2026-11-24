@@ -289,6 +289,8 @@ Test fixtures are authored synthetic examples, not retrieved NBA evidence. A str
 
 ## Pending: source admission and initialization
 
+For the November 1 Today pilot, [Point 3: schedule, results and standings](REAL_SNAPSHOT_RESULTS_2026-11-01.md) records the verified offline reconstruction: 88 results before the cutoff and 30 team records. It does not certify a complete future calendar or authorize initialization.
+
 1. Obtain verified dated rosters, contracts and financial inputs for each admitted scenario. Current ESPN roster acquisition has no as-of-date parameter. Preserve the approved Boston approximations without silently extending them to other missing facts or teams.
 2. Obtain a real regular-season schedule and completion evidence sufficient to reconstruct results at the cutoff. Verify NBA Cup/final/All-Star classification instead of inferring eligibility from a guessed game-ID pattern.
 3. Bind the admitted components to one scenario version/cutoff, store its initial copy per game, and initialize schedule/results/standings atomically. Failures must not leave an active partial game. Do not rewrite existing saves.
