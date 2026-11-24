@@ -287,6 +287,18 @@ The projection preserves fixture identity and tip time. With no exact completion
 
 Test fixtures are authored synthetic examples, not retrieved NBA evidence. A structurally valid input does not prove the truth of its timestamps, classification, completeness, or provenance.
 
+## NBA Today roster selection by monthly cutoff
+
+**Use a validated roster snapshot for new games only.** The prepared November 1 roster (`2026-11-01T04:00:00Z`) is the pilot baseline. Legacy ESPN team assignments in Supabase are not evidence of who was on a roster at that cutoff.
+
+1. For a new Today game, use the first day of the current month at `00:00 America/New_York` as the cutoff.
+2. If a validated roster snapshot exists for that exact cutoff, reuse it and pin its version to the new game.
+3. If no validated snapshot exists for that cutoff, collect and verify the new period's roster before saving and using it. A live roster retrieved days later is not proof of who was on the roster at the cutoff. If the evidence is insufficient, do not initialize the game with a roster from another period.
+
+Replacing the starting roster does not replace the shared player catalog. Preserve existing saves and player UUIDs; reuse a UUID only when its identity is verified. The read-only destination audit matched 30/30 teams and 428/523 players by NBA ID. A follow-up found 93 candidate ESPN rows whose `nba_id` is null. Those rows explain why some existing players do not match by NBA ID; they do not establish the missing NBA-to-UUID bindings. T6 delivery 3 remains open.
+
+This is the agreed design, not runtime behavior. The current Today helper still computes daily midnight. This decision does not change Settings, run an import, or activate the scenario.
+
 ## Pending: source admission and initialization
 
 For the November 1 Today pilot, [Point 3: schedule, results and standings](REAL_SNAPSHOT_RESULTS_2026-11-01.md) records the verified offline reconstruction: 88 results before the cutoff and 30 team records. It does not certify a complete future calendar or authorize initialization.
