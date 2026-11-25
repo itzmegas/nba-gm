@@ -7,6 +7,7 @@ import { use, useRef, useState } from "react";
 import { body, display } from "@/app/ui-preview/fonts";
 import { useTeamContracts } from "@/application/hooks/contracts/useTeamContracts";
 import { useGame } from "@/application/hooks/games/useGame";
+import { useTodayLedgerStatus } from "@/application/hooks/games/useTodayLedgerStatus";
 import { useReleaseCapCharge } from "@/application/hooks/roster/useReleasePlayer";
 import { useRoster } from "@/application/hooks/roster/useRoster";
 import { useTeam } from "@/application/hooks/teams/useTeams";
@@ -51,6 +52,8 @@ export default function GameRosterPage({ params }: GameRosterPageProps) {
   const inspectorHeading = useRef<HTMLHeadingElement>(null);
   const { data: game, isLoading: isLoadingGame } = useGame(gameId);
   const selectedTeamId = game?.selectedTeamId ?? null;
+  const ledger = useTodayLedgerStatus(gameId);
+  const financialTeamId = ledger.data === false ? selectedTeamId : null;
 
   const { data: team } = useTeam(selectedTeamId ?? "");
   const {
@@ -58,12 +61,13 @@ export default function GameRosterPage({ params }: GameRosterPageProps) {
     isLoading: isLoadingRoster,
     isError: isRosterError,
   } = useRoster(gameId, selectedTeamId, game?.seasonYear);
-  const { data: contracts, isError: isContractsError } = useTeamContracts(gameId, selectedTeamId);
-  const releaseCapCharge = useReleaseCapCharge(gameId, selectedTeamId, game?.seasonYear ?? 2026);
+  const { data: contracts, isError: isContractsError } = useTeamContracts(gameId, financialTeamId);
+  const releaseCapCharge = useReleaseCapCharge(gameId, financialTeamId, game?.seasonYear ?? 2026);
 
   const thresholds = getSalaryCapThresholds(game?.seasonYear ?? 2024);
   const calculator = new SalaryCapCalculator(thresholds);
   const financials =
+    financialTeamId &&
     contracts &&
     !isContractsError &&
     !releaseCapCharge.isError &&
@@ -185,11 +189,13 @@ export default function GameRosterPage({ params }: GameRosterPageProps) {
             <p className="text-xs text-muted-foreground">
               {t("dashboard", "cap")}: {formatSalary(thresholds.salaryCap, locale)}
             </p>
-            {releaseCapCharge.data !== undefined && releaseCapCharge.data > 0 && (
-              <p className="text-xs text-muted-foreground">
-                {t("dashboard", "releasedSalary")}: {formatSalary(releaseCapCharge.data, locale)}
-              </p>
-            )}
+            {financialTeamId &&
+              releaseCapCharge.data !== undefined &&
+              releaseCapCharge.data > 0 && (
+                <p className="text-xs text-muted-foreground">
+                  {t("dashboard", "releasedSalary")}: {formatSalary(releaseCapCharge.data, locale)}
+                </p>
+              )}
           </div>
 
           <div className="min-w-0 space-y-1 border-l border-border p-5">
@@ -236,7 +242,10 @@ export default function GameRosterPage({ params }: GameRosterPageProps) {
         </div>
       </div>
 
-      {(releaseCapCharge.isError || isContractsError) && (
+      {ledger.data === true && (
+        <p className="text-sm text-muted-foreground">{t("dashboard", "todayLedgerIncomplete")}</p>
+      )}
+      {(ledger.isError || releaseCapCharge.isError || isContractsError) && (
         <p role="alert" className="text-sm text-destructive">
           {t(
             "dashboard",
@@ -266,6 +275,7 @@ export default function GameRosterPage({ params }: GameRosterPageProps) {
                   onSelectPlayer={selectPlayer}
                   selectedPlayerId={selectedPlayer?.id}
                   canRelease={
+                    ledger.data === false &&
                     game.status === "active" &&
                     game.seasonEraId === "modern" &&
                     game.seasonYear === 2026

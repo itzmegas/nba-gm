@@ -623,10 +623,19 @@ export const en = {
     configuration: "Game configuration",
     settings: "Settings",
     startDate: "Start date",
-    startToday: "Today",
+    startToday: "Start Today",
     startSeason: "Season start",
     startCutoffDescription:
-      "Both modes start at midnight in New York. Today includes only games completed before that cutoff.",
+      "Start Today uses the exact snapshot for midnight in New York on the first of this month.",
+    todayChecking: "Checking for an admitted snapshot…",
+    todayCheckFailed: "Could not check snapshot availability. No game can be created in this mode.",
+    todayAdmitted:
+      "Admitted snapshot: {cutoff}, midnight New York time. Financial transactions are limited because the ledger is incomplete.",
+    todayUnavailable:
+      "No admitted snapshot for {cutoff}, midnight New York time. Start Today is unavailable.",
+    todayCutoffChanged:
+      "The selected snapshot is no longer available for the current cutoff. No game was created.",
+    todayCreateFailed: "Could not complete Start Today creation.",
     optionalName: "Choose an optional name to identify this simulation universe.",
     gameNamePlaceholder: "My NBA game",
     startEra: "Starting era",
@@ -697,6 +706,8 @@ export const en = {
     record: "W–L",
     finances: "Team finances",
     financesFailed: "Unable to load the full payroll. Financial totals are unavailable.",
+    todayLedgerIncomplete:
+      "Payroll and cap room are unavailable because the NBA Today ledger is incomplete.",
     salaryCap: "Salary cap",
     firstApron: "First apron",
     secondApron: "Second apron",

@@ -390,7 +390,13 @@ The command reports all unresolved NBA IDs without printing local UUIDs. `bound`
 
 The local initializer pins the validated snapshot, then creates the save, 523 roster spots and their contract evidence, 1,200 base fixtures, 88 admitted results, and 30 standings rows in one transaction. Contract facts preserve unknowns and are not exposed as a live ledger. The save stays sealed and hidden from the normal game list. Season-start creation is unchanged.
 
-Run `bun run --no-env-file scripts/test-nba-cup-postgres.ts` from the repository root to verify local creation, rollback, permissions, and the unchanged opener using a disposable, network-isolated PostgreSQL container. This does not enable Today, publish data, or connect future Cup phases to the pilot.
+### T15: Start Today in an isolated environment
+
+From the repository root, run `bun run --no-env-file scripts/test-nba-cup-postgres.ts`. The runner uses a disposable PostgreSQL container with networking disabled and no remote credentials. It admits the pinned November 1 snapshot only inside that container, then exercises the new-game page, owned-save read and first advance. The UI test substitutes Supabase transport; PostgreSQL enforces the authenticated role and RLS.
+
+The modern new-game screen defaults to the existing Season start path. Start Today shows the current New York monthly cutoff and checks the private admission catalog. The catalog is empty after migration: applying the migration alone admits nothing. When a snapshot is available, the authenticated creation RPC derives the owner from the session and calls the private initializer, then activates only that new save in the same transaction. Neither API accepts snapshot bytes or an existing save to activate.
+
+November 1 is the only admission this schema supports. Missing or stale admissions reject; no other month can reuse the November snapshot. Dated financial facts stay separate from the live ledger. The dashboard and roster do not display estimated payroll or cap room for the pilot, and the roster release and cap-checked trade controls are unavailable. Database write checks still apply; legacy financial materialization and synthetic regular-season scheduling remain blocked.
 
 ## NBA Today roster selection by monthly cutoff
 
@@ -402,16 +408,15 @@ Run `bun run --no-env-file scripts/test-nba-cup-postgres.ts` from the repository
 
 Replacing the starting roster does not replace the shared player catalog. Preserve existing saves and player UUIDs; reuse a UUID only when its identity is verified. See the [T6 delivery 3 audit](#t6-delivery-3-nba-to-local-identity-audit) for the verified destination bindings.
 
-This is the agreed design, not runtime behavior. The current Today helper still computes daily midnight. This decision does not change Settings, run an import, or activate the scenario.
+The Today availability and creation RPCs use the database clock for this cutoff. The isolated fixture can hold that clock at the November 1 pilot; the application cannot override it.
 
-## Pending: source admission and initialization
+## Pending: additional monthly admissions and verified finances
 
 For the November 1 Today pilot, [Point 3: schedule, results and standings](REAL_SNAPSHOT_RESULTS_2026-11-01.md) records the verified offline reconstruction: 88 results before the cutoff and 30 team records. It does not certify a complete future calendar or authorize initialization.
 
 1. Obtain verified dated rosters, contracts and financial inputs for each admitted scenario. Current ESPN roster acquisition has no as-of-date parameter. Preserve the approved Boston approximations without silently extending them to other missing facts or teams.
 2. Obtain a real regular-season schedule and completion evidence sufficient to reconstruct results at the cutoff. Verify NBA Cup/final/All-Star classification instead of inferring eligibility from a guessed game-ID pattern.
-3. Bind the admitted components to one scenario version/cutoff, store its initial copy per game, and initialize schedule/results/standings atomically. Failures must not leave an active partial game. Do not rewrite existing saves.
-4. Connect modern Settings to that path; retain historical-era behavior. Then resume the financial aggregation and authoritative free-agency work.
+3. Before enabling financial operations for Today, verify the missing ledger inputs and the authoritative transaction rules. Do not rewrite existing saves.
 
 ### Source checks on November 12, 2026
 
@@ -435,7 +440,7 @@ The blocker remains **unavailable cutoff-complete evidence**, not proven nonexis
 
 At that research stage the normalized projection required exact `completedAt`. The November 17 extension now supports distinct `finalObservedAt` upper bounds with strict-cutoff tests. Do not put publication/observation timestamps in `completedAt`; supporting the field does not admit the underlying source automatically. Opening-day results occur after the approved opening cutoff, but this does not resolve missing opening roster/contract evidence.
 
-Remaining acquisition targets: a dated all-team roster/contract package reconciled through the selected boundary, and completion evidence covering every candidate result. No current roster, guessed finish time, or partial all-team sample is a fallback. Atomic initialization, Settings integration and financial/free-agency tasks remain pending.
+For additional months, the remaining acquisition targets are a dated all-team roster/contract package reconciled through the selected boundary, and completion evidence covering every candidate result. No current roster, guessed finish time, or partial all-team sample is a fallback. The working November ledger still does not authorize financial transactions.
 
 ### Opening snapshot priority and roster evidence
 

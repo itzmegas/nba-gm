@@ -16,7 +16,7 @@ const newYorkClock = new Intl.DateTimeFormat("en-US", {
   hourCycle: "h23",
 });
 
-/** 2026-27 modern cutoffs only; this does not certify that matching scenario data exists. */
+/** Calendar cutoffs only; the database determines which monthly snapshots are admitted. */
 export function getGameStartCutoff(mode: GameStartMode, now: Date): Date {
   if (!Number.isFinite(now.getTime())) throw new Error("Invalid creation time");
   if (mode === GAME_START_MODE.SEASON_START) return new Date("2026-10-20T04:00:00Z");
@@ -24,9 +24,9 @@ export function getGameStartCutoff(mode: GameStartMode, now: Date): Date {
   const local = Object.fromEntries(
     newYorkClock.formatToParts(now).map(({ type, value }) => [type, value])
   );
-  const midnight = Date.UTC(Number(local.year), Number(local.month) - 1, Number(local.day));
+  const midnight = Date.UTC(Number(local.year), Number(local.month) - 1, 1);
   let cutoff = midnight;
-  // Resolve the offset at midnight, not at creation time on a daylight-saving transition day.
+  // Resolve the offset on the first, not at creation time after a daylight-saving change.
   for (let pass = 0; pass < 2; pass++) {
     const parts = Object.fromEntries(
       newYorkClock.formatToParts(cutoff).map(({ type, value }) => [type, value])

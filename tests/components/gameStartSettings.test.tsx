@@ -9,8 +9,8 @@ import { GAME_START_MODE } from "@/domain/entities/GameStartSettings";
 afterEach(cleanup);
 
 it.each([
-  ["en", "Settings", "Today", "Season start"],
-  ["es", "Configuración", "Hoy", "Inicio de temporada"],
+  ["en", "Settings", "Start Today", "Season start"],
+  ["es", "Configuración", "Comenzar hoy", "Inicio de temporada"],
 ] as const)("offers only the requested settings in %s", (locale, title, today, opening) => {
   const onChange = vi.fn();
   render(
@@ -34,7 +34,9 @@ it("keeps the selected mode controlled by its parent", () => {
   );
   const { rerender } = render(view(GAME_START_MODE.SEASON_START));
   rerender(view(GAME_START_MODE.TODAY));
-  expect((screen.getByRole("radio", { name: "Today" }) as HTMLInputElement).checked).toBe(true);
+  expect((screen.getByRole("radio", { name: "Start Today" }) as HTMLInputElement).checked).toBe(
+    true
+  );
   expect((screen.getByRole("radio", { name: "Season start" }) as HTMLInputElement).checked).toBe(
     false
   );

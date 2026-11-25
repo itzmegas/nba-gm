@@ -109,6 +109,7 @@ BEGIN
   fresh_opener := pg_temp.open_season('New opener');
   ASSERT (SELECT state=pg_temp.opening_state(fresh_opener) FROM today_opening_baseline)
     AND NOT EXISTS (SELECT FROM public.game_today_snapshots WHERE game_id=fresh_opener)
+    AND NOT public.is_nba_today_game(fresh_opener)
     AND (SELECT count(*)=870 AND count(nba_source_game_id)=0 FROM public.scheduled_games WHERE game_id=fresh_opener),
     'A new season-start game still uses the existing unbound flow';
 END $$;

@@ -69,6 +69,7 @@ try {
   for (const name of [
     "20261125140000_nba_today_pilot_initialization.sql",
     "20261125150000_nba_today_cup_championship.sql",
+    "20261125160000_nba_today_start.sql",
   ]) {
     sql(readFileSync(`supabase/migrations/${name}`, "utf8"));
   }
@@ -131,6 +132,49 @@ try {
       `SET test.cup_tiebreakers = ${literal(tiebreakers)};\n` +
       readFileSync("tests/infrastructure/supabase/nbaTodayCupAdvance.postgres.sql", "utf8")
   );
+  sql(
+    `SET test.today_snapshot = ${literal(snapshot)};\n` +
+      readFileSync("tests/infrastructure/supabase/nbaTodayStart.postgres.sql", "utf8")
+  );
+  console.log(
+    "NBA Today: authenticated creation, exact cutoff, opening, advance and rollback verified."
+  );
+
+  const teamId = sql("SELECT id FROM public.teams WHERE abbreviation='BOS';");
+  sql(`
+    INSERT INTO auth.users(id) VALUES ('00000000-0000-4000-8000-000000000001');
+    INSERT INTO nba_today_internal.admitted_starts(cutoff_at,payload)
+    VALUES ('2026-11-01T04:00:00Z',${literal(snapshot)});
+    CREATE OR REPLACE FUNCTION nba_today_internal.current_cutoff()
+    RETURNS TIMESTAMPTZ LANGUAGE sql STABLE SET search_path = pg_catalog, pg_temp AS $$
+      SELECT '2026-11-01T04:00:00Z'::TIMESTAMPTZ
+    $$;
+  `);
+  const ui = spawnSync(
+    process.execPath,
+    [
+      "run",
+      "--no-env-file",
+      "test",
+      "--",
+      "tests/components/createGameStart.test.tsx",
+      "-t",
+      "plays the isolated Today pilot",
+    ],
+    {
+      env: {
+        NODE_ENV: "test",
+        PATH: process.env.PATH,
+        HOME: process.env.HOME,
+        NBA_TODAY_TEST_CONTAINER: container,
+        NBA_TODAY_TEST_TEAM: teamId,
+      },
+      stdio: "inherit",
+      timeout: 120_000,
+    }
+  );
+  if (ui.error) throw ui.error;
+  if (ui.status !== 0) throw new Error("Isolated NBA Today UI check failed");
 } finally {
   docker(["rm", "-f", container]);
 }

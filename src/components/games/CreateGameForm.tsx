@@ -4,6 +4,10 @@ import { CheckCircle2, ChevronRight, Search } from "lucide-react";
 import { useRouter } from "next/navigation";
 import { useState } from "react";
 import { useCreateGame } from "@/application/hooks/games/useCreateGame";
+import {
+  TodayCutoffUnavailableError,
+  useTodayGameStart,
+} from "@/application/hooks/games/useTodayGameStart";
 import { useTeams } from "@/application/hooks/teams/useTeams";
 import { useT } from "@/application/providers/I18nProvider";
 import {
@@ -18,10 +22,12 @@ import {
   selectSearchQuery,
   useTeamStore,
 } from "@/application/stores/useTeamStore";
+import { GameStartSettings } from "@/components/games/GameStartSettings";
 import { Badge } from "@/components/ui/badge";
 import { Button } from "@/components/ui/button";
 import { Card, CardContent } from "@/components/ui/card";
 import { Input } from "@/components/ui/input";
+import { GAME_START_MODE, type GameStartMode } from "@/domain/entities/GameStartSettings";
 import {
   DEFAULT_SEASON_ERA_ID,
   getSeasonEraById,
@@ -36,6 +42,9 @@ export function CreateGameForm() {
   const [localError, setLocalError] = useState<string | null>(null);
   const [selectedSeasonEraId, setSelectedSeasonEraId] =
     useState<SeasonEraId>(DEFAULT_SEASON_ERA_ID);
+  const [startMode, setStartMode] = useState<GameStartMode>(GAME_START_MODE.SEASON_START);
+  const isModern = selectedSeasonEraId === SEASON_ERA_IDS.MODERN;
+  const isToday = isModern && startMode === GAME_START_MODE.TODAY;
 
   const pendingSelectedTeamId = useGameStore(selectPendingSelectedTeamId);
   const pendingGameName = useGameStore(selectPendingGameName);
@@ -56,6 +65,18 @@ export function CreateGameForm() {
 
   const { data: teams, isLoading, error } = useTeams();
   const createGameMutation = useCreateGame();
+  const { availability, create: createToday } = useTodayGameStart(isToday);
+  const todayCutoff = availability.data?.cutoff;
+  const admittedStart =
+    availability.isSuccess && availability.data.available ? availability.data : null;
+  const todayStatus = availability.isError
+    ? t("games", "todayCheckFailed")
+    : !todayCutoff
+      ? t("games", "todayChecking")
+      : t("games", admittedStart ? "todayAdmitted" : "todayUnavailable").replace(
+          "{cutoff}",
+          todayCutoff.slice(0, 10)
+        );
 
   const filteredTeams =
     teams?.filter((team) => {
@@ -78,26 +99,44 @@ export function CreateGameForm() {
       setLocalError(t("games", "selectedFranchise"));
       return;
     }
+    const todayInput = isToday ? admittedStart : null;
+    if (isToday && !todayInput) return;
 
     setLocalError(null);
     startCreate();
 
     try {
-      const createdGame = await createGameMutation.mutateAsync({
+      const input = {
         name: pendingGameName.trim() || `${selectedTeam?.name ?? "Franchise"} Franchise Save`,
         selectedTeamId: pendingSelectedTeamId,
-        seasonYear: selectedSeasonEra.seasonYear,
-        seasonEraId: selectedSeasonEraId,
-        simulationDate: new Date(selectedSeasonEra.initialSimulationDate),
-      });
+      };
+      const gameId = todayInput
+        ? await createToday.mutateAsync({ ...input, cutoff: todayInput.cutoff })
+        : (
+            await createGameMutation.mutateAsync({
+              ...input,
+              seasonYear: selectedSeasonEra.seasonYear,
+              seasonEraId: selectedSeasonEraId,
+              simulationDate: new Date(selectedSeasonEra.initialSimulationDate),
+            })
+          ).id;
 
-      finishCreate(createdGame.id);
-      router.push(`/games/${createdGame.id}/dashboard`);
+      finishCreate(gameId);
+      router.push(`/games/${gameId}/dashboard`);
       router.refresh();
     } catch (mutationError) {
-      const message =
-        mutationError instanceof Error ? mutationError.message : t("dashboard", "unableToLoadGame");
-      failCreate(message);
+      if (mutationError instanceof TodayCutoffUnavailableError) {
+        failCreate(t("games", "todayCutoffChanged"));
+        void availability.refetch();
+      } else {
+        failCreate(
+          isToday
+            ? t("games", "todayCreateFailed")
+            : mutationError instanceof Error
+              ? mutationError.message
+              : t("dashboard", "unableToLoadGame")
+        );
+      }
     }
   };
 
@@ -168,12 +207,19 @@ export function CreateGameForm() {
               })}
             </div>
 
-            <p className="rounded-md border border-amber-500/30 bg-amber-500/10 px-3 py-2 text-sm text-muted-foreground">
-              {selectedSeasonEra.isHistoricalDatasetAvailable
-                ? t("games", "historicalEraNote")
-                : t("games", "currentEraNote")}
-            </p>
+            {!isToday && (
+              <p className="rounded-md border border-amber-500/30 bg-amber-500/10 px-3 py-2 text-sm text-muted-foreground">
+                {selectedSeasonEra.isHistoricalDatasetAvailable
+                  ? t("games", "historicalEraNote")
+                  : t("games", "currentEraNote")}
+              </p>
+            )}
           </div>
+
+          {isModern && <GameStartSettings value={startMode} onChange={setStartMode} />}
+          {isToday && (
+            <output className="block text-sm text-muted-foreground">{todayStatus}</output>
+          )}
 
           {(localError || createError) && (
             <div className="rounded-md border border-destructive/40 bg-destructive/10 px-3 py-2 text-sm text-destructive">
@@ -297,7 +343,7 @@ export function CreateGameForm() {
           <Button
             size="lg"
             onClick={handleCreateGame}
-            disabled={isCreating || !pendingSelectedTeamId}
+            disabled={isCreating || !pendingSelectedTeamId || (isToday && !admittedStart)}
             className="w-full sm:w-auto px-8"
           >
             {isCreating ? (
