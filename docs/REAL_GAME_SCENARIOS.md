@@ -814,6 +814,53 @@ Parent also re-fetched the [NBA league-wide roster article](https://www.nba.com/
 
 **Current composition coverage:** A9/B1/C9/D4/E7. All 30 teams have an assessment and some reported contract evidence, but **0/30 complete financial ledgers** and no fully admitted initial snapshot. No new approximation approved.
 
+## Point 2: Boston financial reconciliation at the November 1 cutoff
+
+**Cutoff:** `2026-11-01T04:00:00Z` (00:00 EDT). **Research observed:** November 23, 2026. Boston's **$198,722,406** is a reproducible subtotal of published active-contract figures, not a cash payroll, verified Apron Team Salary, or spending limit. The [opening-cutoff pilot](HARD_CAP_EVIDENCE.md#boston-pilot-opening-cutoff-reconciliation) provides historical evidence, not authority to apply its October 20 approximation to November 1.
+
+### Active Boston rows: historical figure cross-check
+
+The [accepted roster candidate](../data/real-scenarios/2026-27/2026-11-01/roster-candidate.json) supplies the Boston NBA IDs. All 14 standard names match one row each in the [September 2, 07:56:46Z B-Ref team archive](https://web.archive.org/web/20260902075646/https://www.basketball-reference.com/contracts/BOS.html) and the [November 17 B-Ref global capture](../data/real-scenarios/2026-27/2026-11-17/contracts-players.json) (observed at `09:27:29.884Z`). All 14 figures agree. The two snapshots bracket the cutoff but do not prove uninterrupted financial terms; they are versions of the same source. The [October 7 report, archived October 10](https://web.archive.org/web/20261010155839/https://www.celticscrew.com/news/tatum-george-cap-sheet) already reported the matching subtotal, without a complete ledger or demonstrated independent sourcing.
+
+| NBA person ID | Boston standard player | Published 2026–27 figure |
+| --- | --- | ---: |
+| `1628369` | Jayson Tatum | $58,456,566 |
+| `202331` | Paul George | $54,126,380 |
+| `1628401` | Derrick White | $30,348,000 |
+| `1629011` | Mitchell Robinson | $15,044,000 |
+| `1630573` | Sam Hauser | $10,848,215 |
+| `1630202` | Payton Pritchard | $7,767,857 |
+| `1631199` | Ron Harper Jr. | $3,150,752 |
+| `1643416` | Chris Cenac Jr. | $2,988,120 |
+| `1642864` | Hugo González | $2,923,560 |
+| `1630568` | Luka Garza | $2,801,346 |
+| `1631248` | Baylor Scheierman | $2,744,040 |
+| `1629674` | Neemias Queta | $2,667,944 |
+| `201144` | Mike Conley | $2,449,421 |
+| `1641775` | Jordan Walsh | $2,406,205 |
+| | **Subtotal of 14 figures** | **$198,722,406** |
+
+The September table's $201,437,932 includes $1,357,763 each for Milos Uzan and Tucker DeVries. Neither is an active candidate. Removing those rows from the active subtotal does not determine their retained obligations. Devin Carter, Dillon Mitchell and Amari Williams are the three two-way candidates and are not missing standard rows; this subtotal does not assign them salary, proration or guarantee terms.
+
+### Split the financial fields before using the subtotal
+
+| Player | 2026–27 base salary | 2026–27 cap charge | Guarantee and options |
+| --- | ---: | ---: | --- |
+| Mike Conley | **$3,876,529** | **$2,449,421** | 2026–27 guarantee **unresolved**: dated reporting says fully guaranteed; the live individual tracker lists **$0**. Reported one-year term; no future option in the reviewed deal. |
+| Mitchell Robinson | **$15,044,000** | **$15,044,000** | Live individual tracker reports **$15,044,000** guaranteed in 2026–27. Dated reporting supports a **2028–29 player option**; the tracker shows **$16,548,400** for that season. The option is not treated as exercised, and the $47,388,600 contract headline is not the current-year guarantee. |
+
+- **Conley:** The [team's July 7 release](https://celtics.com/news/press-release-20260707-celtics-sign-mike-conley-jr) confirms the signing and 19 prior seasons but does not disclose terms. The [August 20 report](https://www.hoopsrumors.com/2026/08/nba-2026-offseason-check-in-boston-celtics.html) identifies a one-year veteran-minimum deal using the minimum salary exception. The [July 1 salary scale](https://www.hoopsrumors.com/2026/07/nba-minimum-salaries-for-2026-27.html), [CBA Article VII §3(f), p. 210](https://ak-static.cms.nba.com/wp-content/uploads/sites/4/2024/06/2023-NBA-Collective-Bargaining-Agreement-Final.pdf) and [SalarySwish's separate base and cap fields](https://www.salaryswish.com/players/mike-conley) support the split. The **$1,427,108** difference is the veteran-minimum reimbursement difference, not another Boston cap charge or a retained obligation. B-Ref's guarantee display uses the lower payroll figure and does not resolve the conflicting guarantee reports.
+- **Robinson:** [NBA signing coverage](https://www.nba.com/news/mitchell-robinson-celtics-free-agency-2026) says the deal became official July 6. The [July 16 exception tracker](https://www.hoopsrumors.com/2026/07/how-teams-are-using-2026-27-mid-level-exceptions.html) lists $15,044,000 of non-taxpayer MLE used, and the August 20 report identifies the third-year player option. The [SalarySwish annual table](https://www.salaryswish.com/players/mitchell-robinson) corroborates base/cap and is the source for the reported annual guarantee, not a dated contract instrument. The reported exception use supports the **$209,015,000 first-apron restriction**; it does not verify Boston's exact apron salary.
+- **Cutoff-sensitive options:** [October 30 reporting](https://www.hoopsrumors.com/2026/10/celtics-exercise-options-on-scheierman-gonzalez.html), citing the transaction log, says Boston had exercised both **2027–28** rookie-scale team options before cutoff. The [November 3 recap](https://www.hoopsrumors.com/2026/11/recap-of-2027-28-rookie-scale-option-decisions.html) lists **$3,062,640** for González (also in B-Ref) and **$4,952,992** for Scheierman versus B-Ref's **$4,952,993**. Keep Scheierman's exact future-year amount disputed; neither option changes the 2026–27 subtotal.
+
+### Retained obligations and remaining proof
+
+The earlier camp-cut reports support individual **zero guarantees**, not zero retained charges for Boston. The known Jackson/Yabusele stretches ended before 2026–27; Exhibit 10 affiliation bonuses are excluded from Team Salary, not added as dead money. The dated no-cap-hit report for Banton still conflicts with a live dead-money listing. No complete cutoff ledger shows which retained charges, if any, survived or how offsets and other apron adjustments were treated. A dash or blank on a live team sheet does not resolve that.
+
+**Remaining Boston evidence gaps:** the other 12 standard rows still lack a complete field-by-field cash/cap review; individual guarantees, incentives and two-way terms remain incomplete. Do not publish a team cash total, Apron Team Salary or exact spending room from the working subtotal.
+
+The [30-team November 1 finance reconciliation](REAL_SNAPSHOT_FINANCES_2026-11-01.md#point-2-working-financial-baseline-accepted) records the Banton follow-up, separates Milwaukee's clearing date from the earlier opening cutoff, and closes Point 2 as an accepted working baseline. The broader T6 snapshot work remains open; there is no database, Settings or scenario activation change.
+
 ## Checks
 
 Run the focused projection regression tests with `bun run test -- tests/application/games/prepareRealSchedule.test.ts`. They cover strict cutoff behavior, aligned standings, unknown completion times, invalid/mismatched records, and unchanged input after rejection.
