@@ -2,9 +2,15 @@ import { spawnSync } from "node:child_process";
 import { readFileSync } from "node:fs";
 import { setTimeout } from "node:timers/promises";
 import { parseNbaScheduleCapture } from "@/infrastructure/schedule/nbaScheduleSource";
+import { prepareTodayGameInitialization } from "@/infrastructure/schedule/todayGameInitialization";
 
+const dockerHost = ["--host", "unix:///var/run/docker.sock"];
 function docker(args: string[], input?: string) {
-  const result = spawnSync("docker", args, { encoding: "utf8", input, timeout: 120_000 });
+  const result = spawnSync("docker", [...dockerHost, ...args], {
+    encoding: "utf8",
+    input,
+    timeout: 120_000,
+  });
   if (result.error) throw result.error;
   if (result.status !== 0) throw new Error(result.stderr || result.stdout);
   return result.stdout.trim();
@@ -32,6 +38,7 @@ const sql = (text: string) =>
 try {
   for (let attempt = 0; ; attempt++) {
     const probe = spawnSync("docker", [
+      ...dockerHost,
       "exec",
       container,
       "sh",
@@ -79,6 +86,35 @@ try {
   );
   console.log(
     "NBA Cup: real base, phase timing, replay, pairings, simulated tips and 82 games verified."
+  );
+
+  const literal = (value: string) => `'${value.replaceAll("'", "''")}'`;
+  const roster = readFileSync(
+    "data/real-scenarios/2026-27/2026-11-01/roster-candidate.json",
+    "utf8"
+  );
+  const catalog = JSON.parse(
+    sql(`
+      SET test.today_roster = ${literal(roster)};
+      INSERT INTO public.teams(nba_id,name,city,abbreviation,conference)
+      SELECT t.nba_id,r.key,'Local fixture',r.key,t.conference
+      FROM jsonb_each(current_setting('test.today_roster')::jsonb->'teamEvidence') r
+      JOIN public.nba_cup_2026_teams t ON t.nba_id=(r.value->>'nbaTeamId')::integer;
+      INSERT INTO public.players(nba_id,first_name,last_name,full_name)
+      SELECT key::integer,'Local','Fixture',value->>'name'
+      FROM jsonb_each(current_setting('test.today_roster')::jsonb->'playersByNbaPersonId');
+      SELECT jsonb_build_object(
+        'teams',(SELECT jsonb_agg(jsonb_build_object('id',id,'nba_id',nba_id,'abbreviation',abbreviation)) FROM public.teams),
+        'players',(SELECT jsonb_agg(jsonb_build_object('id',id,'nba_id',nba_id)) FROM public.players)
+      );`)
+  );
+  const snapshot = JSON.stringify(prepareTodayGameInitialization(readFileSync, catalog));
+  sql(
+    readFileSync("supabase/migrations/20261125140000_nba_today_pilot_initialization.sql", "utf8")
+  );
+  sql(
+    `SET test.today_snapshot = ${literal(snapshot)};\n` +
+      readFileSync("tests/infrastructure/supabase/nbaTodayInitialization.postgres.sql", "utf8")
   );
 } finally {
   docker(["rm", "-f", container]);

@@ -6623,3 +6623,5 @@ COMMIT;
 -- New work uses the active Supabase migration chain. For the 2026–27 NBA Cup
 -- fixture provenance columns, internal loader and advance hook, apply
 -- supabase/migrations/20261119160000_nba_cup_2026_calendar.sql after this baseline.
+-- For private NBA Today pilot initialization and per-save cutoff evidence, then apply
+-- supabase/migrations/20261125140000_nba_today_pilot_initialization.sql.

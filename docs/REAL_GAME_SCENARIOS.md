@@ -386,6 +386,12 @@ TS
 
 The command reports all unresolved NBA IDs without printing local UUIDs. `bound` means a one-to-one match in the supplied export only; it does not authenticate the export, prove that it is current, or admit the scenario. Run `bun run test -- tests/infrastructure/playerIdentity/todaySnapshotIdentityBindings.test.ts` for the offline join tests.
 
+### T7: private November 1 pilot initialization
+
+The local initializer pins the validated snapshot, then creates the save, 523 roster spots and their contract evidence, 1,200 base fixtures, 88 admitted results, and 30 standings rows in one transaction. Contract facts preserve unknowns and are not exposed as a live ledger. The save stays sealed and hidden from the normal game list. Season-start creation is unchanged.
+
+Run `bun run --no-env-file scripts/test-nba-cup-postgres.ts` from the repository root to verify local creation, rollback, permissions, and the unchanged opener using a disposable, network-isolated PostgreSQL container. This does not enable Today, publish data, or connect future Cup phases to the pilot.
+
 ## NBA Today roster selection by monthly cutoff
 
 **Use a validated roster snapshot for new games only.** The prepared November 1 roster (`2026-11-01T04:00:00Z`) is the pilot baseline. Legacy ESPN team assignments in Supabase are not evidence of who was on a roster at that cutoff.
