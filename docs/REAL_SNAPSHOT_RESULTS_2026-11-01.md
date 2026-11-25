@@ -30,6 +30,39 @@ The results include **78 ordinary regular-season games and 10 October 30 NBA Cup
 
 Together with the 88 results, this gives **1,200 resolved fixtures** from the specified edition. The first later fixture is BOS at ORL at `2026-11-01T20:30:00Z`. The December Cup-dependent slots and any later schedule revisions are not reconstructed from this edition.
 
+### Cup fixtures after the cutoff
+
+**The save's results determine the remaining matchups.** Start with the 10 real group results admitted before November 1. Keep the remaining group fixtures on the schedule without real post-cutoff scores. Use their simulated results to qualify and seed the teams in that save; do not import real qualifiers or matchups decided after the cutoff.
+
+| Fixtures to resolve | Count | Determine from |
+| --- | ---: | --- |
+| Quarterfinals | 4 | Six group winners and one wild card per conference |
+| Games for teams that did not qualify | 22 | Two regular-season games per non-qualifier |
+| Semifinals | 2 | Quarterfinal winners |
+| Games for quarterfinal losers | 2 | One regular-season game per quarterfinal loser |
+| Championship | 1 | Semifinal winners; never counts toward the 82 games or regular-season standings |
+
+The first four rows account for the **30 missing regular-season fixtures**. The capture has placeholders for only six of those fixtures. Do not turn a placeholder into a playable game before its participants and tip time are assigned.
+
+**Tiebreaker inputs:** [cup-tiebreakers.json](../data/real-scenarios/2026-27/2026-11-01/cup-tiebreakers.json) pins the 30 final 2025–26 win/loss records from [NBA Stats](https://stats.nba.com/stats/leaguestandingsv3?LeagueID=00&Season=2025-26&SeasonType=Regular+Season) and the regulation scores of the 10 admitted Cup games. The pinned schedule supplies the six groups and their fixtures. The original box-score paths are in the result evidence, keyed by NBA game ID. All ten games ended in regulation, and each four-period sum matches its admitted score.
+
+Check the supplement from the repository root:
+
+```bash
+printf '%s  %s\n' \
+  '010eecc43fa92a0ea4a7b4968827b058ae1024405a60f9155f1cc4c9bde54269' \
+  'data/real-scenarios/2026-27/2026-11-01/cup-tiebreakers.json' | sha256sum -c -
+bun run test -- tests/application/games/todayNovember2026.test.ts
+```
+
+This is a separate offline input; it does not change the candidate manifest or game initialization. For later simulated group games, the [NBA rules](https://www.nba.com/news/nba-cup-101) set an overtime game's point differential to zero and exclude overtime points from total points scored.
+
+**Offline schedule:** `projectTodayCupCalendar` emits four quarterfinals and 22 off-night games after group play, then two semifinals and two games between quarterfinal losers after all four simulated quarterfinals, and only then the Championship when both simulated semifinals are final. Group winners occupy seeds 1–3 and wild cards seed 4. The higher seed hosts each quarterfinal and semifinal. If a draw is necessary for qualification or seeding, the projection reports it without assigning fixtures.
+
+The NBA does not publish its full off-night formula. The simulation follows the [documented local policy](REAL_SNAPSHOT_CALENDAR_2026-27.md#cup-scheduling-for-the-simulation): 20 intraconference games favor teams with three base meetings, while two cross-conference games use four distinct bottom-four teams and approximate travel distance. Non-qualifiers play once home and once away. The generated dates and evening tips use the published windows and are marked as simulated. The neutral Championship takes only its December 11, 8 p.m. ET tip from the pinned schedule and uses the official venue, Hinkle Fieldhouse; its opponents come from the save. Generated fixtures use their own IDs, not the provider placeholders.
+
+Run `bun run test -- tests/infrastructure/schedule/todayCupStandings.test.ts` to verify phase gates, simulated outcomes, and 1,230 regular-season games (82 per team), excluding the Championship. This projection is not wired to game creation or simulation.
+
 ## Standings at the cutoff
 
 `prepareRealSchedule` computed the wins and losses below from the admitted results; there is no second standings calculation. The records matched the latest admitted NBA box score for **all 30 teams** (see `latestBoxScoreRecords` in the evidence file). The table is sorted by win percentage within each conference, with equal percentages ordered alphabetically rather than by official tiebreakers.

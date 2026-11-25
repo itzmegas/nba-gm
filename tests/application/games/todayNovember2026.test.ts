@@ -127,3 +127,56 @@ it("projects the verified November 1 results and all 30 standings without leakin
     })
   );
 });
+
+it("keeps the Cup tiebreaker input tied to the cutoff and the same 30 teams", () => {
+  const { cutoffAt, priorSeason, groupResults } = JSON.parse(
+    readFileSync(new URL("2026-11-01/cup-tiebreakers.json", root), "utf8")
+  ) as {
+    cutoffAt: string;
+    priorSeason: {
+      season: string;
+      teams: { nbaTeamId: number; wins: number; losses: number }[];
+    };
+    groupResults: { sourceGameId: string; awayRegulation: number; homeRegulation: number }[];
+  };
+  const evidence = JSON.parse(
+    readFileSync(new URL("2026-11-01/result-evidence.json", root), "utf8")
+  ) as { games: ResultEvidence[]; latestBoxScoreRecords: BoxScoreRecord[] };
+  const capture = JSON.parse(readFileSync(new URL("2026-11-17/stats-schedule.json", root), "utf8"));
+  const catalog = parseNbaScheduleCapture(capture, "2026-27");
+
+  expect(Date.parse(cutoffAt)).toBe(cutoff.getTime());
+  expect(priorSeason.season).toBe("2025-26");
+  expect(priorSeason.teams.map(({ nbaTeamId }) => nbaTeamId).sort()).toEqual(
+    evidence.latestBoxScoreRecords.map(({ nbaTeamId }) => nbaTeamId).sort()
+  );
+  let wins = 0;
+  let losses = 0;
+  for (const team of priorSeason.teams) {
+    expect(Number.isInteger(team.wins) && Number.isInteger(team.losses)).toBe(true);
+    expect(Math.min(team.wins, team.losses)).toBeGreaterThanOrEqual(0);
+    expect(team.wins + team.losses).toBe(82);
+    wins += team.wins;
+    losses += team.losses;
+  }
+  expect([wins, losses]).toEqual([1230, 1230]);
+
+  const groupGameIds = new Set(
+    catalog.games
+      .filter(({ cupStage }) => cupStage === "group")
+      .map(({ sourceGameId }) => sourceGameId)
+  );
+  const admittedGroupGames = evidence.games.filter(({ sourceGameId }) =>
+    groupGameIds.has(sourceGameId)
+  );
+  expect(admittedGroupGames).toHaveLength(10);
+  expect(groupResults).toEqual(
+    admittedGroupGames
+      .map(({ sourceGameId, awayScore, homeScore }) => ({
+        sourceGameId,
+        awayRegulation: awayScore,
+        homeRegulation: homeScore,
+      }))
+      .sort((a, b) => a.sourceGameId.localeCompare(b.sourceGameId))
+  );
+});
