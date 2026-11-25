@@ -287,6 +287,105 @@ The projection preserves fixture identity and tip time. With no exact completion
 
 Test fixtures are authored synthetic examples, not retrieved NBA evidence. A structurally valid input does not prove the truth of its timestamps, classification, completeness, or provenance.
 
+## Point 4: November 1 offline coherence
+
+**The working components agree at the NBA identity level; this audit alone does not admit the snapshot.** The audited candidate is `nba-today-2026-11-01`, season `2026-27`, effective `2026-11-01T04:00:00Z` (November 1, 00:00 in `America/New_York`). This version names the exact inputs checked together below, not an upstream edition shared by the sources. In particular, the November 17 capture is an observation, not the effective cutoff.
+
+| Component pinned to the offline candidate | SHA-256 |
+| --- | --- |
+| [Roster candidate](../data/real-scenarios/2026-27/2026-11-01/roster-candidate.json) | `26fea5988436d341e7c95e8d7c630618f38d4925b98a9eddb2032016ce47a878` |
+| [Accepted working finance report](REAL_SNAPSHOT_FINANCES_2026-11-01.md#point-2-working-financial-baseline-accepted) | `079e3f13a9f2c47ac170cca1868398909266d240e9e05169890d0d7b3961ef59` |
+| [November 17 schedule capture](../data/real-scenarios/2026-27/2026-11-17/stats-schedule.json) | `a2d48a5467cb6446cf7c48db36017a52c0eeabb6e44d7bdf50069b4f47e02ec5` |
+| [November 1 result evidence](../data/real-scenarios/2026-27/2026-11-01/result-evidence.json) | `d97c98511ca9160a3561775e623f83b7a7251612cdb14d7c1a422517cbd62bac` |
+
+- **Teams and rosters:** all 30 NBA team ID/abbreviation pairs agree across the roster, resolved schedule, latest box-score records and static team seed. All 523 roster NBA person IDs point to the same team's latest admitted game and exact end timestamp across 17 reference games. This confirms the linkage, not uninterrupted membership or the provisional classifications in the [roster report](REAL_SNAPSHOT_ROSTERS_2026-11-01.md).
+- **Finance:** the 30 report rows match the roster's standard-player counts team by team (433 total; 89 two-way and one hardship are separate). The 421 agreements are matches of published figures, not verified cap charges. The local report is not an importable player/contract or team ledger. Preserve provisional and unknown values, retained obligations and disputed figures; do not make unresolved room available when it could change transaction legality.
+- **Results and standings:** `prepareRealSchedule` projected 88 completed games (10 Cup group games; 87 exact end times, one observed-only) and 1,112 scheduled games with no scores or final timestamps. All 30 win/loss records match both the latest box-score records and the [results report](REAL_SNAPSHOT_RESULTS_2026-11-01.md#standings-at-the-cutoff), totaling 88 wins and 88 losses. No separate standings calculation was used.
+- **Future calendar:** the pinned edition has 1,200 resolved regular-season fixtures (80 per team). Four Cup quarterfinal and two semifinal rows have neither assigned opponents nor a tip time; other Cup-dependent regular-season assignments and later revisions are not supplied by this edition. The Championship does not count. Do not manufacture missing fixtures or call this an 82-game calendar.
+
+The audit used deterministic UUID-shaped values in memory solely to call `prepareRealSchedule`. They are **not** local bindings. An NBA game ID remains a source key, and NBA team/person IDs remain separate from `teams.id`/`players.id`. The [schema](../scripts/schema.sql) assigns local UUIDs independently; the [seed](../scripts/seed-teams.ts) supplies NBA IDs, not those UUIDs. No authoritative team or player crosswalk was available in the offline inputs.
+
+**Separate steps toward a playable pilot:**
+
+1. Freeze a runtime-readable manifest and normalized roster/contract/financial inputs for the same version, cutoff and teams. Carry evidence and unknowns explicitly; no live roster or payroll fallback, and no legality decision based on unresolved amounts.
+2. Resolve and validate one-to-one NBA team/person ID bindings to local UUIDs. Handle missing or conflicting identities explicitly; never use the audit UUIDs, ESPN IDs or name-only matches as local keys.
+3. Initialize the bound roster, working finances and real base schedule/results/standings atomically per new game. Keep existing saves unchanged. Complete the post-cutoff calendar separately using the [agreed Cup policy](REAL_SNAPSHOT_RESULTS_2026-11-01.md#cup-fixtures-after-the-cutoff): use each save's results for pending matchups, not real matchups decided after the cutoff. Settings and activation are separate again.
+
+**Checks:** offline assertions over the four pinned inputs plus the roster/results reports and static seed; 59 focused Vitest tests passed with `bun run test -- tests/application/games tests/infrastructure/schedule`. No sources were fetched again.
+
+### T6 delivery 1: candidate manifest
+
+The [manifest](../data/real-scenarios/2026-27/2026-11-01/manifest.json) records the version, season, cutoff, 30 NBA team IDs, and the paths and SHA-256 digests of the inputs. `validateTodaySnapshotPackage` takes the manifest and raw input bytes without reading the filesystem or reaching the network. It rejects missing/changed inputs, an incompatible cutoff, and missing or mismatched NBA teams in the roster, resolved schedule, or result records.
+
+Passing this check means **the offline candidate is consistent**, not that it is admitted to game creation. The finance report is required for a full local package check and is verified as evidence bytes only. It is not a normalized ledger. The schema does not resolve UUIDs, complete Cup fixtures, or initialize a game. Checksums detect changes against the manifest; they do not authenticate the underlying sources.
+
+Run the reproducible regression with `bun run test -- tests/infrastructure/schedule/todaySnapshotPackage.test.ts`. It uses the saved JSON inputs and substitutes fixture bytes for the finance report. To audit all actual inputs, from the repository root load the listed files from this trusted checkout:
+
+```bash
+bun run - <<'TS'
+import { readFileSync } from "node:fs";
+import { validateTodaySnapshotPackage } from "@/infrastructure/schedule/todaySnapshotPackage";
+import manifest from "./data/real-scenarios/2026-27/2026-11-01/manifest.json";
+
+const inputs = Object.fromEntries(
+  Object.entries(manifest.inputs).map(([key, { path }]) => [key, readFileSync(path)])
+);
+console.log(validateTodaySnapshotPackage(manifest, inputs).version);
+TS
+```
+
+### T6 delivery 2: working financial baseline
+
+The same candidate now uses manifest **schema 2**, requiring the saved [November B-Ref capture](../data/real-scenarios/2026-27/2026-11-17/contracts-players.json) and the reviewed [finance facts](../data/real-scenarios/2026-27/2026-11-01/finance-facts.json). Schema 1 still checks the original four pins without claiming normalized finance. The finance report remains pinned as source evidence, not interpreted as a ledger.
+
+`prepareTodaySnapshotFinance` structures the working baseline offline for **30 teams and 523 roster players**. It keeps B-Ref published figures separate from base salary, cap charge, protection, and known options. The 422 uniquely matched standard-player figures come from the later November capture; the October body is not retained, so this check does **not** independently reproduce the report's 421 historical agreements. Ambiguous, duplicate or different-team payroll rows cannot supply an active figure. The seven reviewed B-Ref aliases are provider links, not local UUIDs.
+
+- Finance facts pin each abbreviation to its verified NBA team ID. A swapped ID is rejected even if the package still contains the same set of 30 IDs.
+- `supported` describes evidence for that specific field; `provisional` marks estimates or continuity/field uncertainty. `unknown` carries `null` and, when itemized, source alternatives. Examples: Conley's cash and cap differ and his guarantee remains unknown; Coby White's three source figures stay distinct.
+- Two-way statuses carry the adopted cap exclusion (`0`), not inferred individual cash or protection. Wesley's hardship salary and cap charge stay separate. Retained obligations are attributed separately (e.g. Isaac's old Orlando deal and Lillard's Milwaukee charge); later team aggregates and hard-cap leads are labeled observations, not added to an active or retained total.
+- No team has a verified complete ledger or computed spending room. This artifact alone cannot authorize financial transactions or initialize a game. Unstructured leads and additional terms remain in the linked evidence; the output does not assume that the listed facts exhaust each contract.
+
+Run `bun run test -- tests/infrastructure/contracts/todaySnapshotFinance.test.ts tests/infrastructure/schedule/todaySnapshotPackage.test.ts` for the direct projection and package checks.
+
+### T6 delivery 3: NBA-to-local identity audit
+
+**Verified for the November 1 pilot in the destination catalog.** After explicit authorization, one transaction filled 94 missing NBA IDs without changing the existing UUIDs and added Michael Ajayi as an inactive catalog identity with no team and a database-generated UUID. It did not change any saved game or roster assignment.
+
+A fresh destination export verified all 30 teams and 523 players for `2026-11-01T04:00:00Z`. The documented command exited 0:
+
+```json
+{"status":"bound","expected":{"teams":30,"players":523},"blockers":[]}
+```
+
+This verification is specific to the destination catalog. Keep its UUIDs and mappings outside the portable snapshot manifest. It does not admit or activate the scenario.
+
+`auditTodayIdentityBindings` takes the already validated November 1 roster and an optional catalog export. Supply only `teams: [{ id, nba_id, abbreviation }]` and `players: [{ id, nba_id }]` from the intended destination. The join uses `nba_id` only; players with `nba_id: null` cannot be matched by ESPN ID or name. It does not use current team ownership to rewrite the cutoff roster. A missing export, missing ID, repeated NBA ID, reused UUID within the same entity type, or mismatched team abbreviation blocks the audit. A malformed export fails validation; no partial binding is returned.
+
+With a trusted export from the intended destination, run this from the repository root. Omit `NBA_LOCAL_CATALOG_EXPORT` to report that no catalog was supplied:
+
+```bash
+bun run - <<'TS'
+import { readFileSync } from "node:fs";
+import { auditTodayIdentityBindings } from "@/infrastructure/playerIdentity/todaySnapshotIdentityBindings";
+import { validateTodaySnapshotPackage } from "@/infrastructure/schedule/todaySnapshotPackage";
+import manifest from "./data/real-scenarios/2026-27/2026-11-01/manifest.json";
+
+const inputs = Object.fromEntries(
+  Object.entries(manifest.inputs).map(([key, { path }]) => [key, readFileSync(path)])
+);
+validateTodaySnapshotPackage(manifest, inputs);
+const path = process.env.NBA_LOCAL_CATALOG_EXPORT;
+const catalog = path ? JSON.parse(readFileSync(path, "utf8")) : undefined;
+const { status, expected, blockers } = auditTodayIdentityBindings(
+  JSON.parse(inputs.roster.toString("utf8")), catalog
+);
+console.log(JSON.stringify({ status, expected, blockers }));
+process.exitCode = status === "blocked" ? 1 : 0;
+TS
+```
+
+The command reports all unresolved NBA IDs without printing local UUIDs. `bound` means a one-to-one match in the supplied export only; it does not authenticate the export, prove that it is current, or admit the scenario. Run `bun run test -- tests/infrastructure/playerIdentity/todaySnapshotIdentityBindings.test.ts` for the offline join tests.
+
 ## NBA Today roster selection by monthly cutoff
 
 **Use a validated roster snapshot for new games only.** The prepared November 1 roster (`2026-11-01T04:00:00Z`) is the pilot baseline. Legacy ESPN team assignments in Supabase are not evidence of who was on a roster at that cutoff.
@@ -295,7 +394,7 @@ Test fixtures are authored synthetic examples, not retrieved NBA evidence. A str
 2. If a validated roster snapshot exists for that exact cutoff, reuse it and pin its version to the new game.
 3. If no validated snapshot exists for that cutoff, collect and verify the new period's roster before saving and using it. A live roster retrieved days later is not proof of who was on the roster at the cutoff. If the evidence is insufficient, do not initialize the game with a roster from another period.
 
-Replacing the starting roster does not replace the shared player catalog. Preserve existing saves and player UUIDs; reuse a UUID only when its identity is verified. The read-only destination audit matched 30/30 teams and 428/523 players by NBA ID. A follow-up found 93 candidate ESPN rows whose `nba_id` is null. Those rows explain why some existing players do not match by NBA ID; they do not establish the missing NBA-to-UUID bindings. T6 delivery 3 remains open.
+Replacing the starting roster does not replace the shared player catalog. Preserve existing saves and player UUIDs; reuse a UUID only when its identity is verified. See the [T6 delivery 3 audit](#t6-delivery-3-nba-to-local-identity-audit) for the verified destination bindings.
 
 This is the agreed design, not runtime behavior. The current Today helper still computes daily midnight. This decision does not change Settings, run an import, or activate the scenario.
 
