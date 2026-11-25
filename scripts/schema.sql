@@ -6625,3 +6625,5 @@ COMMIT;
 -- supabase/migrations/20261119160000_nba_cup_2026_calendar.sql after this baseline.
 -- For private NBA Today pilot initialization and per-save cutoff evidence, then apply
 -- supabase/migrations/20261125140000_nba_today_pilot_initialization.sql.
+-- Then apply supabase/migrations/20261125150000_nba_today_cup_championship.sql
+-- for the pilot's separate Championship fixture and standings exclusion.

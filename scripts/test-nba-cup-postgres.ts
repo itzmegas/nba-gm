@@ -66,6 +66,12 @@ try {
     "utf8"
   ).split("-- AFTER_NBA_CUP_MIGRATION\n");
   sql(`${schema}\n${before}\n${migration}\n${after}`);
+  for (const name of [
+    "20261125140000_nba_today_pilot_initialization.sql",
+    "20261125150000_nba_today_cup_championship.sql",
+  ]) {
+    sql(readFileSync(`supabase/migrations/${name}`, "utf8"));
+  }
   const { games } = parseNbaScheduleCapture(
     JSON.parse(readFileSync("data/real-scenarios/2026-27/2026-11-17/stats-schedule.json", "utf8")),
     "2026-27"
@@ -110,11 +116,20 @@ try {
   );
   const snapshot = JSON.stringify(prepareTodayGameInitialization(readFileSync, catalog));
   sql(
-    readFileSync("supabase/migrations/20261125140000_nba_today_pilot_initialization.sql", "utf8")
+    `SET test.today_snapshot = ${literal(snapshot)};\n` +
+      readFileSync("tests/infrastructure/supabase/nbaTodayInitialization.postgres.sql", "utf8")
+  );
+  const championship = games.find((game) => game.cupStage === "championship");
+  if (!championship?.scheduledAt) throw new Error("Missing pinned NBA Cup Championship tip");
+  const tiebreakers = readFileSync(
+    "data/real-scenarios/2026-27/2026-11-01/cup-tiebreakers.json",
+    "utf8"
   );
   sql(
     `SET test.today_snapshot = ${literal(snapshot)};\n` +
-      readFileSync("tests/infrastructure/supabase/nbaTodayInitialization.postgres.sql", "utf8")
+      `SET test.cup_final_tip = ${literal(championship.scheduledAt)};\n` +
+      `SET test.cup_tiebreakers = ${literal(tiebreakers)};\n` +
+      readFileSync("tests/infrastructure/supabase/nbaTodayCupAdvance.postgres.sql", "utf8")
   );
 } finally {
   docker(["rm", "-f", container]);

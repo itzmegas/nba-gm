@@ -61,7 +61,7 @@ This is a separate offline input; it does not change the candidate manifest or g
 
 The NBA does not publish its full off-night formula. The simulation follows the [documented local policy](REAL_SNAPSHOT_CALENDAR_2026-27.md#cup-scheduling-for-the-simulation): 20 intraconference games favor teams with three base meetings, while two cross-conference games use four distinct bottom-four teams and approximate travel distance. Non-qualifiers play once home and once away. The generated dates and evening tips use the published windows and are marked as simulated. The neutral Championship takes only its December 11, 8 p.m. ET tip from the pinned schedule and uses the official venue, Hinkle Fieldhouse; its opponents come from the save. Generated fixtures use their own IDs, not the provider placeholders.
 
-Run `bun run test -- tests/infrastructure/schedule/todayCupStandings.test.ts` to verify phase gates, simulated outcomes, and 1,230 regular-season games (82 per team), excluding the Championship. This projection is not wired to game creation or simulation.
+Run `bun run test -- tests/infrastructure/schedule/todayCupStandings.test.ts` to verify the offline projection. The SQL simulator uses the same phase gates and, if the official tiebreakers are exhausted, its existing seeded draw. In the local November 1 pilot, the 30 generated regular-season games count toward the table; the neutral Championship is generated once from the two simulated semifinal winners and does not count. Run `bun run --no-env-file scripts/test-nba-cup-postgres.ts` to verify the persisted phases, retries and full season in isolated PostgreSQL. The test unseals only its disposable fixture; the pilot remains unavailable in the application.
 
 ## Standings at the cutoff
 
