@@ -398,6 +398,17 @@ The modern new-game screen defaults to the existing Season start path. Start Tod
 
 November 1 is the only admission this schema supports. Missing or stale admissions reject; no other month can reuse the November snapshot. Dated financial facts stay separate from the live ledger. The dashboard and roster do not display estimated payroll or cap room for the pilot, and the roster release and cap-checked trade controls are unavailable. Database write checks still apply; legacy financial materialization and synthetic regular-season scheduling remain blocked.
 
+### Rebuild the November payload offline
+
+From the repository root, use an existing private catalog export with `teams` (`id`, `nba_id`, `abbreviation`) and `players` (`id`, nullable `nba_id`). The command reads only local files. Keep both the export and output outside the repository.
+
+```sh
+bun run --no-env-file scripts/build-nba-today-snapshot.ts \
+  2026-11-01T04:00:00Z "$CATALOG_JSON" > "$SNAPSHOT_JSON"
+```
+
+Only use the output on exit code `0`. Standard output contains the exact UTF-8 payload with no trailing newline; standard error reports its cutoff and SHA-256. The November digest must match `35eddf8cd96d1c8ef9de0e6540c7af88521caa66950d5ebadd5bf7bd6fe3b23f`. An unsupported cutoff exits without emitting a payload. This rebuild does not check destination team conferences or admit anything.
+
 ## NBA Today roster selection by monthly cutoff
 
 **Use a validated roster snapshot for new games only.** The prepared November 1 roster (`2026-11-01T04:00:00Z`) is the pilot baseline. Legacy ESPN team assignments in Supabase are not evidence of who was on a roster at that cutoff.
