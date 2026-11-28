@@ -91,14 +91,23 @@ it("rejects changed package bytes and unresolved identities before a write is po
   ).toThrow(/identity bindings/);
 });
 
-function runSnapshotBuilder(cutoff: string) {
+function runSnapshotBuilder(cutoff: string, evidenceBytes?: string | null) {
   const directory = mkdtempSync(join(tmpdir(), "nba-today-build-"));
   const catalogPath = join(directory, "catalog.json");
+  const evidencePath = join(directory, "evidence.json");
   try {
     writeFileSync(catalogPath, JSON.stringify(catalog), { mode: 0o600 });
+    if (typeof evidenceBytes === "string") writeFileSync(evidencePath, evidenceBytes);
     return spawnSync(
       "bun",
-      ["--no-env-file", "run", "scripts/build-nba-today-snapshot.ts", cutoff, catalogPath],
+      [
+        "--no-env-file",
+        "run",
+        "scripts/build-nba-today-snapshot.ts",
+        cutoff,
+        catalogPath,
+        ...(evidenceBytes !== undefined ? [evidencePath] : []),
+      ],
       { encoding: "utf8", timeout: 15_000 }
     );
   } finally {
@@ -120,10 +129,42 @@ it("emits the exact November admission bytes and reports their digest separately
 }, 20_000);
 
 it("refuses to emit November bytes when the requested cutoff is December", () => {
-  const result = runSnapshotBuilder("2026-12-01T05:00:00Z");
+  const result = runSnapshotBuilder("2026-12-01T05:00:00Z", null);
 
   expect(result.error).toBeUndefined();
   expect(result.status).toBe(1);
   expect(result.stdout).toBe("");
-  expect(result.stderr).toContain("No supported snapshot for cutoff 2026-12-01T05:00:00Z.");
+  expect(JSON.parse(result.stderr)).toMatchObject({
+    cutoffAt: "2026-12-01T05:00:00Z",
+    sha256: null,
+    missing: ["roster", "movements", "finance", "schedule", "results", "standings", "cup"],
+  });
+});
+
+it("does not accept November evidence as a December input", () => {
+  const result = runSnapshotBuilder(
+    "2026-12-01T05:00:00Z",
+    read(`${pilot}/manifest.json`).toString()
+  );
+
+  expect(result.error).toBeUndefined();
+  expect(result.status).toBe(1);
+  expect(result.stdout).toBe("");
+  expect(JSON.parse(result.stderr)).toMatchObject({
+    cutoffAt: "2026-12-01T05:00:00Z",
+    sha256: null,
+    errors: expect.arrayContaining([expect.stringMatching(/cutoff/i)]),
+  });
+});
+
+it("preserves the November error for an extra evidence argument", () => {
+  const result = runSnapshotBuilder("2026-11-01T04:00:00Z", "{");
+
+  expect(result.error).toBeUndefined();
+  expect(result.status).toBe(1);
+  expect(result.stdout).toBe("");
+  expect(result.stderr).toBe(
+    "Usage: bun run --no-env-file scripts/build-nba-today-snapshot.ts <cutoff-utc> <catalog.json>\n" +
+      "Writes exact snapshot bytes to stdout and a digest report to stderr. November pilot only; no database access.\n"
+  );
 });

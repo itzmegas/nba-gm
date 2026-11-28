@@ -409,6 +409,35 @@ bun run --no-env-file scripts/build-nba-today-snapshot.ts \
 
 Only use the output on exit code `0`. Standard output contains the exact UTF-8 payload with no trailing newline; standard error reports its cutoff and SHA-256. The November digest must match `35eddf8cd96d1c8ef9de0e6540c7af88521caa66950d5ebadd5bf7bd6fe3b23f`. An unsupported cutoff exits without emitting a payload. This rebuild does not check destination team conferences or admit anything.
 
+### Build the December candidate offline
+
+December remains pending until the cutoff evidence exists. From the repository root, run:
+
+```sh
+bun run --no-env-file scripts/build-nba-today-snapshot.ts \
+  2026-12-01T05:00:00Z "$CATALOG_JSON" "$DECEMBER_EVIDENCE_JSON" > "$SNAPSHOT_JSON"
+```
+
+If omitted, the evidence path defaults to `data/real-scenarios/2026-27/2026-12-01/evidence.json`. Use the same private catalog shape as November, adding `conference: "East" | "West"` to each team for December. The command validates the local NBA ID/UUID bindings, but never includes those UUIDs in the payload.
+
+On success, stdout is the exact UTF-8 payload, without a trailing newline. Stderr reports `cutoffAt`, `sha256`, `evidenceSha256` and an empty `missing` list. On failure, exit code is `1`, stdout is empty and stderr reports `sha256: null`, `missing` sections and any validation `errors`. Shell redirection can still create an empty file; check the exit code before using it. A successful December payload is marked `offline-only`, not compatible with the November admission, and does not enable Start Today.
+
+#### Prepare the December evidence index
+
+The UTF-8 JSON index has `schemaVersion: 1`, `season: "2026-27"` and `cutoffAt: "2026-12-01T05:00:00Z"`. Each section below has `asOf` equal to the cutoff and a nonempty `sources` list of `{url, observedAt, file, sha256}`. Put the original capture files beside the index. `file` is a plain filename and `sha256` hashes the original bytes. Each section needs at least one observation at or after the cutoff closing its coverage.
+
+| Section | Normalize from the captured evidence |
+| --- | --- |
+| `roster` | `teams`: NBA ID, abbreviation and conference. `players`: NBA person ID, NBA team ID and `rosterClass` (`standard`, `two-way` or `hardship`). Use dated team/NBA rosters and G League two-way evidence. |
+| `movements` | `from: "2026-11-01T04:00:00Z"` and `rows` in effective order. Each row has `nbaPersonId`, `effectiveAt`, and `before`/`after` with `nbaTeamId` and `rosterClass` (or `null` for absence). Reconcile the official transaction log and team announcements through the December cutoff. |
+| `finance` | `active`: one row per roster `nbaPersonId` with `baseSalaryUsd`, `capChargeUsd` and `guaranteedUsd`; `retained`: one row per `nbaTeamId` with `amountUsd`. Use dated terms and supporting captures; every unknown amount is `null`, never an assumed zero. These are 2026–27 facts, not a spendable ledger. |
+| `schedule` | `fixtures`: `sourceGameId`, `scheduledAt`, `homeNbaTeamId`, `awayNbaTeamId`, `cupStage` (`group`, `quarterfinal` or `null`), and `assignmentKnownAt`. Verify the NBA calendar, with all 1,200 base fixtures and the 26 assigned December slots. Set `assignmentKnownAt` to the supported pre-cutoff announcement bound for additions; use `null` when unavailable for base fixtures. Omit placeholders, the championship and unassigned future Cup rounds from this regular-season list. |
+| `results` | `games`: one row for each fixture with a tip strictly before cutoff. Give `sourceGameId`, `status`, `observedAt`, and a matching `sourceUrl`. A `Final` also needs `completedAt` (or `null`), `homeScore`, `awayScore` and `regulation` (`homeRegulation` and `awayRegulation` for Cup group games; otherwise `null`). `NotFinal` needs an observation at or after cutoff, without a score. Use official NBA results, statuses and box scores. |
+| `standings` | `teams`: `nbaTeamId`, `wins`, `losses`, and official `conferenceRank`. The command reconstructs records, checks the conference order and keeps the published ordering for equal winning percentages. |
+| `cup` | `quarterfinals`: the four published fixtures, in the schedule shape above. `championship`: `sourceGameId: "0062600001"` and `scheduledAt` only, not opponents. The validator recomputes Group Play, qualifiers, seeds and hosts; checks round IDs and published Eastern dates; and leaves four later regular-season assignments pending. An unresolved qualification or seeding draw blocks this build. |
+
+`observedAt` records when a source was seen; it is not `effectiveAt` or `completedAt`. Without a proven completion time, a Final needs a matching source URL and observation time from before the cutoff. `NotFinal` likewise needs a matching capture at or after the cutoff. A proven finish exactly at the cutoff does not count. Review the raw evidence against the normalized rows before running: the command verifies file digests and cross-checks the normalized facts; it does not fetch sources or authenticate their claims. It reuses only the pinned November baseline roster for replaying changes, the 1,200 base fixture identities and published Cup schedule facts, and the final 2025–26 tiebreaker records. It does not use the November payload, November standings or November financial values in place of December evidence.
+
 ## NBA Today roster selection by monthly cutoff
 
 **Use a validated roster snapshot for new games only.** The prepared November 1 roster (`2026-11-01T04:00:00Z`) is the pilot baseline. Legacy ESPN team assignments in Supabase are not evidence of who was on a roster at that cutoff.

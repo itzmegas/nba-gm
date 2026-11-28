@@ -47,6 +47,20 @@ export function auditTodayIdentityBindings(rawRoster: unknown, rawCatalog?: unkn
   ) {
     throw new Error("Identity audit requires the November 1 roster with 30 teams and 523 players");
   }
+  return auditTodayCatalogBindings(
+    teams,
+    players.map(({ nbaId }) => nbaId),
+    rawCatalog
+  );
+}
+
+/** Bind authoritative NBA IDs to exactly one local UUID; callers validate their roster first. */
+export function auditTodayCatalogBindings(
+  teams: { nbaId: number; abbreviation: string }[],
+  playerIds: number[],
+  rawCatalog?: unknown
+) {
+  const players = playerIds.map((nbaId) => ({ nbaId }));
   const expected = { teams: teams.length, players: players.length };
   const blockers: Blocker[] = [];
   if (rawCatalog === undefined) {
