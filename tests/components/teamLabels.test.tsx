@@ -1,5 +1,6 @@
 // @vitest-environment happy-dom
 
+import { QueryClient, QueryClientProvider } from "@tanstack/react-query";
 import { act, cleanup, render, screen } from "@testing-library/react";
 import { Suspense } from "react";
 import { afterEach, beforeEach, expect, it, vi } from "vitest";
@@ -64,9 +65,11 @@ it.each([
   { label: "game creation", Selector: CreateGameForm },
 ])("uses canonical franchise names in $label", ({ Selector }) => {
   render(
-    <I18nProvider locale="en">
-      <Selector />
-    </I18nProvider>
+    <QueryClientProvider client={new QueryClient()}>
+      <I18nProvider locale="en">
+        <Selector />
+      </I18nProvider>
+    </QueryClientProvider>
   );
   expect(screen.getAllByText("Atlanta Hawks")).toHaveLength(2);
   expect(screen.getByText("LA Clippers")).toBeTruthy();

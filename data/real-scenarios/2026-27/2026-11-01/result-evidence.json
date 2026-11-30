@@ -1,0 +1,847 @@
+{
+  "season": "2026-27",
+  "cutoffAt": "2026-11-01T04:00:00Z",
+  "latestBoxScoreRecords": [
+    {
+      "nbaTeamId": 1610612737,
+      "team": "ATL",
+      "sourceGameId": "0022600149",
+      "wins": 3,
+      "losses": 4
+    },
+    {
+      "nbaTeamId": 1610612738,
+      "team": "BOS",
+      "sourceGameId": "0022600016",
+      "wins": 4,
+      "losses": 1
+    },
+    {
+      "nbaTeamId": 1610612739,
+      "team": "CLE",
+      "sourceGameId": "0022600151",
+      "wins": 4,
+      "losses": 2
+    },
+    {
+      "nbaTeamId": 1610612740,
+      "team": "NOP",
+      "sourceGameId": "0022600149",
+      "wins": 2,
+      "losses": 4
+    },
+    {
+      "nbaTeamId": 1610612741,
+      "team": "CHI",
+      "sourceGameId": "0022600016",
+      "wins": 1,
+      "losses": 5
+    },
+    {
+      "nbaTeamId": 1610612742,
+      "team": "DAL",
+      "sourceGameId": "0022600021",
+      "wins": 4,
+      "losses": 2
+    },
+    {
+      "nbaTeamId": 1610612743,
+      "team": "DEN",
+      "sourceGameId": "0022600024",
+      "wins": 3,
+      "losses": 2
+    },
+    {
+      "nbaTeamId": 1610612744,
+      "team": "GSW",
+      "sourceGameId": "0022600023",
+      "wins": 3,
+      "losses": 3
+    },
+    {
+      "nbaTeamId": 1610612745,
+      "team": "HOU",
+      "sourceGameId": "0022600153",
+      "wins": 6,
+      "losses": 1
+    },
+    {
+      "nbaTeamId": 1610612746,
+      "team": "LAC",
+      "sourceGameId": "0022600022",
+      "wins": 1,
+      "losses": 4
+    },
+    {
+      "nbaTeamId": 1610612747,
+      "team": "LAL",
+      "sourceGameId": "0022600023",
+      "wins": 4,
+      "losses": 2
+    },
+    {
+      "nbaTeamId": 1610612748,
+      "team": "MIA",
+      "sourceGameId": "0022600020",
+      "wins": 2,
+      "losses": 4
+    },
+    {
+      "nbaTeamId": 1610612749,
+      "team": "MIL",
+      "sourceGameId": "0022600151",
+      "wins": 1,
+      "losses": 5
+    },
+    {
+      "nbaTeamId": 1610612750,
+      "team": "MIN",
+      "sourceGameId": "0022600152",
+      "wins": 4,
+      "losses": 3
+    },
+    {
+      "nbaTeamId": 1610612751,
+      "team": "BKN",
+      "sourceGameId": "0022600017",
+      "wins": 0,
+      "losses": 5
+    },
+    {
+      "nbaTeamId": 1610612752,
+      "team": "NYK",
+      "sourceGameId": "0022600018",
+      "wins": 2,
+      "losses": 4
+    },
+    {
+      "nbaTeamId": 1610612753,
+      "team": "ORL",
+      "sourceGameId": "0022600019",
+      "wins": 2,
+      "losses": 3
+    },
+    {
+      "nbaTeamId": 1610612754,
+      "team": "IND",
+      "sourceGameId": "0022600020",
+      "wins": 2,
+      "losses": 4
+    },
+    {
+      "nbaTeamId": 1610612755,
+      "team": "PHI",
+      "sourceGameId": "0022600148",
+      "wins": 6,
+      "losses": 1
+    },
+    {
+      "nbaTeamId": 1610612756,
+      "team": "PHX",
+      "sourceGameId": "0022600024",
+      "wins": 1,
+      "losses": 3
+    },
+    {
+      "nbaTeamId": 1610612757,
+      "team": "POR",
+      "sourceGameId": "0022600147",
+      "wins": 4,
+      "losses": 1
+    },
+    {
+      "nbaTeamId": 1610612758,
+      "team": "SAC",
+      "sourceGameId": "0022600150",
+      "wins": 0,
+      "losses": 6
+    },
+    {
+      "nbaTeamId": 1610612759,
+      "team": "SAS",
+      "sourceGameId": "0022600152",
+      "wins": 4,
+      "losses": 2
+    },
+    {
+      "nbaTeamId": 1610612760,
+      "team": "OKC",
+      "sourceGameId": "0022600153",
+      "wins": 4,
+      "losses": 2
+    },
+    {
+      "nbaTeamId": 1610612761,
+      "team": "TOR",
+      "sourceGameId": "0022600019",
+      "wins": 3,
+      "losses": 2
+    },
+    {
+      "nbaTeamId": 1610612762,
+      "team": "UTA",
+      "sourceGameId": "0022600147",
+      "wins": 1,
+      "losses": 5
+    },
+    {
+      "nbaTeamId": 1610612763,
+      "team": "MEM",
+      "sourceGameId": "0022600150",
+      "wins": 6,
+      "losses": 0
+    },
+    {
+      "nbaTeamId": 1610612764,
+      "team": "WAS",
+      "sourceGameId": "0022600015",
+      "wins": 3,
+      "losses": 3
+    },
+    {
+      "nbaTeamId": 1610612765,
+      "team": "DET",
+      "sourceGameId": "0022600017",
+      "wins": 5,
+      "losses": 1
+    },
+    { "nbaTeamId": 1610612766, "team": "CHA", "sourceGameId": "0022600148", "wins": 3, "losses": 4 }
+  ],
+  "games": [
+    {
+      "sourceGameId": "0022600001",
+      "completedAt": "2026-10-20T21:36:16Z",
+      "awayScore": 113,
+      "homeScore": 121,
+      "boxScoreUrl": "https://www.nba.com/game/bos-vs-det-0022600001/box-score"
+    },
+    {
+      "sourceGameId": "0022600002",
+      "completedAt": "2026-10-21T02:00:00Z",
+      "awayScore": 106,
+      "homeScore": 100,
+      "boxScoreUrl": "https://www.nba.com/game/phi-vs-nyk-0022600002/box-score"
+    },
+    {
+      "sourceGameId": "0022600003",
+      "completedAt": "2026-10-21T04:24:05Z",
+      "awayScore": 116,
+      "homeScore": 104,
+      "boxScoreUrl": "https://www.nba.com/game/okc-vs-sas-0022600003/box-score"
+    },
+    {
+      "sourceGameId": "0022600085",
+      "completedAt": "2026-10-22T01:54:54Z",
+      "awayScore": 132,
+      "homeScore": 125,
+      "boxScoreUrl": "https://www.nba.com/game/atl-vs-orl-0022600085/box-score"
+    },
+    {
+      "sourceGameId": "0022600086",
+      "completedAt": "2026-10-22T01:42:28Z",
+      "awayScore": 116,
+      "homeScore": 128,
+      "boxScoreUrl": "https://www.nba.com/game/mil-vs-was-0022600086/box-score"
+    },
+    {
+      "sourceGameId": "0022600004",
+      "completedAt": "2026-10-22T02:18:21Z",
+      "awayScore": 131,
+      "homeScore": 106,
+      "boxScoreUrl": "https://www.nba.com/game/min-vs-mia-0022600004/box-score"
+    },
+    {
+      "sourceGameId": "0022600087",
+      "completedAt": "2026-10-22T02:15:23Z",
+      "awayScore": 110,
+      "homeScore": 103,
+      "boxScoreUrl": "https://www.nba.com/game/cha-vs-bkn-0022600087/box-score"
+    },
+    {
+      "sourceGameId": "0022600088",
+      "completedAt": "2026-10-22T02:23:01Z",
+      "awayScore": 92,
+      "homeScore": 135,
+      "boxScoreUrl": "https://www.nba.com/game/chi-vs-tor-0022600088/box-score"
+    },
+    {
+      "sourceGameId": "0022600089",
+      "completedAt": "2026-10-22T02:36:45Z",
+      "awayScore": 103,
+      "homeScore": 123,
+      "boxScoreUrl": "https://www.nba.com/game/uta-vs-mem-0022600089/box-score"
+    },
+    {
+      "sourceGameId": "0022600090",
+      "completedAt": "2026-10-22T02:35:55Z",
+      "awayScore": 123,
+      "homeScore": 120,
+      "boxScoreUrl": "https://www.nba.com/game/ind-vs-nop-0022600090/box-score"
+    },
+    {
+      "sourceGameId": "0022600091",
+      "completedAt": "2026-10-22T03:00:58Z",
+      "awayScore": 110,
+      "homeScore": 128,
+      "boxScoreUrl": "https://www.nba.com/game/dal-vs-hou-0022600091/box-score"
+    },
+    {
+      "sourceGameId": "0022600005",
+      "completedAt": "2026-10-22T04:41:03Z",
+      "awayScore": 105,
+      "homeScore": 127,
+      "boxScoreUrl": "https://www.nba.com/game/gsw-vs-lal-0022600005/box-score"
+    },
+    {
+      "sourceGameId": "0022600092",
+      "completedAt": "2026-10-22T04:26:53Z",
+      "awayScore": 83,
+      "homeScore": 124,
+      "boxScoreUrl": "https://www.nba.com/game/phx-vs-por-0022600092/box-score"
+    },
+    {
+      "sourceGameId": "0022600093",
+      "completedAt": "2026-10-22T04:57:34Z",
+      "awayScore": 96,
+      "homeScore": 121,
+      "boxScoreUrl": "https://www.nba.com/game/sac-vs-lac-0022600093/box-score"
+    },
+    {
+      "sourceGameId": "0022600006",
+      "completedAt": "2026-10-23T01:54:16Z",
+      "awayScore": 106,
+      "homeScore": 114,
+      "boxScoreUrl": "https://www.nba.com/game/cle-vs-phi-0022600006/box-score"
+    },
+    {
+      "sourceGameId": "0022600007",
+      "completedAt": "2026-10-23T04:19:16Z",
+      "awayScore": 84,
+      "homeScore": 96,
+      "boxScoreUrl": "https://www.nba.com/game/den-vs-okc-0022600007/box-score"
+    },
+    {
+      "sourceGameId": "0022600099",
+      "completedAt": "2026-10-23T22:42:51Z",
+      "awayScore": 132,
+      "homeScore": 125,
+      "boxScoreUrl": "https://www.nba.com/game/chi-vs-mil-0022600099/box-score"
+    },
+    {
+      "sourceGameId": "0022600008",
+      "completedAt": "2026-10-24T01:46:29Z",
+      "awayScore": 103,
+      "homeScore": 107,
+      "boxScoreUrl": "https://www.nba.com/game/nyk-vs-bos-0022600008/box-score"
+    },
+    {
+      "sourceGameId": "0022600094",
+      "completedAt": "2026-10-24T01:23:35Z",
+      "awayScore": 128,
+      "homeScore": 81,
+      "boxScoreUrl": "https://www.nba.com/game/atl-vs-cha-0022600094/box-score"
+    },
+    {
+      "sourceGameId": "0022600095",
+      "completedAt": "2026-10-24T01:47:15Z",
+      "awayScore": 121,
+      "homeScore": 105,
+      "boxScoreUrl": "https://www.nba.com/game/dal-vs-ind-0022600095/box-score"
+    },
+    {
+      "sourceGameId": "0022600096",
+      "completedAt": "2026-10-24T01:34:48Z",
+      "awayScore": 115,
+      "homeScore": 93,
+      "boxScoreUrl": "https://www.nba.com/game/min-vs-orl-0022600096/box-score"
+    },
+    {
+      "sourceGameId": "0022600097",
+      "completedAt": "2026-10-24T01:39:02Z",
+      "awayScore": 112,
+      "homeScore": 102,
+      "boxScoreUrl": "https://www.nba.com/game/tor-vs-was-0022600097/box-score"
+    },
+    {
+      "sourceGameId": "0022600098",
+      "completedAt": "2026-10-24T02:37:31Z",
+      "awayScore": 128,
+      "homeScore": 111,
+      "boxScoreUrl": "https://www.nba.com/game/det-vs-mia-0022600098/box-score"
+    },
+    {
+      "sourceGameId": "0022600009",
+      "completedAt": "2026-10-24T04:19:16Z",
+      "awayScore": 114,
+      "homeScore": 110,
+      "boxScoreUrl": "https://www.nba.com/game/hou-vs-sas-0022600009/box-score"
+    },
+    {
+      "sourceGameId": "0022600100",
+      "completedAt": "2026-10-24T04:05:47Z",
+      "awayScore": 119,
+      "homeScore": 120,
+      "boxScoreUrl": "https://www.nba.com/game/nop-vs-uta-0022600100/box-score"
+    },
+    {
+      "sourceGameId": "0022600101",
+      "completedAt": "2026-10-24T04:51:26Z",
+      "awayScore": 111,
+      "homeScore": 108,
+      "boxScoreUrl": "https://www.nba.com/game/mem-vs-gsw-0022600101/box-score"
+    },
+    {
+      "sourceGameId": "0022600102",
+      "completedAt": "2026-10-24T04:33:23Z",
+      "awayScore": 117,
+      "homeScore": 125,
+      "boxScoreUrl": "https://www.nba.com/game/lac-vs-lal-0022600102/box-score"
+    },
+    {
+      "sourceGameId": "0022600103",
+      "completedAt": "2026-10-24T04:31:56Z",
+      "awayScore": 128,
+      "homeScore": 120,
+      "boxScoreUrl": "https://www.nba.com/game/por-vs-sac-0022600103/box-score"
+    },
+    {
+      "sourceGameId": "0022600104",
+      "completedAt": "2026-10-25T00:39:18Z",
+      "awayScore": 110,
+      "homeScore": 115,
+      "boxScoreUrl": "https://www.nba.com/game/mia-vs-cha-0022600104/box-score"
+    },
+    {
+      "sourceGameId": "0022600105",
+      "completedAt": "2026-10-25T02:23:54Z",
+      "awayScore": 121,
+      "homeScore": 125,
+      "boxScoreUrl": "https://www.nba.com/game/bkn-vs-cle-0022600105/box-score"
+    },
+    {
+      "sourceGameId": "0022600106",
+      "completedAt": "2026-10-25T02:03:18Z",
+      "awayScore": 116,
+      "homeScore": 127,
+      "boxScoreUrl": "https://www.nba.com/game/mil-vs-phi-0022600106/box-score"
+    },
+    {
+      "sourceGameId": "0022600108",
+      "completedAt": "2026-10-25T02:44:36Z",
+      "awayScore": 124,
+      "homeScore": 120,
+      "boxScoreUrl": "https://www.nba.com/game/was-vs-chi-0022600108/box-score"
+    },
+    {
+      "sourceGameId": "0022600109",
+      "completedAt": "2026-10-25T02:29:31Z",
+      "awayScore": 122,
+      "homeScore": 106,
+      "boxScoreUrl": "https://www.nba.com/game/sas-vs-dal-0022600109/box-score"
+    },
+    {
+      "sourceGameId": "0022600107",
+      "completedAt": "2026-10-25T03:05:40Z",
+      "awayScore": 121,
+      "homeScore": 114,
+      "boxScoreUrl": "https://www.nba.com/game/hou-vs-atl-0022600107/box-score"
+    },
+    {
+      "sourceGameId": "0022600110",
+      "completedAt": "2026-10-25T03:56:04Z",
+      "awayScore": 135,
+      "homeScore": 141,
+      "boxScoreUrl": "https://www.nba.com/game/nop-vs-den-0022600110/box-score"
+    },
+    {
+      "sourceGameId": "0022600111",
+      "completedAt": null,
+      "awayScore": 122,
+      "homeScore": 131,
+      "boxScoreUrl": "https://www.nba.com/game/gsw-vs-phx-0022600111/box-score",
+      "finalObservedAt": "2026-10-25T05:37:13Z",
+      "finalObservationUrl": "https://www.nba.com/watch/video/game-recap-suns-131-warriors-122"
+    },
+    {
+      "sourceGameId": "0022600112",
+      "completedAt": "2026-10-25T23:36:50Z",
+      "awayScore": 132,
+      "homeScore": 123,
+      "boxScoreUrl": "https://www.nba.com/game/lal-vs-uta-0022600112/box-score"
+    },
+    {
+      "sourceGameId": "0022600113",
+      "completedAt": "2026-10-26T00:33:11Z",
+      "awayScore": 136,
+      "homeScore": 109,
+      "boxScoreUrl": "https://www.nba.com/game/ind-vs-bkn-0022600113/box-score"
+    },
+    {
+      "sourceGameId": "0022600114",
+      "completedAt": "2026-10-26T01:39:06Z",
+      "awayScore": 111,
+      "homeScore": 102,
+      "boxScoreUrl": "https://www.nba.com/game/orl-vs-nyk-0022600114/box-score"
+    },
+    {
+      "sourceGameId": "0022600115",
+      "completedAt": "2026-10-26T01:35:43Z",
+      "awayScore": 94,
+      "homeScore": 117,
+      "boxScoreUrl": "https://www.nba.com/game/tor-vs-min-0022600115/box-score"
+    },
+    {
+      "sourceGameId": "0022600116",
+      "completedAt": "2026-10-26T01:26:16Z",
+      "awayScore": 101,
+      "homeScore": 108,
+      "boxScoreUrl": "https://www.nba.com/game/lac-vs-okc-0022600116/box-score"
+    },
+    {
+      "sourceGameId": "0022600117",
+      "completedAt": "2026-10-26T02:11:50Z",
+      "awayScore": 106,
+      "homeScore": 93,
+      "boxScoreUrl": "https://www.nba.com/game/det-vs-phi-0022600117/box-score"
+    },
+    {
+      "sourceGameId": "0022600118",
+      "completedAt": "2026-10-26T03:30:01Z",
+      "awayScore": 123,
+      "homeScore": 112,
+      "boxScoreUrl": "https://www.nba.com/game/mem-vs-sac-0022600118/box-score"
+    },
+    {
+      "sourceGameId": "0022600119",
+      "completedAt": "2026-10-27T01:25:08Z",
+      "awayScore": 103,
+      "homeScore": 110,
+      "boxScoreUrl": "https://www.nba.com/game/was-vs-cha-0022600119/box-score"
+    },
+    {
+      "sourceGameId": "0022600120",
+      "completedAt": "2026-10-27T02:00:36Z",
+      "awayScore": 125,
+      "homeScore": 127,
+      "boxScoreUrl": "https://www.nba.com/game/min-vs-cle-0022600120/box-score"
+    },
+    {
+      "sourceGameId": "0022600121",
+      "completedAt": "2026-10-27T01:58:47Z",
+      "awayScore": 99,
+      "homeScore": 134,
+      "boxScoreUrl": "https://www.nba.com/game/chi-vs-bos-0022600121/box-score"
+    },
+    {
+      "sourceGameId": "0022600122",
+      "completedAt": "2026-10-27T02:03:33Z",
+      "awayScore": 113,
+      "homeScore": 109,
+      "boxScoreUrl": "https://www.nba.com/game/dal-vs-mia-0022600122/box-score"
+    },
+    {
+      "sourceGameId": "0022600123",
+      "completedAt": "2026-10-27T02:31:28Z",
+      "awayScore": 102,
+      "homeScore": 110,
+      "boxScoreUrl": "https://www.nba.com/game/ind-vs-mil-0022600123/box-score"
+    },
+    {
+      "sourceGameId": "0022600124",
+      "completedAt": "2026-10-27T02:27:57Z",
+      "awayScore": 114,
+      "homeScore": 125,
+      "boxScoreUrl": "https://www.nba.com/game/phx-vs-okc-0022600124/box-score"
+    },
+    {
+      "sourceGameId": "0022600125",
+      "completedAt": "2026-10-27T02:56:52Z",
+      "awayScore": 110,
+      "homeScore": 120,
+      "boxScoreUrl": "https://www.nba.com/game/atl-vs-hou-0022600125/box-score"
+    },
+    {
+      "sourceGameId": "0022600126",
+      "completedAt": "2026-10-27T03:31:07Z",
+      "awayScore": 110,
+      "homeScore": 105,
+      "boxScoreUrl": "https://www.nba.com/game/mem-vs-uta-0022600126/box-score"
+    },
+    {
+      "sourceGameId": "0022600127",
+      "completedAt": "2026-10-27T04:30:35Z",
+      "awayScore": 134,
+      "homeScore": 114,
+      "boxScoreUrl": "https://www.nba.com/game/gsw-vs-den-0022600127/box-score"
+    },
+    {
+      "sourceGameId": "0022600128",
+      "completedAt": "2026-10-28T02:26:40Z",
+      "awayScore": 124,
+      "homeScore": 125,
+      "boxScoreUrl": "https://www.nba.com/game/bkn-vs-bos-0022600128/box-score"
+    },
+    {
+      "sourceGameId": "0022600129",
+      "completedAt": "2026-10-28T02:50:18Z",
+      "awayScore": 97,
+      "homeScore": 111,
+      "boxScoreUrl": "https://www.nba.com/game/det-vs-nyk-0022600129/box-score"
+    },
+    {
+      "sourceGameId": "0022600130",
+      "completedAt": "2026-10-28T02:25:17Z",
+      "awayScore": 103,
+      "homeScore": 130,
+      "boxScoreUrl": "https://www.nba.com/game/sac-vs-sas-0022600130/box-score"
+    },
+    {
+      "sourceGameId": "0022600131",
+      "completedAt": "2026-10-28T05:56:40Z",
+      "awayScore": 136,
+      "homeScore": 129,
+      "boxScoreUrl": "https://www.nba.com/game/por-vs-lal-0022600131/box-score"
+    },
+    {
+      "sourceGameId": "0022600132",
+      "completedAt": "2026-10-29T01:21:13Z",
+      "awayScore": 129,
+      "homeScore": 117,
+      "boxScoreUrl": "https://www.nba.com/game/mia-vs-atl-0022600132/box-score"
+    },
+    {
+      "sourceGameId": "0022600133",
+      "completedAt": "2026-10-29T01:27:12Z",
+      "awayScore": 111,
+      "homeScore": 121,
+      "boxScoreUrl": "https://www.nba.com/game/was-vs-cle-0022600133/box-score"
+    },
+    {
+      "sourceGameId": "0022600134",
+      "completedAt": "2026-10-29T01:35:18Z",
+      "awayScore": 89,
+      "homeScore": 97,
+      "boxScoreUrl": "https://www.nba.com/game/cha-vs-det-0022600134/box-score"
+    },
+    {
+      "sourceGameId": "0022600135",
+      "completedAt": "2026-10-29T01:56:11Z",
+      "awayScore": 114,
+      "homeScore": 109,
+      "boxScoreUrl": "https://www.nba.com/game/phi-vs-ind-0022600135/box-score"
+    },
+    {
+      "sourceGameId": "0022600136",
+      "completedAt": "2026-10-29T01:59:56Z",
+      "awayScore": 99,
+      "homeScore": 129,
+      "boxScoreUrl": "https://www.nba.com/game/orl-vs-tor-0022600136/box-score"
+    },
+    {
+      "sourceGameId": "0022600137",
+      "completedAt": "2026-10-29T02:36:16Z",
+      "awayScore": 133,
+      "homeScore": 127,
+      "boxScoreUrl": "https://www.nba.com/game/nyk-vs-chi-0022600137/box-score"
+    },
+    {
+      "sourceGameId": "0022600138",
+      "completedAt": "2026-10-29T02:24:02Z",
+      "awayScore": 132,
+      "homeScore": 100,
+      "boxScoreUrl": "https://www.nba.com/game/hou-vs-mil-0022600138/box-score"
+    },
+    {
+      "sourceGameId": "0022600139",
+      "completedAt": "2026-10-29T02:43:59Z",
+      "awayScore": 119,
+      "homeScore": 114,
+      "boxScoreUrl": "https://www.nba.com/game/gsw-vs-min-0022600139/box-score"
+    },
+    {
+      "sourceGameId": "0022600140",
+      "completedAt": "2026-10-29T02:19:48Z",
+      "awayScore": 104,
+      "homeScore": 91,
+      "boxScoreUrl": "https://www.nba.com/game/den-vs-nop-0022600140/box-score"
+    },
+    {
+      "sourceGameId": "0022600141",
+      "completedAt": "2026-10-29T03:36:06Z",
+      "awayScore": 117,
+      "homeScore": 111,
+      "boxScoreUrl": "https://www.nba.com/game/sas-vs-uta-0022600141/box-score"
+    },
+    {
+      "sourceGameId": "0022600142",
+      "completedAt": "2026-10-29T04:05:09Z",
+      "awayScore": 96,
+      "homeScore": 120,
+      "boxScoreUrl": "https://www.nba.com/game/okc-vs-dal-0022600142/box-score"
+    },
+    {
+      "sourceGameId": "0022600143",
+      "completedAt": "2026-10-29T05:02:38Z",
+      "awayScore": 103,
+      "homeScore": 87,
+      "boxScoreUrl": "https://www.nba.com/game/lal-vs-lac-0022600143/box-score"
+    },
+    {
+      "sourceGameId": "0022600144",
+      "completedAt": "2026-10-30T02:28:46Z",
+      "awayScore": 111,
+      "homeScore": 114,
+      "boxScoreUrl": "https://www.nba.com/game/cle-vs-atl-0022600144/box-score"
+    },
+    {
+      "sourceGameId": "0022600145",
+      "completedAt": "2026-10-30T02:24:26Z",
+      "awayScore": 120,
+      "homeScore": 132,
+      "boxScoreUrl": "https://www.nba.com/game/sac-vs-nop-0022600145/box-score"
+    },
+    {
+      "sourceGameId": "0022600146",
+      "completedAt": "2026-10-30T04:19:35Z",
+      "awayScore": 124,
+      "homeScore": 103,
+      "boxScoreUrl": "https://www.nba.com/game/mem-vs-por-0022600146/box-score"
+    },
+    {
+      "sourceGameId": "0022600015",
+      "completedAt": "2026-10-31T01:33:12Z",
+      "awayScore": 79,
+      "homeScore": 95,
+      "boxScoreUrl": "https://www.nba.com/game/cha-vs-was-0022600015/box-score",
+      "localCapture": "docs/json_games/_CHA_WAS.json"
+    },
+    {
+      "sourceGameId": "0022600016",
+      "completedAt": "2026-10-31T02:07:49Z",
+      "awayScore": 111,
+      "homeScore": 125,
+      "boxScoreUrl": "https://www.nba.com/game/chi-vs-bos-0022600016/box-score",
+      "localCapture": "docs/json_games/_CHI_BOS.json"
+    },
+    {
+      "sourceGameId": "0022600017",
+      "completedAt": "2026-10-31T01:56:42Z",
+      "awayScore": 110,
+      "homeScore": 94,
+      "boxScoreUrl": "https://www.nba.com/game/det-vs-bkn-0022600017/box-score",
+      "localCapture": "docs/json_games/_DET_BKN.json"
+    },
+    {
+      "sourceGameId": "0022600018",
+      "completedAt": "2026-10-31T02:06:12Z",
+      "awayScore": 93,
+      "homeScore": 98,
+      "boxScoreUrl": "https://www.nba.com/game/nyk-vs-phi-0022600018/box-score",
+      "localCapture": "docs/json_games/_NYK_PHI.json"
+    },
+    {
+      "sourceGameId": "0022600019",
+      "completedAt": "2026-10-31T02:08:15Z",
+      "awayScore": 121,
+      "homeScore": 114,
+      "boxScoreUrl": "https://www.nba.com/game/orl-vs-tor-0022600019/box-score",
+      "localCapture": "docs/json_games/_ORL_TOR.json"
+    },
+    {
+      "sourceGameId": "0022600020",
+      "completedAt": "2026-10-31T02:38:32Z",
+      "awayScore": 125,
+      "homeScore": 145,
+      "boxScoreUrl": "https://www.nba.com/game/ind-vs-mia-0022600020/box-score",
+      "localCapture": "docs/json_games/_IND_MIA.json"
+    },
+    {
+      "sourceGameId": "0022600021",
+      "completedAt": "2026-10-31T02:45:13Z",
+      "awayScore": 111,
+      "homeScore": 116,
+      "boxScoreUrl": "https://www.nba.com/game/hou-vs-dal-0022600021/box-score",
+      "localCapture": "docs/json_games/_HOU_DAL.json"
+    },
+    {
+      "sourceGameId": "0022600022",
+      "completedAt": "2026-10-31T02:21:15Z",
+      "awayScore": 101,
+      "homeScore": 127,
+      "boxScoreUrl": "https://www.nba.com/game/lac-vs-min-0022600022/box-score",
+      "localCapture": "docs/json_games/_LAC_MIN.json"
+    },
+    {
+      "sourceGameId": "0022600023",
+      "completedAt": "2026-10-31T04:50:19Z",
+      "awayScore": 95,
+      "homeScore": 112,
+      "boxScoreUrl": "https://www.nba.com/game/lal-vs-gsw-0022600023/box-score",
+      "localCapture": "docs/json_games/_LAL_GSW.json"
+    },
+    {
+      "sourceGameId": "0022600024",
+      "completedAt": "2026-10-31T04:32:34Z",
+      "awayScore": 127,
+      "homeScore": 120,
+      "boxScoreUrl": "https://www.nba.com/game/den-vs-phx-0022600024/box-score",
+      "localCapture": "docs/json_games/_DEN_PHX.json"
+    },
+    {
+      "sourceGameId": "0022600147",
+      "completedAt": "2026-10-31T21:26:51Z",
+      "awayScore": 112,
+      "homeScore": 90,
+      "boxScoreUrl": "https://www.nba.com/game/por-vs-uta-0022600147/box-score",
+      "localCapture": "docs/json_games/_POR_UTA.json"
+    },
+    {
+      "sourceGameId": "0022600148",
+      "completedAt": "2026-11-01T00:39:23Z",
+      "awayScore": 109,
+      "homeScore": 104,
+      "boxScoreUrl": "https://www.nba.com/game/phi-vs-cha-0022600148/box-score",
+      "localCapture": "docs/json_games/_PHI_CHA.json"
+    },
+    {
+      "sourceGameId": "0022600149",
+      "completedAt": "2026-11-01T01:34:31Z",
+      "awayScore": 99,
+      "homeScore": 121,
+      "boxScoreUrl": "https://www.nba.com/game/atl-vs-nop-0022600149/box-score",
+      "localCapture": "docs/json_games/_ATL_NOP-json"
+    },
+    {
+      "sourceGameId": "0022600150",
+      "completedAt": "2026-11-01T02:35:03Z",
+      "awayScore": 105,
+      "homeScore": 136,
+      "boxScoreUrl": "https://www.nba.com/game/sac-vs-mem-0022600150/box-score",
+      "localCapture": "docs/json_games/_SAC_MEM.json"
+    },
+    {
+      "sourceGameId": "0022600151",
+      "completedAt": "2026-11-01T02:16:08Z",
+      "awayScore": 136,
+      "homeScore": 111,
+      "boxScoreUrl": "https://www.nba.com/game/cle-vs-mil-0022600151/box-score",
+      "localCapture": "docs/json_games/_CLE_MIL.json"
+    },
+    {
+      "sourceGameId": "0022600152",
+      "completedAt": "2026-11-01T02:28:35Z",
+      "awayScore": 111,
+      "homeScore": 121,
+      "boxScoreUrl": "https://www.nba.com/game/min-vs-sas-0022600152/box-score",
+      "localCapture": "docs/json_games/_MIN_SAS.json"
+    },
+    {
+      "sourceGameId": "0022600153",
+      "completedAt": "2026-11-01T02:45:48Z",
+      "awayScore": 98,
+      "homeScore": 119,
+      "boxScoreUrl": "https://www.nba.com/game/okc-vs-hou-0022600153/box-score",
+      "localCapture": "docs/json_games/_OKC_HOU.json"
+    }
+  ]
+}

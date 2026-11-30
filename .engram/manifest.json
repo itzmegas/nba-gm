@@ -104,6 +104,38 @@
       "sessions": 5,
       "memories": 69,
       "prompts": 0
+    },
+    {
+      "id": "b9214892",
+      "created_by": "emmanuel",
+      "created_at": "2026-11-09T18:31:58.026902156Z",
+      "sessions": 15,
+      "memories": 220,
+      "prompts": 0
+    },
+    {
+      "id": "70ae23a6",
+      "created_by": "emmanuel",
+      "created_at": "2026-11-13T16:03:33.491971099Z",
+      "sessions": 18,
+      "memories": 260,
+      "prompts": 0
+    },
+    {
+      "id": "e0917704",
+      "created_by": "emmanuel",
+      "created_at": "2026-11-20T14:48:30.761373583Z",
+      "sessions": 25,
+      "memories": 114,
+      "prompts": 0
+    },
+    {
+      "id": "5dd89d99",
+      "created_by": "emmanuel",
+      "created_at": "2026-11-27T16:40:25.303689928Z",
+      "sessions": 22,
+      "memories": 141,
+      "prompts": 0
     }
   ]
 }

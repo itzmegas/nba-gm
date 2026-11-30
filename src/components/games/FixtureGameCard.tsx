@@ -1,7 +1,7 @@
 "use client";
 
 import Image from "next/image";
-import { useT } from "@/application/providers/I18nProvider";
+import { useLocale, useT } from "@/application/providers/I18nProvider";
 import { GameBoxScore, GameBoxScoreContent } from "@/components/games/GameBoxScore";
 import { Badge } from "@/components/ui/badge";
 import { SCHEDULED_GAME_STATUS, type ScheduledGame } from "@/domain/entities/ScheduledGame";
@@ -25,6 +25,7 @@ export function FixtureGameCard({
   expanded = false,
 }: FixtureGameCardProps) {
   const t = useT();
+  const locale = useLocale();
   const completed = fixture.status === SCHEDULED_GAME_STATUS.COMPLETED;
   const homeLabel = home?.name ?? t("dashboard", "home");
   const awayLabel = away?.name ?? t("dashboard", "away");
@@ -42,6 +43,18 @@ export function FixtureGameCard({
         </span>
         {ownGame && <Badge variant="outline">{t("dailyGames", "yourGame")}</Badge>}
       </div>
+      {fixture.simulatedTipAt && (
+        <p className="px-5 pt-3 text-xs text-muted-foreground">
+          <time dateTime={fixture.simulatedTipAt}>
+            {new Intl.DateTimeFormat(locale === "es" ? "es-AR" : "en-US", {
+              timeZone: "America/New_York",
+              hour: "numeric",
+              minute: "2-digit",
+            }).format(new Date(fixture.simulatedTipAt))}{" "}
+            ET · {t("dailyGames", "simulatedTip")}
+          </time>
+        </p>
+      )}
       <div data-slot="fixture-scoreboard" className="grid grid-cols-2 divide-x py-6 sm:py-8">
         {[
           { side: "away", team: away, label: awayLabel, score: fixture.awayScore },

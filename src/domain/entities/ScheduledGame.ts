@@ -15,6 +15,7 @@ export interface ScheduledGame {
   homeTeamId: string;
   awayTeamId: string;
   status: ScheduledGameStatus;
+  simulatedTipAt?: string;
   homeScore?: number;
   awayScore?: number;
 }
@@ -31,6 +32,7 @@ export const scheduledGameSchema = z.object({
   homeTeamId: z.uuid(),
   awayTeamId: z.uuid(),
   status: z.enum(scheduledGameStatusValues),
+  simulatedTipAt: z.iso.datetime({ offset: true }).optional(),
   homeScore: z.number().int().min(0).optional(),
   awayScore: z.number().int().min(0).optional(),
 });

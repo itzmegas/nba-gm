@@ -7,6 +7,7 @@ import { I18nProvider } from "@/application/providers/I18nProvider";
 vi.mock("@/app/ui-preview/fonts", () => ({ display: { className: "display" } }));
 
 const mocks = vi.hoisted(() => ({
+  todayLedger: false,
   loaded: true,
   releaseChargesLoaded: true,
   queryError: false,
@@ -29,6 +30,9 @@ vi.mock("next/image", () => ({
 }));
 vi.mock("@/application/hooks/games/useGame", () => ({
   useGame: () => ({ data: { selectedTeamId: "A", seasonYear: 2026 }, isLoading: false }),
+}));
+vi.mock("@/application/hooks/games/useTodayLedgerStatus", () => ({
+  useTodayLedgerStatus: () => ({ data: mocks.todayLedger }),
 }));
 vi.mock("@/application/hooks/teams/useTeams", () => ({
   useTeams: () => ({
@@ -139,6 +143,7 @@ vi.mock("@/components/ui/select", () => ({
 
 describe("TradesPage", () => {
   beforeEach(() => {
+    mocks.todayLedger = false;
     mocks.queryError = false;
     mocks.queryLoading = false;
     mocks.pending = false;
@@ -150,6 +155,19 @@ describe("TradesPage", () => {
     mocks.summaryLogos.mockClear();
   });
   afterEach(cleanup);
+
+  it("does not offer cap-checked trades for an incomplete Today ledger", async () => {
+    mocks.todayLedger = true;
+    await act(async () => {
+      render(
+        <I18nProvider locale="en">
+          <TradesPage params={Promise.resolve({ gameId: "game" })} />
+        </I18nProvider>
+      );
+    });
+    expect(screen.queryByRole("button", { name: "Select opponent" })).toBeNull();
+    expect(screen.getByText(/Payroll and cap room are unavailable/)).toBeTruthy();
+  });
 
   async function selectOpponent() {
     await act(async () => {

@@ -1,0 +1,53 @@
+{
+  "cutoffAt": "2026-11-01T04:00:00Z",
+  "priorSeason": {
+    "season": "2025-26",
+    "sourceUrl": "https://stats.nba.com/stats/leaguestandingsv3?LeagueID=00&Season=2025-26&SeasonType=Regular+Season",
+    "observedAt": "2026-11-25T09:48:58Z",
+    "sourceResponseSha256": "078cc10eb3afeeb0d74e3fda87468cefc4c00b3a72ca3f5cbda7681e042c2a93",
+    "teams": [
+      { "nbaTeamId": 1610612737, "wins": 46, "losses": 36 },
+      { "nbaTeamId": 1610612738, "wins": 56, "losses": 26 },
+      { "nbaTeamId": 1610612739, "wins": 52, "losses": 30 },
+      { "nbaTeamId": 1610612740, "wins": 26, "losses": 56 },
+      { "nbaTeamId": 1610612741, "wins": 31, "losses": 51 },
+      { "nbaTeamId": 1610612742, "wins": 26, "losses": 56 },
+      { "nbaTeamId": 1610612743, "wins": 54, "losses": 28 },
+      { "nbaTeamId": 1610612744, "wins": 37, "losses": 45 },
+      { "nbaTeamId": 1610612745, "wins": 52, "losses": 30 },
+      { "nbaTeamId": 1610612746, "wins": 42, "losses": 40 },
+      { "nbaTeamId": 1610612747, "wins": 53, "losses": 29 },
+      { "nbaTeamId": 1610612748, "wins": 43, "losses": 39 },
+      { "nbaTeamId": 1610612749, "wins": 32, "losses": 50 },
+      { "nbaTeamId": 1610612750, "wins": 49, "losses": 33 },
+      { "nbaTeamId": 1610612751, "wins": 20, "losses": 62 },
+      { "nbaTeamId": 1610612752, "wins": 53, "losses": 29 },
+      { "nbaTeamId": 1610612753, "wins": 45, "losses": 37 },
+      { "nbaTeamId": 1610612754, "wins": 19, "losses": 63 },
+      { "nbaTeamId": 1610612755, "wins": 45, "losses": 37 },
+      { "nbaTeamId": 1610612756, "wins": 45, "losses": 37 },
+      { "nbaTeamId": 1610612757, "wins": 42, "losses": 40 },
+      { "nbaTeamId": 1610612758, "wins": 22, "losses": 60 },
+      { "nbaTeamId": 1610612759, "wins": 62, "losses": 20 },
+      { "nbaTeamId": 1610612760, "wins": 64, "losses": 18 },
+      { "nbaTeamId": 1610612761, "wins": 46, "losses": 36 },
+      { "nbaTeamId": 1610612762, "wins": 22, "losses": 60 },
+      { "nbaTeamId": 1610612763, "wins": 25, "losses": 57 },
+      { "nbaTeamId": 1610612764, "wins": 17, "losses": 65 },
+      { "nbaTeamId": 1610612765, "wins": 60, "losses": 22 },
+      { "nbaTeamId": 1610612766, "wins": 44, "losses": 38 }
+    ]
+  },
+  "groupResults": [
+    { "sourceGameId": "0022600015", "awayRegulation": 79, "homeRegulation": 95 },
+    { "sourceGameId": "0022600016", "awayRegulation": 111, "homeRegulation": 125 },
+    { "sourceGameId": "0022600017", "awayRegulation": 110, "homeRegulation": 94 },
+    { "sourceGameId": "0022600018", "awayRegulation": 93, "homeRegulation": 98 },
+    { "sourceGameId": "0022600019", "awayRegulation": 121, "homeRegulation": 114 },
+    { "sourceGameId": "0022600020", "awayRegulation": 125, "homeRegulation": 145 },
+    { "sourceGameId": "0022600021", "awayRegulation": 111, "homeRegulation": 116 },
+    { "sourceGameId": "0022600022", "awayRegulation": 101, "homeRegulation": 127 },
+    { "sourceGameId": "0022600023", "awayRegulation": 95, "homeRegulation": 112 },
+    { "sourceGameId": "0022600024", "awayRegulation": 127, "homeRegulation": 120 }
+  ]
+}

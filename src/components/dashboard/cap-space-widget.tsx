@@ -5,6 +5,7 @@ import Link from "next/link";
 import { display } from "@/app/ui-preview/fonts";
 import { useTeamContracts } from "@/application/hooks/contracts/useTeamContracts";
 import { useGame } from "@/application/hooks/games/useGame";
+import { useTodayLedgerStatus } from "@/application/hooks/games/useTodayLedgerStatus";
 import { useReleaseCapCharge } from "@/application/hooks/roster/useReleasePlayer";
 import { useLocale, useT } from "@/application/providers/I18nProvider";
 import { Button } from "@/components/ui/button";
@@ -19,17 +20,19 @@ interface CapSpaceWidgetProps {
 }
 
 export function CapSpaceWidget({ gameId, teamId, rosterHref }: CapSpaceWidgetProps) {
-  const contracts = useTeamContracts(gameId, teamId);
+  const ledger = useTodayLedgerStatus(gameId);
+  const financialTeamId = ledger.data === false ? teamId : null;
+  const contracts = useTeamContracts(gameId, financialTeamId);
   const game = useGame(gameId);
-  const releases = useReleaseCapCharge(gameId, teamId, game.data?.seasonYear ?? 2026);
+  const releases = useReleaseCapCharge(gameId, financialTeamId, game.data?.seasonYear ?? 2026);
   const t = useT();
   const locale = useLocale();
   const thresholds = getSalaryCapThresholds(game.data?.seasonYear ?? 2026);
   const status =
-    contracts.data && releases.data !== undefined
+    financialTeamId && contracts.data && releases.data !== undefined
       ? new SalaryCapCalculator(thresholds).getFinancialStatus(contracts.data, releases.data)
       : null;
-  const failed = contracts.isError || game.isError || releases.isError;
+  const failed = ledger.isError || contracts.isError || game.isError || releases.isError;
   const formatCurrency = (amount: number) =>
     new Intl.NumberFormat(locale === "es" ? "es-AR" : "en-US", {
       style: "currency",
@@ -55,7 +58,11 @@ export function CapSpaceWidget({ gameId, teamId, rosterHref }: CapSpaceWidgetPro
         </Button>
       </CardHeader>
       <CardContent>
-        {failed ? (
+        {ledger.data === true ? (
+          <p className="py-6 text-sm text-muted-foreground">
+            {t("dashboard", "todayLedgerIncomplete")}
+          </p>
+        ) : failed ? (
           <p role="alert" className="py-6 text-sm text-destructive">
             {t("dashboard", "financesFailed")}
           </p>

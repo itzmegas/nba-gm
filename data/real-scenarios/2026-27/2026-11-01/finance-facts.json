@@ -1,0 +1,528 @@
+{
+  "version": "nba-today-2026-11-01",
+  "season": "2026-27",
+  "cutoffAt": "2026-11-01T04:00:00Z",
+  "thresholds": {
+    "salaryCapUsd": 164961000,
+    "taxUsd": 200428000,
+    "firstApronUsd": 209015000,
+    "secondApronUsd": 221686000,
+    "source": "NBA June 30, 2026 cap release, effective July 1 at 00:01 ET."
+  },
+  "aliases": {
+    "1643515": "anderch02",
+    "1641747": "holmeda01",
+    "1641842": "hollaro01",
+    "202710": "butleji01",
+    "1641713": "jacksgg01",
+    "1626171": "portibo01",
+    "1629057": "williro04"
+  },
+  "players": {
+    "201144": {
+      "team": "BOS",
+      "baseSalary": {
+        "status": "supported",
+        "amountUsd": 3876529,
+        "source": "Boston reconciliation: 19 years of service, veteran minimum scale and SalarySwish field split."
+      },
+      "capCharge": {
+        "status": "supported",
+        "amountUsd": 2449421,
+        "source": "Boston reconciliation: CBA Article VII §3(f) and SalarySwish cap field."
+      },
+      "guarantee": {
+        "status": "unknown",
+        "amountUsd": null,
+        "source": "August 20 reporting describes a full guarantee; the live tracker lists zero. No amount selected.",
+        "alternatives": [
+          {
+            "amountUsd": 3876529,
+            "source": "August 20 Boston report describes full protection of the veteran minimum."
+          },
+          { "amountUsd": 0, "source": "SalarySwish live tracker." }
+        ]
+      }
+    },
+    "1629011": {
+      "team": "BOS",
+      "baseSalary": {
+        "status": "supported",
+        "amountUsd": 15044000,
+        "source": "Boston reconciliation: July signing and NTMLE evidence, corroborated by SalarySwish."
+      },
+      "capCharge": {
+        "status": "supported",
+        "amountUsd": 15044000,
+        "source": "July 16 NTMLE usage tracker and SalarySwish cap field."
+      },
+      "guarantee": {
+        "status": "provisional",
+        "amountUsd": 15044000,
+        "source": "SalarySwish annual protection; no dated contract instrument."
+      },
+      "options": [
+        {
+          "season": "2028-29",
+          "kind": "player",
+          "disposition": "reported",
+          "source": "August 20 Boston offseason report.",
+          "salary": {
+            "status": "provisional",
+            "amountUsd": 16548400,
+            "source": "SalarySwish annual schedule."
+          }
+        }
+      ]
+    },
+    "1631248": {
+      "team": "BOS",
+      "options": [
+        {
+          "season": "2027-28",
+          "kind": "team",
+          "disposition": "exercised",
+          "source": "October 30 transaction reporting.",
+          "salary": {
+            "status": "unknown",
+            "amountUsd": null,
+            "source": "Exact future salary differs across sources.",
+            "alternatives": [
+              { "amountUsd": 4952992, "source": "November 3 option recap." },
+              { "amountUsd": 4952993, "source": "Basketball-Reference." }
+            ]
+          }
+        }
+      ]
+    },
+    "1642864": {
+      "team": "BOS",
+      "options": [
+        {
+          "season": "2027-28",
+          "kind": "team",
+          "disposition": "exercised",
+          "source": "October 30 transaction reporting.",
+          "salary": {
+            "status": "supported",
+            "amountUsd": 3062640,
+            "source": "November 3 option recap and Basketball-Reference."
+          }
+        }
+      ]
+    },
+    "1629632": {
+      "team": "CHA",
+      "capCharge": {
+        "status": "provisional",
+        "amountUsd": 26800000,
+        "source": "August 24 Sports Illustrated cap-specific reporting, rounded."
+      },
+      "otherPublishedFigures": [
+        {
+          "amountUsd": 26811593,
+          "source": "September 29 Charlotte salary survey; precise accounting basis not established."
+        }
+      ],
+      "notes": "The B-Ref published figure is not automatically a cash figure or cap charge."
+    },
+    "1642363": {
+      "team": "SAC",
+      "baseSalary": {
+        "status": "supported",
+        "amountUsd": 3263400,
+        "source": "Pre-cutoff Kings archive and October 26 option report; November OKC attribution excluded."
+      },
+      "guarantee": {
+        "status": "supported",
+        "amountUsd": 3263400,
+        "source": "October 26 Kings reporting describes the current approximately $3.26m salary as guaranteed."
+      },
+      "options": [
+        {
+          "season": "2027-28",
+          "kind": "team",
+          "disposition": "exercised",
+          "source": "October 26 Kings option report."
+        }
+      ]
+    },
+    "1643813": {
+      "team": "DEN",
+      "baseSalary": {
+        "status": "supported",
+        "amountUsd": 1357763,
+        "source": "October 16 Denver salary survey (as of October 1), consistent with November B-Ref."
+      }
+    },
+    "1631245": {
+      "team": "IND",
+      "baseSalary": {
+        "status": "supported",
+        "amountUsd": 2584539,
+        "source": "July 15 Quenton Jackson salary report."
+      },
+      "notes": "Initial $275,000 protection and July 15 trigger reported; cutoff vesting unconfirmed. Future team option reported at approximately $2.93m; season not specified in the reconciliation."
+    },
+    "1642928": {
+      "team": "SAC",
+      "baseSalary": {
+        "status": "provisional",
+        "amountUsd": 2150000,
+        "source": "February 5 Cardwell terms, rounded; reported fully guaranteed."
+      },
+      "options": [
+        {
+          "season": "2028-29",
+          "kind": "team",
+          "disposition": "reported",
+          "source": "February 5 Cardwell terms."
+        }
+      ]
+    },
+    "1628396": {
+      "team": "UTA",
+      "baseSalary": {
+        "status": "provisional",
+        "amountUsd": 3510000,
+        "source": "October 17 waiver claim report, rounded full-season salary if retained."
+      },
+      "capCharge": {
+        "status": "provisional",
+        "amountUsd": 2450000,
+        "source": "October 17 waiver claim report, rounded cap charge."
+      },
+      "notes": "Daily accrual reported; actual protection at cutoff not established."
+    },
+    "1641774": {
+      "team": "WAS",
+      "guarantee": {
+        "status": "supported",
+        "amountUsd": 3000000,
+        "source": "February 26 contract terms following the February 21 official signing."
+      },
+      "options": [
+        {
+          "season": "2027-28",
+          "kind": "team",
+          "disposition": "reported",
+          "source": "February 26 contract terms.",
+          "salary": {
+            "status": "supported",
+            "amountUsd": 3000000,
+            "source": "February 26 contract terms."
+          }
+        }
+      ]
+    },
+    "203078": {
+      "team": "LAC",
+      "baseSalary": {
+        "status": "supported",
+        "amountUsd": 6424800,
+        "source": "August Bradley Beal contract report, first-year salary."
+      },
+      "notes": "Near-term guarantee trigger, partial future protection and 15% trade kicker reported; Phoenix retention separate.",
+      "options": [
+        {
+          "season": "2027-28",
+          "kind": "player",
+          "disposition": "reported",
+          "source": "August contract report.",
+          "salary": {
+            "status": "supported",
+            "amountUsd": 6746040,
+            "source": "August contract report."
+          }
+        }
+      ]
+    },
+    "1641765": {
+      "team": "MEM",
+      "baseSalary": {
+        "status": "supported",
+        "amountUsd": 2497812,
+        "source": "June 29 option report and official exercise."
+      },
+      "notes": "Prior Dallas figure is not an established retained charge."
+    },
+    "202691": {
+      "team": "MIA",
+      "baseSalary": {
+        "status": "supported",
+        "amountUsd": 5600000,
+        "source": "August contract reporting and SalarySwish; Dallas buyout is separate."
+      },
+      "options": [
+        {
+          "season": "2027-28",
+          "kind": "player",
+          "disposition": "reported",
+          "source": "August contract reporting and SalarySwish.",
+          "salary": {
+            "status": "supported",
+            "amountUsd": 5880000,
+            "source": "August contract reporting and SalarySwish."
+          }
+        }
+      ],
+      "notes": "15% trade kicker reported; nothing establishes a kicker already owed."
+    },
+    "1628371": {
+      "team": "ORL",
+      "capCharge": {
+        "status": "provisional",
+        "amountUsd": 2450000,
+        "source": "August 25 Orlando accounting report, rounded active minimum, separate from $8m retained."
+      },
+      "notes": "Reported fully guaranteed minimum; the exact new cash base was not established."
+    },
+    "203484": {
+      "team": "PHI",
+      "baseSalary": {
+        "status": "supported",
+        "amountUsd": 3876529,
+        "source": "August 5 Philadelphia signing report."
+      },
+      "capCharge": {
+        "status": "supported",
+        "amountUsd": 2449421,
+        "source": "August 5 Philadelphia signing report; Memphis buyout excluded."
+      }
+    },
+    "203081": {
+      "team": "POR",
+      "baseSalary": {
+        "status": "provisional",
+        "amountUsd": 13398800,
+        "source": "Later Legion Report player table; Portland contract supported by July 17, 2025 signing report."
+      },
+      "capCharge": {
+        "status": "provisional",
+        "amountUsd": 13398800,
+        "source": "Later Legion Report cap field; not Milwaukee retained charge."
+      },
+      "options": [
+        {
+          "season": "2027-28",
+          "kind": "player",
+          "disposition": "reported",
+          "source": "July 17, 2025 ESPN signing report."
+        }
+      ]
+    },
+    "1631104": {
+      "team": "LAC",
+      "baseSalary": {
+        "status": "supported",
+        "amountUsd": 150898,
+        "source": "October 29 Blake Wesley 10-day hardship report."
+      },
+      "capCharge": {
+        "status": "supported",
+        "amountUsd": 140771,
+        "source": "October 29 Blake Wesley 10-day hardship report; no duplicate dead charge at cutoff."
+      }
+    },
+    "203501": {
+      "team": "MIA",
+      "baseSalary": {
+        "status": "unknown",
+        "amountUsd": null,
+        "source": "Dated reporting and later tracker disagree; no resolution.",
+        "alternatives": [
+          { "amountUsd": 6065000, "source": "September 11 Miami report and SalarySwish." },
+          { "amountUsd": 6500000, "source": "June 30 agreement report and B-Ref published figure." }
+        ]
+      },
+      "capCharge": {
+        "status": "provisional",
+        "amountUsd": 6065000,
+        "source": "SalarySwish cap-specific field, not a resolution of the disagreement on salary."
+      },
+      "guarantee": {
+        "status": "provisional",
+        "amountUsd": 6065000,
+        "source": "SalarySwish current annual guarantee field."
+      }
+    },
+    "1630208": {
+      "team": "MIA",
+      "baseSalary": {
+        "status": "supported",
+        "amountUsd": 3066143,
+        "source": "October 21 guarantee report and tracker base field."
+      },
+      "capCharge": {
+        "status": "supported",
+        "amountUsd": 2449421,
+        "source": "October 21 guarantee report and tracker cap field."
+      },
+      "guarantee": {
+        "status": "unknown",
+        "amountUsd": null,
+        "source": "Opening-night vesting report conflicts with the tracker’s January deadline."
+      }
+    },
+    "1642066": {
+      "team": "MIA",
+      "baseSalary": {
+        "status": "provisional",
+        "amountUsd": 2150917,
+        "source": "SalarySwish current annual base field."
+      },
+      "capCharge": {
+        "status": "provisional",
+        "amountUsd": 2150917,
+        "source": "SalarySwish current cap field."
+      },
+      "notes": "$500,000 initial protection reported in September and the tracker; later vesting not verified."
+    }
+  },
+  "retained": [
+    {
+      "team": "MIL",
+      "subject": "Kevin Porter Jr.",
+      "charge": {
+        "status": "supported",
+        "amountUsd": 5390700,
+        "source": "October 21 clearance, October 24 cap report and October 31 B-Ref archive."
+      }
+    },
+    {
+      "team": "MIL",
+      "subject": "Damian Lillard",
+      "charge": {
+        "status": "unknown",
+        "amountUsd": null,
+        "source": "Milwaukee obligation established, but amount disputed; no inferred offset.",
+        "alternatives": [
+          { "amountUsd": 22516603, "source": "October 31 B-Ref Milwaukee archive." },
+          { "amountUsd": 21311053, "source": "Later Spotrac Milwaukee tax table." }
+        ]
+      }
+    },
+    {
+      "team": "MIL",
+      "subject": "Vasilije Micić",
+      "charge": {
+        "status": "provisional",
+        "amountUsd": 666667,
+        "source": "October 31 and later listings; published retained-charge lead."
+      }
+    },
+    {
+      "team": "MIN",
+      "subject": "John Konchar",
+      "charge": {
+        "status": "provisional",
+        "amountUsd": 2055000,
+        "source": "September 18 Minnesota offseason report: $6,165,000 stretched over three seasons; offsets and cutoff ledger unverified."
+      }
+    },
+    {
+      "team": "DEN",
+      "subject": "Jonas Valančiūnas",
+      "charge": {
+        "status": "provisional",
+        "amountUsd": 666667,
+        "source": "Dated $2m stretch basis plus later listing; exact rounding and offsets unverified."
+      }
+    },
+    {
+      "team": "SAC",
+      "subject": "DeMar DeRozan",
+      "charge": {
+        "status": "provisional",
+        "amountUsd": 3333333,
+        "source": "Dated $10m stretch basis plus later listing; exact rounding and offsets unverified."
+      }
+    },
+    {
+      "team": "ORL",
+      "subject": "Jonathan Isaac",
+      "charge": {
+        "status": "supported",
+        "amountUsd": 8000000,
+        "source": "August 25 Orlando accounting report; old deal, separate from active minimum."
+      }
+    },
+    {
+      "team": "BOS",
+      "subject": "Dalano Banton",
+      "charge": {
+        "status": "supported",
+        "amountUsd": 0,
+        "source": "July 9 report says the waiver produced no cap hit. Conflicting live Capmath row is not admitted. This is not a team-wide zero."
+      }
+    },
+    {
+      "team": "DAL",
+      "subject": "Klay Thompson",
+      "charge": {
+        "status": "unknown",
+        "amountUsd": null,
+        "source": "Dated buyout reporting does not establish exact retention, set-offs or allocation."
+      }
+    },
+    {
+      "team": "MEM",
+      "subject": "Kentavious Caldwell-Pope",
+      "charge": {
+        "status": "unknown",
+        "amountUsd": null,
+        "source": "Memphis buyout retention is not established by the global mixed payroll row."
+      }
+    },
+    {
+      "team": "PHX",
+      "subject": "Bradley Beal",
+      "charge": {
+        "status": "unknown",
+        "amountUsd": null,
+        "source": "Prior Phoenix obligation; the active Clippers deal and shared payroll row do not establish the retained charge."
+      }
+    },
+    {
+      "team": "DAL",
+      "subject": "Olivier-Maxence Prosper",
+      "charge": {
+        "status": "unknown",
+        "amountUsd": null,
+        "source": "October Dallas archive shows a $1,002,360 prior-team figure without verified accounting category."
+      }
+    }
+  ],
+  "teamLeads": {
+    "ATL": [1610612737, 5158080, "first-apron"],
+    "BKN": [1610612751, null, null],
+    "BOS": [1610612738, null, "first-apron"],
+    "CHA": [1610612766, 9040237, "first-apron"],
+    "CHI": [1610612741, 1075459, "first-apron"],
+    "CLE": [1610612739, 2244109, "first-apron"],
+    "DAL": [1610612742, 11871533, "first-apron"],
+    "DEN": [1610612743, 666667, null],
+    "DET": [1610612765, 3815861, "first-apron"],
+    "GSW": [1610612744, null, "second-apron"],
+    "HOU": [1610612745, null, "second-apron"],
+    "IND": [1610612754, null, "first-apron"],
+    "LAC": [1610612746, 2150917, "first-apron"],
+    "LAL": [1610612747, 4201080, "first-apron"],
+    "MEM": [1610612763, 41241603, "first-apron"],
+    "MIA": [1610612748, null, "first-apron"],
+    "MIL": [1610612749, 27368420, "first-apron"],
+    "MIN": [1610612750, 2055000, "second-apron"],
+    "NOP": [1610612740, 148828, "first-apron"],
+    "NYK": [1610612752, null, null],
+    "OKC": [1610612760, null, null],
+    "ORL": [1610612753, 8000000, null],
+    "PHI": [1610612755, null, "first-apron"],
+    "PHX": [1610612756, 23197051, "second-apron"],
+    "POR": [1610612757, 268032, "first-apron"],
+    "SAC": [1610612758, 3333333, "first-apron"],
+    "SAS": [1610612759, null, "first-apron"],
+    "TOR": [1610612761, null, "first-apron"],
+    "UTA": [1610612762, null, "first-apron"],
+    "WAS": [1610612764, null, "first-apron"]
+  }
+}

@@ -43,14 +43,21 @@ export class SupabaseScheduleRepository implements ScheduleRepository {
   }
 
   async getByGameId(gameId: string): Promise<ScheduledGame[]> {
-    const { data, error } = await this.client
-      .from("scheduled_games")
-      .select("*")
-      .eq("game_id", gameId)
-      .order("game_date", { ascending: true });
+    const games: ScheduledGame[] = [];
+    const pageSize = 1000;
+    for (let start = 0; ; start += pageSize) {
+      const { data, error } = await this.client
+        .from("scheduled_games")
+        .select("*")
+        .eq("game_id", gameId)
+        .order("game_date", { ascending: true })
+        .order("id", { ascending: true })
+        .range(start, start + pageSize - 1);
 
-    if (error) throw new Error(error.message);
-    return data.map(this.mapToEntity);
+      if (error) throw new Error(error.message);
+      games.push(...data.map(this.mapToEntity));
+      if (data.length < pageSize) return games;
+    }
   }
 
   private mapToEntity(row: Record<string, unknown>): ScheduledGame {
@@ -61,6 +68,7 @@ export class SupabaseScheduleRepository implements ScheduleRepository {
       homeTeamId: row.home_team_id as string,
       awayTeamId: row.away_team_id as string,
       status: row.status as ScheduledGame["status"],
+      ...(typeof row.simulated_tip_at === "string" ? { simulatedTipAt: row.simulated_tip_at } : {}),
       homeScore: row.home_score as number | undefined,
       awayScore: row.away_score as number | undefined,
     };

@@ -1,0 +1,39 @@
+{
+  "schemaVersion": 2,
+  "version": "nba-today-2026-11-01",
+  "season": "2026-27",
+  "cutoffAt": "2026-11-01T04:00:00Z",
+  "status": "candidate",
+  "nbaTeamIds": [
+    1610612737, 1610612738, 1610612739, 1610612740, 1610612741, 1610612742, 1610612743, 1610612744,
+    1610612745, 1610612746, 1610612747, 1610612748, 1610612749, 1610612750, 1610612751, 1610612752,
+    1610612753, 1610612754, 1610612755, 1610612756, 1610612757, 1610612758, 1610612759, 1610612760,
+    1610612761, 1610612762, 1610612763, 1610612764, 1610612765, 1610612766
+  ],
+  "inputs": {
+    "roster": {
+      "path": "data/real-scenarios/2026-27/2026-11-01/roster-candidate.json",
+      "sha256": "26fea5988436d341e7c95e8d7c630618f38d4925b98a9eddb2032016ce47a878"
+    },
+    "schedule": {
+      "path": "data/real-scenarios/2026-27/2026-11-17/stats-schedule.json",
+      "sha256": "a2d48a5467cb6446cf7c48db36017a52c0eeabb6e44d7bdf50069b4f47e02ec5"
+    },
+    "results": {
+      "path": "data/real-scenarios/2026-27/2026-11-01/result-evidence.json",
+      "sha256": "d97c98511ca9160a3561775e623f83b7a7251612cdb14d7c1a422517cbd62bac"
+    },
+    "financeEvidence": {
+      "path": "docs/REAL_SNAPSHOT_FINANCES_2026-11-01.md",
+      "sha256": "079e3f13a9f2c47ac170cca1868398909266d240e9e05169890d0d7b3961ef59"
+    },
+    "contractCapture": {
+      "path": "data/real-scenarios/2026-27/2026-11-17/contracts-players.json",
+      "sha256": "753c9392e9552a7845f244c889f352dd28eb0e6ea523af266e6c891701ded1b8"
+    },
+    "financeFacts": {
+      "path": "data/real-scenarios/2026-27/2026-11-01/finance-facts.json",
+      "sha256": "bada14b31387a78ecf2c319d9a494a2f31aba864d7f49d6ae530012adff96018"
+    }
+  }
+}

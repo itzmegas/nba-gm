@@ -400,6 +400,7 @@ export const es: Messages = {
   dailyGames: {
     title: "Partidos de la jornada",
     gameDetails: "Detalle del partido",
+    simulatedTip: "Horario simulado",
     yourGame: "Tu partido",
     backToCalendar: "Volver al calendario",
     previousDay: "Jornada anterior",
@@ -641,6 +642,22 @@ export const es: Messages = {
     selectFranchiseDescription:
       "Seleccioná la franquicia y empezá tu carrera como General Manager.",
     configuration: "Configuración de partida",
+    settings: "Configuración",
+    startDate: "Fecha de inicio",
+    startToday: "Comenzar hoy",
+    startSeason: "Inicio de temporada",
+    startCutoffDescription:
+      "Comenzar hoy usa el snapshot exacto del primer día del mes a medianoche en Nueva York.",
+    todayChecking: "Comprobando si hay un snapshot admitido…",
+    todayCheckFailed:
+      "No se pudo comprobar la disponibilidad del snapshot. No se puede crear una partida en este modo.",
+    todayAdmitted:
+      "Snapshot admitido: {cutoff}, medianoche en Nueva York. Las operaciones financieras están limitadas porque la contabilidad está incompleta.",
+    todayUnavailable:
+      "No hay un snapshot admitido para {cutoff}, medianoche en Nueva York. Comenzar hoy no está disponible.",
+    todayCutoffChanged:
+      "El snapshot seleccionado ya no está disponible para el corte actual. No se creó la partida.",
+    todayCreateFailed: "No se pudo completar la creación de la partida en el modo Comenzar hoy.",
     optionalName: "Elegí un nombre opcional para identificar este universo de simulación.",
     gameNamePlaceholder: "Mi partida NBA",
     startEra: "Era de inicio",
@@ -712,6 +729,8 @@ export const es: Messages = {
     finances: "Finanzas del equipo",
     financesFailed:
       "No se pudo cargar la nómina completa. Los totales financieros no están disponibles.",
+    todayLedgerIncomplete:
+      "La nómina y el margen salarial no están disponibles porque la contabilidad de NBA Today está incompleta.",
     salaryCap: "Límite salarial",
     firstApron: "Primer apron",
     secondApron: "Segundo apron",

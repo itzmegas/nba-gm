@@ -34,11 +34,15 @@ let rosterLoading = false;
 let rosterError = false;
 let releaseCharge = 0;
 let financialError = false;
+let todayLedger = false;
 vi.mock("@/application/hooks/games/useGame", () => ({
   useGame: () => ({
     data: game,
     isLoading: false,
   }),
+}));
+vi.mock("@/application/hooks/games/useTodayLedgerStatus", () => ({
+  useTodayLedgerStatus: () => ({ data: todayLedger }),
 }));
 vi.mock("@/application/hooks/teams/useTeams", () => ({
   useTeam: () => ({ data: { city: "Milwaukee", name: "Milwaukee Bucks" } }),
@@ -84,6 +88,7 @@ afterEach(() => {
   rosterError = false;
   releaseCharge = 0;
   financialError = false;
+  todayLedger = false;
   game.status = "active";
   game.seasonEraId = "modern";
   game.seasonYear = 2026;
@@ -100,6 +105,14 @@ async function showRoster() {
     );
   });
 }
+
+it("shows no payroll estimate or release action for an incomplete Today ledger", async () => {
+  todayLedger = true;
+  await showRoster();
+  expect(screen.queryByText("$160.2M")).toBeNull();
+  expect(screen.getByText(/Payroll and cap room are unavailable/)).toBeTruthy();
+  expect(screen.getByTestId("roster-table").getAttribute("data-can-release")).toBe("false");
+});
 
 it("shows 15 standard slots plus two-way players separately and uses the market's season cap", async () => {
   await act(async () => {

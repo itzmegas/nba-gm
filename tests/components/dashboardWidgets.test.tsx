@@ -63,6 +63,7 @@ let contracts: { data: Contract[]; isError: boolean };
 let injuredIds: string[];
 let gamePending = false;
 let gameError = false;
+let todayLedger = false;
 let teamsPending = false;
 let teamsError = false;
 let advancePending = false;
@@ -74,6 +75,9 @@ vi.mock("@/application/hooks/postseason/usePostseason", () => ({
 
 vi.mock("@/application/hooks/games/useGame", () => ({
   useGame: () => ({ data: game, isPending: gamePending, isError: gameError }),
+}));
+vi.mock("@/application/hooks/games/useTodayLedgerStatus", () => ({
+  useTodayLedgerStatus: () => ({ data: todayLedger }),
 }));
 vi.mock("@/application/hooks/teams/useTeams", () => ({
   useTeams: () => ({ data: teams, isPending: teamsPending, isError: teamsError }),
@@ -112,6 +116,7 @@ function show(component: ReactElement, locale: Locale = "en") {
 beforeEach(() => {
   gamePending = false;
   gameError = false;
+  todayLedger = false;
   teamsPending = false;
   teamsError = false;
   advancePending = false;
@@ -469,6 +474,15 @@ describe("roster evidence", () => {
 });
 
 describe("financial truth", () => {
+  it("does not show payroll or spending room for the incomplete Today ledger", () => {
+    todayLedger = true;
+    contracts = { data: [], isError: false };
+    releases = { data: 0, isError: false };
+    show(<CapSpaceWidget gameId="game" teamId="chi" />);
+    expect(screen.queryByText("available cap room")).toBeNull();
+    expect(screen.queryByText("$0")).toBeNull();
+    expect(screen.getByText(/Payroll and cap room are unavailable/)).toBeTruthy();
+  });
   it("keeps an opponent's financial roster link inside its franchise profile", () => {
     const href = "/games/game/dashboard/league/teams/cha?conference=East&franchiseTab=roster";
     show(<CapSpaceWidget gameId="game" teamId="cha" rosterHref={href} />);

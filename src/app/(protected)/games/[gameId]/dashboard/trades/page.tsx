@@ -6,6 +6,7 @@ import { use, useState } from "react";
 import { display } from "@/app/ui-preview/fonts";
 import { useTeamContracts } from "@/application/hooks/contracts/useTeamContracts";
 import { useGame } from "@/application/hooks/games/useGame";
+import { useTodayLedgerStatus } from "@/application/hooks/games/useTodayLedgerStatus";
 import { usePlayerStates } from "@/application/hooks/player-states/usePlayerStates";
 import { useReleaseCapCharge } from "@/application/hooks/roster/useReleasePlayer";
 import { useRoster } from "@/application/hooks/roster/useRoster";
@@ -49,6 +50,7 @@ export default function TradesPage({ params }: TradesPageProps) {
   const [executionError, setExecutionError] = useState<string | null>(null);
 
   const gameQuery = useGame(gameId);
+  const ledger = useTodayLedgerStatus(gameId);
   const { data: game, isLoading: isLoadingGame } = gameQuery;
   const teamsQuery = useTeams();
   const { data: teams } = teamsQuery;
@@ -127,7 +129,10 @@ export default function TradesPage({ params }: TradesPageProps) {
   }
 
   const teamSnapshot =
-    teamRosterData && teamContractsData && teamReleaseCharge.data !== undefined
+    ledger.data === false &&
+    teamRosterData &&
+    teamContractsData &&
+    teamReleaseCharge.data !== undefined
       ? {
           contracts: teamContractsData,
           rosterSize: teamRosterData.length,
@@ -135,7 +140,10 @@ export default function TradesPage({ params }: TradesPageProps) {
         }
       : null;
   const opponentSnapshot =
-    opponentRosterData && opponentContractsData && opponentReleaseCharge.data !== undefined
+    ledger.data === false &&
+    opponentRosterData &&
+    opponentContractsData &&
+    opponentReleaseCharge.data !== undefined
       ? {
           contracts: opponentContractsData,
           rosterSize: opponentRosterData.length,
@@ -184,8 +192,15 @@ export default function TradesPage({ params }: TradesPageProps) {
     setExecutionError(null);
   };
 
+  if (ledger.data === true) {
+    return (
+      <p className="text-sm text-muted-foreground">{t("dashboard", "todayLedgerIncomplete")}</p>
+    );
+  }
+
   const requiredQueries = [
     gameQuery,
+    ledger,
     teamsQuery,
     inventoryQuery,
     historyQuery,
@@ -204,7 +219,12 @@ export default function TradesPage({ params }: TradesPageProps) {
       </div>
     );
   }
-  if (isLoadingGame || !game || requiredQueries.some((query) => query.isLoading)) {
+  if (
+    isLoadingGame ||
+    !game ||
+    ledger.data !== false ||
+    requiredQueries.some((query) => query.isLoading)
+  ) {
     return (
       <div className="flex min-h-[50vh] items-center justify-center">
         <output>{t("trades", "loading")}</output>
