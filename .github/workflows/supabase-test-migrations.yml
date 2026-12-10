@@ -1,0 +1,68 @@
+name: Supabase TEST migrations
+
+on:
+  workflow_dispatch:
+    inputs:
+      apply:
+        description: Apply the exact reviewed migrations (unchecked = dry run)
+        type: boolean
+        default: false
+      reviewed_sha:
+        description: Full SHA from the reviewed dry run (required for apply)
+        type: string
+      reviewed_migrations:
+        description: Exact comma-separated filenames from the dry run (required for apply)
+        type: string
+
+permissions:
+  contents: read
+
+concurrency:
+  group: supabase-test-migrations
+  cancel-in-progress: false
+
+jobs:
+  migrations:
+    if: github.ref == format('refs/heads/{0}', github.event.repository.default_branch) && github.ref_protected
+    environment: supabase-test
+    runs-on: ubuntu-24.04
+    timeout-minutes: 8
+    steps:
+      - name: Checkout the dispatch commit
+        uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with:
+          ref: ${{ github.sha }}
+          persist-credentials: false
+
+      - name: Verify the migration guard offline
+        run: python3 -B tests/infrastructure/supabase/test_test_migrations.py
+
+      - name: Install pinned Supabase CLI
+        shell: bash
+        run: |
+          install_dir="$(mktemp -d "$RUNNER_TEMP/supabase-cli.XXXXXX")"
+          curl --fail --silent --show-error --location --proto '=https' --max-time 60 \
+            --output "$install_dir/cli.tar.gz" \
+            'https://github.com/supabase/cli/releases/download/v2.90.0/supabase_linux_amd64.tar.gz'
+          printf '%s  %s\n' '34e264108d0502f922f2a11c4481d512335e8a6b621c8d8c25524eb9f25e9576' \
+            "$install_dir/cli.tar.gz" | sha256sum --check
+          tar -xzf "$install_dir/cli.tar.gz" -C "$install_dir" supabase
+          echo "$install_dir" >> "$GITHUB_PATH"
+
+      - name: Plan or apply migrations on TEST
+        shell: bash
+        env:
+          TEST_DATABASE_URL: ${{ secrets.TEST_DATABASE_URL }}
+          SUPABASE_TEST_CA_PEM: ${{ vars.SUPABASE_TEST_CA_PEM }}
+          APPLY: ${{ inputs.apply }}
+          REVIEWED_SHA: ${{ inputs.reviewed_sha }}
+          REVIEWED_MIGRATIONS: ${{ inputs.reviewed_migrations }}
+        run: |
+          args=()
+          if [[ "$APPLY" == 'true' ]]; then
+            args+=(--apply)
+          fi
+          if [[ -n "$REVIEWED_SHA" || -n "$REVIEWED_MIGRATIONS" ]]; then
+            args+=("--reviewed-sha=$REVIEWED_SHA" "--reviewed-migrations=$REVIEWED_MIGRATIONS")
+          fi
+          python3 -B scripts/supabase-test-migrations.py "${args[@]}"
