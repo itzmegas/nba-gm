@@ -145,6 +145,9 @@ docs/database/
 
 ## 5. Local and staging workflow
 
+For ongoing schema deployments to the hosted TEST project, use the separate
+[manual TEST migration workflow](SUPABASE_TEST_MIGRATIONS.md).
+
 ### Tool setup
 
 Choose and validate an exact CLI release, then pin it:
