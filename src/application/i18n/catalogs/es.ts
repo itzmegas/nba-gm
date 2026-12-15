@@ -235,6 +235,11 @@ export const es: Messages = {
     teams: "Equipos",
     players: "Jugadores",
     leaders: "Líderes de la liga",
+    leadersCoverage: "{covered} de {completed} partidos finalizados con estadísticas individuales",
+    leadersPartialCoverage:
+      "Cobertura parcial: se excluyen los partidos sin estadísticas individuales.",
+    leadersLoadFailed: "No se pudieron cargar los líderes de la liga.",
+    leadersGameUnavailable: "Esta partida no está disponible.",
     transactions: "Movimientos",
     comingSoon: "Próximamente",
     teamsDescription: "Explora las franquicias de tu partida y abre sus perfiles organizativos.",
