@@ -31,7 +31,7 @@ export function LeagueShell({ gameId, children }: LeagueShellProps) {
         <ul className="flex min-w-max gap-1 border-b border-border/60 pb-2">
           {sections.map((section) => (
             <li key={section}>
-              {section === "teams" || section === "standings" || section === "players" ? (
+              {section !== "overview" && section !== "transactions" ? (
                 <Link
                   href={
                     section === "teams" ? teamsHref : `/games/${gameId}/dashboard/league/${section}`

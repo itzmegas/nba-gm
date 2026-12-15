@@ -32,7 +32,7 @@ afterEach(cleanup);
 it.each([
   "en",
   "es",
-] as const)("renders six localized sections with Teams, Standings and Players enabled (%s)", async (locale) => {
+] as const)("renders six localized sections with four enabled links (%s)", async (locale) => {
   const t = createT(locale);
   const layout = await LeagueLayout({
     params: Promise.resolve({ gameId: "game" }),
@@ -46,7 +46,12 @@ it.each([
   expect(screen.getByText(t("league", "description"))).toBeTruthy();
   const nav = screen.getByRole("navigation", { name: t("league", "navigation") });
   expect(within(nav).getAllByRole("listitem")).toHaveLength(6);
-  expect(within(nav).getAllByRole("link")).toHaveLength(3);
+  expect(within(nav).getAllByRole("link")).toHaveLength(4);
+  expect(
+    within(nav)
+      .getByRole("link", { name: t("league", "leaders") })
+      .getAttribute("href")
+  ).toBe("/games/game/dashboard/league/leaders");
   expect(
     within(nav)
       .getByRole("link", { name: t("league", "players") })
@@ -61,7 +66,7 @@ it.each([
   expect(teams.getAttribute("href")).toBe(teamsHref);
   expect(teams.getAttribute("aria-current")).toBe("page");
 
-  for (const section of ["overview", "leaders", "transactions"] as const) {
+  for (const section of ["overview", "transactions"] as const) {
     const upcoming = within(nav).getByText(t("league", section)).closest("[aria-disabled]");
     expect(upcoming?.tagName).toBe("SPAN");
     expect(upcoming?.getAttribute("aria-disabled")).toBe("true");
@@ -73,6 +78,19 @@ it.each([
   expect(nav.className).toContain("overflow-x-auto");
   expect(screen.getByText("League content").parentElement?.className).toContain("min-w-0");
   expect(document.querySelector('[data-slot="league-screen"]')?.className).toContain("barlow");
+});
+
+it("marks Leaders as the active league section", () => {
+  usePathname.mockReturnValue("/games/game/dashboard/league/leaders");
+  render(
+    <I18nProvider locale="en">
+      <LeagueShell gameId="game">League content</LeagueShell>
+    </I18nProvider>
+  );
+  expect(screen.getByRole("link", { name: "League Leaders" }).getAttribute("aria-current")).toBe(
+    "page"
+  );
+  expect(screen.getByRole("link", { name: "Teams" }).hasAttribute("aria-current")).toBe(false);
 });
 
 it.each([
