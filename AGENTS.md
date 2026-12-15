@@ -44,3 +44,7 @@ Separación estricta de capas. La dependencia siempre fluye hacia el centro (Dom
 
 ## 📝 Git Convention
 - Usar Conventional Commits: `feat:`, `fix:`, `refactor:`, `chore:`. No usar emojis en el mensaje de commit.
+
+## Entrega a `develop`
+- Al cerrar una tarea con sus verificaciones y commits, publicar su rama en `origin` con la sesión de GitHub autorizada.
+- Abrir un PR hacia `develop` o reutilizar el PR abierto de esa rama. No hacer merge automático ni push directo a `develop`.
