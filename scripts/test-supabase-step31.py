@@ -20,7 +20,7 @@ def main():
     parser = argparse.ArgumentParser(description=__doc__)
     parser.add_argument("--baseline", action="store_true", help="Run gameplay without either proposal for comparison")
     parser.add_argument("--modern-contract-trade-compatibility", action="store_true",
-                        help="Apply only the modern contract trade compatibility migration")
+                        help="Check modern trade compatibility before and after the trade boundary migration")
     args = parser.parse_args()
     # shortcut: Supabase-image denied-RPC crash probes are prohibited; crash evidence lives in
     # /tmp/opencode/nba-gm-step31-cq2eHp and Engram observation 3022. Vanilla-only from here.
@@ -69,6 +69,9 @@ def main():
         if args.modern_contract_trade_compatibility or not args.baseline:
             regression = (ROOT / "tests/infrastructure/supabase/modernContractTradeCompatibility.postgres.sql").read_text()
             print(sql(regression).stdout)
+            if args.modern_contract_trade_compatibility:
+                sql((ROOT / "supabase/migrations/20261110100000_authoritative_trade_boundary.sql").read_text())
+                print(sql("\\set trade_boundary true\n" + regression).stdout)
             run_concurrent_trade_test(container, sql)
     finally:
         docker("rm", "-f", container)
@@ -172,7 +175,10 @@ def run_concurrent_trade_test(container, sql):
     END $$;
     SELECT 'PASS: concurrent independent trades serialized cleanly' AS result;
     """
-    print(psql_input(verify).stdout)
+    result = psql_input(verify)
+    if result.returncode:
+        raise RuntimeError(result.stderr)
+    print(result.stdout)
 
 
 if __name__ == "__main__":
