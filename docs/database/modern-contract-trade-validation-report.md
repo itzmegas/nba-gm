@@ -52,7 +52,7 @@ The SQL regression fixture is `tests/infrastructure/supabase/modernContractTrade
 
 | Check | Result |
 |---|---|
-| `python3 scripts/test-supabase-step31.py --modern-contract-trade-compatibility` | **PASS** — 450-player season/postseason/offseason gameplay, SQL matrix, and concurrent trades. |
+| `python3 scripts/test-supabase-step31.py --modern-contract-trade-compatibility` | **PASS** — gameplay, SQL matrix before and after the trade boundary, and concurrent trades after migration. |
 | `python3 scripts/test-supabase-step31.py` | **PASS** — migration plus inactive proposals in disposable PostgreSQL; revoked helper calls return `42501`. |
 | `python3 scripts/test-supabase-step31.py --baseline` | **EXPECTED FAIL** at canonical-only trade, reproducing the defect. |
 | `bunx --no-install supabase db reset --local --network-id courtside-baseline-step2-loopback` | **PASS** — applied `20260206190001_initial_schema.sql`, `20260206190014_enable_rls.sql`, `20261102170000_reconcile_legacy_through_056.sql`, then the trade migration. |
