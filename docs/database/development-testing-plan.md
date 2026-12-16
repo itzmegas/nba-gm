@@ -1,4 +1,7 @@
-# Development testing and incremental API plan
+# [Historical] Development testing and incremental API plan
+
+> Superseded by the [database roadmap](roadmap.md). The two-hosted-project
+> model below is not the target. Keep this record for its test evidence and safety constraints.
 
 **Decision agreed: 2026-11-05. Keep Supabase, make tests reproducible, then explore
 one server-side API use case. Do not rewrite the backend now.** This document
@@ -24,8 +27,8 @@ supersedes an earlier blocker only for the behavior it actually verifies.
 | [Trade validation report](modern-contract-trade-validation-report.md) | Subsequent trade correction, SQL regression coverage, and four-file Supabase CLI replay | Full Auth/PostgREST integration or authoritative SQL salary/cap/roster validation |
 | [Step 4](schema-verification-step-4.md) | Latest local runtime inspection: integration blocked and application/Auth/PostgREST outcomes unverified | A demonstrated hosted Supabase failure or a completed integration run |
 
-The [runbook](deployment-runbook.md#artifacts-and-regeneration) lists the current
-four active migrations. The [trade design](modern-contract-trade-compatibility.md)
+The [runbook](deployment-runbook.md#artifacts-and-regeneration) lists the four
+migrations reviewed at that time. The [trade design](modern-contract-trade-compatibility.md)
 preserves the investigation; its original checklist is not the current task list.
 
 **Staging/production promotion remains NO-GO.** Preparing an isolated disposable
