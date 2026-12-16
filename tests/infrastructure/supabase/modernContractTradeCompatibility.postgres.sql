@@ -122,17 +122,21 @@ RETURNS VOID LANGUAGE plpgsql AS $$
 DECLARE
   v_before JSONB;
   v_after JSONB;
+  v_rejected BOOLEAN := false;
   v_actual_game_id UUID := coalesce(p_game_id_for_state, p_game_id);
 BEGIN
   v_before := test_trade_state(v_actual_game_id);
   BEGIN
     PERFORM execute_trade_transactional(p_game_id, p_team_a_id, p_team_b_id, p_assets);
-    RAISE EXCEPTION 'Expected trade to fail with "%", but it succeeded', p_expected_message;
   EXCEPTION WHEN OTHERS THEN
+    v_rejected := true;
     IF SQLERRM NOT LIKE '%' || p_expected_message || '%' THEN
       RAISE EXCEPTION 'Expected message "%", got "%"', p_expected_message, SQLERRM;
     END IF;
   END;
+  IF NOT v_rejected THEN
+    RAISE EXCEPTION 'Expected trade to fail with "%", but it succeeded', p_expected_message;
+  END IF;
   v_after := test_trade_state(v_actual_game_id);
   IF v_after IS DISTINCT FROM v_before THEN
     RAISE EXCEPTION 'Rejected trade mutated persisted state for %', p_expected_message;
@@ -144,6 +148,54 @@ SET LOCAL request.jwt.claim.sub='c0000000-0000-4000-8000-000000000001';
 SET LOCAL ROLE authenticated;
 
 -- 1. Canonical-only modern trade with known current-season salary.
+DO $$
+DECLARE
+  game_id UUID := 'c3000000-0000-4000-8000-000000000001';
+  team_a UUID := 'c1000000-0000-4000-8000-000000000001';
+  team_b UUID := 'c1000000-0000-4000-8000-000000000002';
+BEGIN
+  BEGIN
+    PERFORM execute_trade_transactional(game_id, team_a, team_b, '[]');
+    RAISE EXCEPTION 'Empty trade succeeded';
+  EXCEPTION WHEN SQLSTATE 'P0001' THEN
+    ASSERT SQLERRM = 'A trade requires assets from both teams', SQLERRM;
+  END;
+  BEGIN
+    PERFORM execute_trade_transactional(game_id, team_a, team_a, '[]');
+    RAISE EXCEPTION 'Same-team trade succeeded';
+  EXCEPTION WHEN SQLSTATE 'P0001' THEN
+    ASSERT SQLERRM = 'Game or participating teams are invalid', SQLERRM;
+  END;
+  BEGIN
+    PERFORM execute_trade_transactional(game_id, team_a, team_b,
+      '[{"asset_type":"player","asset_id":"c2000000-0000-4000-8000-000000000001","from_team_id":"c1000000-0000-4000-8000-000000000001"},
+        {"asset_type":"player","asset_id":"c2000000-0000-4000-8000-000000000002","from_team_id":"c1000000-0000-4000-8000-000000000001"}]');
+    RAISE EXCEPTION 'One-sided trade succeeded';
+  EXCEPTION WHEN SQLSTATE 'P0001' THEN
+    ASSERT SQLERRM = 'Each team must send at least one asset', SQLERRM;
+  END;
+  BEGIN
+    SET LOCAL request.jwt.claim.sub='c0000000-0000-4000-8000-000000000002';
+    PERFORM execute_trade_transactional(game_id, team_a, team_b, '[]');
+    RAISE EXCEPTION 'Non-owner trade succeeded';
+  EXCEPTION WHEN SQLSTATE 'P0001' THEN
+    ASSERT SQLERRM = 'Game or participating teams are invalid', SQLERRM;
+  END;
+END $$;
+
+SAVEPOINT archived_trade_parity;
+RESET ROLE;
+UPDATE games SET status='archived' WHERE id='c3000000-0000-4000-8000-000000000001';
+SET LOCAL ROLE authenticated;
+SELECT execute_trade_transactional(
+  'c3000000-0000-4000-8000-000000000001',
+  'c1000000-0000-4000-8000-000000000001',
+  'c1000000-0000-4000-8000-000000000002',
+  '[{"asset_type":"player","asset_id":"c2000000-0000-4000-8000-000000000001","from_team_id":"c1000000-0000-4000-8000-000000000001"},
+    {"asset_type":"player","asset_id":"c2000000-0000-4000-8000-000000000006","from_team_id":"c1000000-0000-4000-8000-000000000002"}]'
+);
+ROLLBACK TO archived_trade_parity;
+
 SELECT execute_trade_transactional(
   'c3000000-0000-4000-8000-000000000001',
   'c1000000-0000-4000-8000-000000000001',
@@ -201,7 +253,9 @@ SELECT expect_trade_failure(
 );
 RESET ROLE;
 
--- 3. Historical-era exclusion: canonical agreement must not enable a historical game trade.
+-- 3. A historical player without a legacy or runtime contract is ineligible.
+SAVEPOINT missing_contract;
+DELETE FROM contracts WHERE id='c6000000-0000-4000-8000-000000000001';
 SET LOCAL ROLE authenticated;
 SELECT expect_trade_failure(
   'c3000000-0000-4000-8000-000000000002',
@@ -218,6 +272,7 @@ DO $$ BEGIN
 END $$;
 
 -- 4. Legacy-only historical trade.
+ROLLBACK TO missing_contract;
 SET LOCAL ROLE authenticated;
 SELECT execute_trade_transactional(
   'c3000000-0000-4000-8000-000000000002',
@@ -387,5 +442,39 @@ DO $$ BEGIN
   ASSERT (SELECT team_id FROM game_player_states WHERE game_id='c3000000-0000-4000-8000-000000000001' AND player_id='c2000000-0000-4000-8000-000000000001') = 'c1000000-0000-4000-8000-000000000001', 'current roster owner differs from imported provenance after repeat trade';
 END $$;
 
+-- A player can be traded for a transferable pick in the same game.
+SET LOCAL ROLE authenticated;
+\if :{?trade_boundary}
+DO $$ BEGIN
+  ASSERT NOT has_function_privilege('anon', 'public.execute_trade_authoritative(uuid,uuid,uuid,jsonb)', 'EXECUTE');
+  ASSERT NOT has_function_privilege('service_role', 'public.execute_trade_authoritative(uuid,uuid,uuid,jsonb)', 'EXECUTE');
+  BEGIN
+    PERFORM execute_trade_authoritative(
+      'c3000000-0000-4000-8000-000000000001',
+      'c1000000-0000-4000-8000-000000000001',
+      'c1000000-0000-4000-8000-000000000002',
+      '[{"asset_type":"pick","asset_id":"c8000000-0000-4000-8000-000000000001","from_team_id":"c1000000-0000-4000-8000-000000000001","salary":0},
+        {"asset_type":"player","asset_id":"c2000000-0000-4000-8000-000000000006","from_team_id":"c1000000-0000-4000-8000-000000000002"}]'
+    );
+    RAISE EXCEPTION 'Unexpected field accepted';
+  EXCEPTION WHEN SQLSTATE 'P2001' THEN
+    ASSERT SQLERRM = 'INVALID_REQUEST';
+  END;
+END $$;
+SELECT execute_trade_authoritative(
+\else
+SELECT execute_trade_transactional(
+\endif
+  'c3000000-0000-4000-8000-000000000001',
+  'c1000000-0000-4000-8000-000000000001',
+  'c1000000-0000-4000-8000-000000000002',
+  '[{"asset_type":"pick","asset_id":"c8000000-0000-4000-8000-000000000001","from_team_id":"c1000000-0000-4000-8000-000000000001"},
+    {"asset_type":"player","asset_id":"c2000000-0000-4000-8000-000000000006","from_team_id":"c1000000-0000-4000-8000-000000000002"}]'
+);
+RESET ROLE;
+DO $$ BEGIN
+  ASSERT (SELECT owner_team_id FROM game_pick_inventory WHERE id='c8000000-0000-4000-8000-000000000001') = 'c1000000-0000-4000-8000-000000000002';
+  ASSERT (SELECT team_id FROM game_player_states WHERE game_id='c3000000-0000-4000-8000-000000000001' AND player_id='c2000000-0000-4000-8000-000000000006') = 'c1000000-0000-4000-8000-000000000001';
+END $$;
 SELECT 'PASS: modern contract trade compatibility regression matrix' AS result;
 ROLLBACK;
