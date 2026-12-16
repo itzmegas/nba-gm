@@ -26,7 +26,7 @@ Separación estricta de capas. La dependencia siempre fluye hacia el centro (Dom
 - **Security**: 
   - RLS debe estar habilitado en todas las tablas.
   - La `SERVICE_ROLE_KEY` es de uso exclusivo para scripts de servidor (ETL) y NUNCA debe exponerse al cliente.
-- **Migrations**: Los cambios en el esquema deben documentarse en `scripts/schema.sql` (por ahora, hasta implementar migraciones reales).
+- **Migrations**: Registrar cambios nuevos en `supabase/migrations/` sin reescribir versiones aplicadas. Conservar `scripts/schema.sql` para las pruebas que aún dependen de él. Ver [hoja de ruta](docs/database/roadmap.md).
 
 ## 📜 Coding Standards
 - **TypeScript**: Estricto al 100%. `any` está prohibido bajo pena de muerte.

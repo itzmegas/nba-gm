@@ -1,4 +1,8 @@
-# Local baseline rehearsal and future adoption
+# [Historical] Local baseline rehearsal and future adoption
+
+> This procedure covers an earlier migration set, not a clean installation of
+> current `develop`. See the [database roadmap](roadmap.md) for current direction.
+> The warnings against hosted execution still apply.
 
 **Current decision: NO-GO for production adoption.** This branch prepares a local
 observed-state candidate, not a production deployment. See [Step 2 results](schema-verification-step-2.md).
@@ -7,8 +11,7 @@ observed-state candidate, not a production deployment. See [Step 2 results](sche
 validated modern-contract trade migration. See its [validation report](modern-contract-trade-validation-report.md)
 for four-file replay evidence; Step 2 records the earlier three-file baseline.
 Neither result establishes full Auth/PostgREST integration or deployment approval.
-See the [development and testing plan](development-testing-plan.md) for current
-evidence boundaries and the agreed next steps.
+See the [original testing plan](development-testing-plan.md) for the evidence available then.
 
 ## Local-only quick path
 
